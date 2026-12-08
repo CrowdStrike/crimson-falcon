@@ -202,7 +202,7 @@ describe 'CspmRegistration' do
   # @param x_cs_useruuid Requester User UUID
   # @param id IOA Aggregate Event ID
   # @param [Hash] opts the optional parameters
-  # @return [CdrioamanagerGetCloudEventIDsResponse]
+  # @return [CdrioamanagerDeprecatedGetCloudEventIDsResponse]
   describe 'get_cloud_event_ids test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/

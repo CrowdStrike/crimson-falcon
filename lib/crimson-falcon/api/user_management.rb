@@ -124,7 +124,7 @@ module Falcon
       if @api_client.config.client_side_validation && body.nil?
         fail ArgumentError, "Missing the required parameter 'body' when calling UserManagement.aggregate_users_v2"
       end
-      allowable_values = ["external", "internal"]
+      allowable_values = ["internal", "external"]
       if @api_client.config.client_side_validation && opts[:'user_type'] && !allowable_values.include?(opts[:'user_type'])
         fail ArgumentError, "invalid value for \"user_type\", must be one of #{allowable_values}"
       end
@@ -1442,9 +1442,9 @@ module Falcon
 
     # Show role IDs for all roles available in your customer account. For more information on each role, provide the role ID to `/user-management/entities/roles/v1`.
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :cid Customer ID to get available roles for. Empty CID would result in Role IDs for current CID in view.
-    # @option opts [String] :user_uuid User UUID to get available roles for. Empty User UUID would returns all roles IDs available for customer.
-    # @option opts [String] :action Actionable purpose of the query (default to 'grant')
+    # @option opts [String] :cid Customer ID to get available roles for. Defaults to the caller&#39;s CID.
+    # @option opts [String] :user_uuid User UUID to scope available roles for. When provided, results are filtered by the user&#39;s authorization for the given action. When omitted, results are scoped to the CID only.
+    # @option opts [String] :action Determines the intended operation. Available values: grant, revoke. Defaults to grant. (default to 'grant')
     # @return [MsaspecQueryResponse]
     def queries_roles_v1(opts = {})
       data, _status_code, _headers = queries_roles_v1_with_http_info(opts)
@@ -1453,9 +1453,9 @@ module Falcon
 
     # Show role IDs for all roles available in your customer account. For more information on each role, provide the role ID to &#x60;/user-management/entities/roles/v1&#x60;.
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :cid Customer ID to get available roles for. Empty CID would result in Role IDs for current CID in view.
-    # @option opts [String] :user_uuid User UUID to get available roles for. Empty User UUID would returns all roles IDs available for customer.
-    # @option opts [String] :action Actionable purpose of the query (default to 'grant')
+    # @option opts [String] :cid Customer ID to get available roles for. Defaults to the caller&#39;s CID.
+    # @option opts [String] :user_uuid User UUID to scope available roles for. When provided, results are filtered by the user&#39;s authorization for the given action. When omitted, results are scoped to the CID only.
+    # @option opts [String] :action Determines the intended operation. Available values: grant, revoke. Defaults to grant. (default to 'grant')
     # @return [Array<(MsaspecQueryResponse, Integer, Hash)>] MsaspecQueryResponse data, response status code and response headers
     def queries_roles_v1_with_http_info(opts = {})
       if @api_client.config.debugging

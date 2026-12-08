@@ -134,6 +134,7 @@ describe 'Workflows' do
   # @param [Hash] opts the optional parameters
   # @option opts [Boolean] :sanitize whether or not to sanitize PII from workflow before it&#39;s exported
   # @option opts [Boolean] :include_mocks when enabled, includes referenced node-mocks inline in the exported YAML. Each mock&#39;s output_data field is a JSON-encoded string rather than native YAML.
+  # @option opts [Boolean] :include_sharing_options when enabled, includes the workflow&#39;s sharing options (invoker_bindings and exposed_as_activity) in the exported YAML, so that importing it shares the new workflow the same way. Only on-demand workflows have sharing options; exposed_as_activity is omitted if it was never set.
   # @option opts [Integer] :version version of the definition to export (e.g. 0 for draft); omit for active/published
   # @return [Array<Integer>]
   describe 'workflow_definitions_export test' do
@@ -246,6 +247,33 @@ describe 'Workflows' do
   # @param [Hash] opts the optional parameters
   # @return [UserinputReadResponse]
   describe 'workflow_get_human_input_v1 test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for workflow_limits_check
+  # Check workflow limit status for a trigger: current counts, configured limits and available capacity for the caller&#39;s CID or one of its flight control child CIDs
+  # @param trigger_id Trigger ID
+  # @param [Hash] opts the optional parameters
+  # @option opts [String] :cid CID to report on; defaults to the caller&#39;s CID. A flight control parent may pass one of its child CIDs
+  # @option opts [String] :definition_id Definition ID to exclude from the counts, e.g. the workflow being edited
+  # @return [DomainLimitStatusResponse]
+  describe 'workflow_limits_check test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for workflow_limits_list
+  # List the workflows that count toward a trigger&#39;s workflow limit for the caller&#39;s CID or one of its flight control child CIDs
+  # @param trigger_id Trigger ID
+  # @param [Hash] opts the optional parameters
+  # @option opts [String] :cid CID to report on; defaults to the caller&#39;s CID. A flight control parent may pass one of its child CIDs
+  # @option opts [String] :condition Only list workflows matching this condition (tier) of the trigger, for example sub_hourly or hourly for scheduled workflows
+  # @option opts [String] :definition_id Definition ID to exclude from the counts, e.g. the workflow being edited
+  # @return [DomainWorkflowListResponse]
+  describe 'workflow_limits_list test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end

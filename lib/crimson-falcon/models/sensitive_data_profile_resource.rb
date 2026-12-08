@@ -51,7 +51,7 @@ module Falcon
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'related_rules' => :'Array<Rule>',
+        :'related_rules' => :'Array<SensitiveDataProfileLinkedRule>',
         :'sensitive_data_profile' => :'SensitiveDataProfileRecord'
       }
     end

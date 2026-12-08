@@ -31,13 +31,13 @@ require 'time'
 
 module Falcon
   class SensitiveDataRegex
-    # Custom regex name.
+    # A name for the custom pattern.
     attr_accessor :name
 
     # The custom regular expression.
     attr_accessor :regex
 
-    # Minimum number of occurrences. Minimum 1.
+    # Minimum number of occurrences. Minimum 1, default 1.
     attr_accessor :threshold
 
     # Attribute mapping from ruby-style variable name to JSON key.

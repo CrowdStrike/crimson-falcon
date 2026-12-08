@@ -37,13 +37,19 @@ module Falcon
 
     attr_accessor :all_regions
 
+    attr_accessor :asset_filter_fql
+
     attr_accessor :cadence
 
     attr_accessor :cloud_group_ids
 
+    attr_accessor :current_scan_id
+
     attr_accessor :enabled
 
     attr_accessor :last_run
+
+    attr_accessor :last_scan_id
 
     attr_accessor :name
 
@@ -87,10 +93,13 @@ module Falcon
         :'account_ids' => :'account_ids',
         :'all_accounts' => :'all_accounts',
         :'all_regions' => :'all_regions',
+        :'asset_filter_fql' => :'asset_filter_fql',
         :'cadence' => :'cadence',
         :'cloud_group_ids' => :'cloud_group_ids',
+        :'current_scan_id' => :'current_scan_id',
         :'enabled' => :'enabled',
         :'last_run' => :'last_run',
+        :'last_scan_id' => :'last_scan_id',
         :'name' => :'name',
         :'provider_type' => :'provider_type',
         :'scan_config' => :'scan_config',
@@ -112,10 +121,13 @@ module Falcon
         :'account_ids' => :'Array<String>',
         :'all_accounts' => :'Boolean',
         :'all_regions' => :'Boolean',
+        :'asset_filter_fql' => :'String',
         :'cadence' => :'CadenceCadence',
         :'cloud_group_ids' => :'Array<String>',
+        :'current_scan_id' => :'String',
         :'enabled' => :'Boolean',
         :'last_run' => :'String',
+        :'last_scan_id' => :'String',
         :'name' => :'String',
         :'provider_type' => :'TypesProviderType',
         :'scan_config' => :'TypesDSPMScanningConfig',
@@ -161,6 +173,10 @@ module Falcon
         self.all_regions = attributes[:'all_regions']
       end
 
+      if attributes.key?(:'asset_filter_fql')
+        self.asset_filter_fql = attributes[:'asset_filter_fql']
+      end
+
       if attributes.key?(:'cadence')
         self.cadence = attributes[:'cadence']
       end
@@ -171,12 +187,20 @@ module Falcon
         end
       end
 
+      if attributes.key?(:'current_scan_id')
+        self.current_scan_id = attributes[:'current_scan_id']
+      end
+
       if attributes.key?(:'enabled')
         self.enabled = attributes[:'enabled']
       end
 
       if attributes.key?(:'last_run')
         self.last_run = attributes[:'last_run']
+      end
+
+      if attributes.key?(:'last_scan_id')
+        self.last_scan_id = attributes[:'last_scan_id']
       end
 
       if attributes.key?(:'name')
@@ -233,10 +257,13 @@ module Falcon
           account_ids == o.account_ids &&
           all_accounts == o.all_accounts &&
           all_regions == o.all_regions &&
+          asset_filter_fql == o.asset_filter_fql &&
           cadence == o.cadence &&
           cloud_group_ids == o.cloud_group_ids &&
+          current_scan_id == o.current_scan_id &&
           enabled == o.enabled &&
           last_run == o.last_run &&
+          last_scan_id == o.last_scan_id &&
           name == o.name &&
           provider_type == o.provider_type &&
           scan_config == o.scan_config &&
@@ -255,7 +282,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [account_ids, all_accounts, all_regions, cadence, cloud_group_ids, enabled, last_run, name, provider_type, scan_config, scan_product, schedule_id, selected_regions, service_names].hash
+      [account_ids, all_accounts, all_regions, asset_filter_fql, cadence, cloud_group_ids, current_scan_id, enabled, last_run, last_scan_id, name, provider_type, scan_config, scan_product, schedule_id, selected_regions, service_names].hash
     end
 
     # Builds the object from hash

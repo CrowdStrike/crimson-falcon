@@ -41,6 +41,8 @@ module Falcon
 
     attr_accessor :id
 
+    attr_accessor :project_id
+
     attr_accessor :status
 
     attr_accessor :tool_approvals
@@ -53,6 +55,7 @@ module Falcon
         :'compaction' => :'compaction',
         :'conversation' => :'conversation',
         :'id' => :'id',
+        :'project_id' => :'project_id',
         :'status' => :'status',
         :'tool_approvals' => :'tool_approvals'
       }
@@ -71,6 +74,7 @@ module Falcon
         :'compaction' => :'ApiCompactionMetadata',
         :'conversation' => :'Array<ApiMessage>',
         :'id' => :'String',
+        :'project_id' => :'String',
         :'status' => :'String',
         :'tool_approvals' => :'Array<ApiToolApproval>'
       }
@@ -121,6 +125,10 @@ module Falcon
         self.id = attributes[:'id']
       end
 
+      if attributes.key?(:'project_id')
+        self.project_id = attributes[:'project_id']
+      end
+
       if attributes.key?(:'status')
         self.status = attributes[:'status']
       end
@@ -160,6 +168,7 @@ module Falcon
           compaction == o.compaction &&
           conversation == o.conversation &&
           id == o.id &&
+          project_id == o.project_id &&
           status == o.status &&
           tool_approvals == o.tool_approvals
     end
@@ -173,7 +182,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [ai_trace_id, budget_approvals, compaction, conversation, id, status, tool_approvals].hash
+      [ai_trace_id, budget_approvals, compaction, conversation, id, project_id, status, tool_approvals].hash
     end
 
     # Builds the object from hash

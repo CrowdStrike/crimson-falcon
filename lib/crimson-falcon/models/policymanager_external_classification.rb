@@ -83,6 +83,7 @@ module Falcon
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'name'
       ])
     end
 
@@ -166,10 +167,6 @@ module Falcon
         invalid_properties.push('invalid value for "modified_by", modified_by cannot be nil.')
       end
 
-      if @name.nil?
-        invalid_properties.push('invalid value for "name", name cannot be nil.')
-      end
-
       invalid_properties
     end
 
@@ -183,7 +180,6 @@ module Falcon
       return false if @id.nil?
       return false if @modified_at.nil?
       return false if @modified_by.nil?
-      return false if @name.nil?
       true
     end
 

@@ -169,7 +169,7 @@ module Falcon
 
     # Apply tasks to a Seraphic Enterprise Browser agent.
     # @param agent_id [String] The agent ID to apply the tasks to.
-    # @param body [AgentTasksRequest] The actions to queue on the agent, and an optional ttl in hours (default 72, 1-168). Each action is one of remove_browsing_data, close_all_windows, refresh_all_tabs or dispatch_notification; its args depend on the action type.
+    # @param body [AgentTasksRequest] The actions to queue on the agent, and an optional ttlHours (default 72, range 1-168). Each action is one of remove_browsing_data, close_all_windows, refresh_all_tabs or dispatch_notification; its args depend on the action type.
     # @param [Hash] opts the optional parameters
     # @return [ApplyAgentTasks202Response]
     def apply_agent_tasks(agent_id, body, opts = {})
@@ -179,7 +179,7 @@ module Falcon
 
     # Apply tasks to a Seraphic Enterprise Browser agent.
     # @param agent_id [String] The agent ID to apply the tasks to.
-    # @param body [AgentTasksRequest] The actions to queue on the agent, and an optional ttl in hours (default 72, 1-168). Each action is one of remove_browsing_data, close_all_windows, refresh_all_tabs or dispatch_notification; its args depend on the action type.
+    # @param body [AgentTasksRequest] The actions to queue on the agent, and an optional ttlHours (default 72, range 1-168). Each action is one of remove_browsing_data, close_all_windows, refresh_all_tabs or dispatch_notification; its args depend on the action type.
     # @param [Hash] opts the optional parameters
     # @return [Array<(ApplyAgentTasks202Response, Integer, Hash)>] ApplyAgentTasks202Response data, response status code and response headers
     def apply_agent_tasks_with_http_info(agent_id, body, opts = {})
@@ -262,7 +262,7 @@ module Falcon
         fail ArgumentError, "Missing the required parameter 'body' when calling SeraphicEnterpriseBrowser.classify_domains"
       end
       # resource path
-      local_var_path = '/seraphic-enterprise-browser/combined/domain-classifications/v1'
+      local_var_path = '/seraphic-enterprise-browser/entities/domain-classifications/v1'
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -307,7 +307,7 @@ module Falcon
     end
 
     # Query agents and return their details in a single call. limit accepts up to 2500.
-    # @param body [AgentQuery] Filter, sort and pagination for the agent search. limit accepts up to 2500. filter.protection_type has no effect on this operation.
+    # @param body [AgentQuery] Filter, sort and pagination for the agent search. limit accepts up to 2500.
     # @param [Hash] opts the optional parameters
     # @return [CombinedQueryAgents200Response]
     def combined_query_agents(body, opts = {})
@@ -316,7 +316,7 @@ module Falcon
     end
 
     # Query agents and return their details in a single call. limit accepts up to 2500.
-    # @param body [AgentQuery] Filter, sort and pagination for the agent search. limit accepts up to 2500. filter.protection_type has no effect on this operation.
+    # @param body [AgentQuery] Filter, sort and pagination for the agent search. limit accepts up to 2500.
     # @param [Hash] opts the optional parameters
     # @return [Array<(CombinedQueryAgents200Response, Integer, Hash)>] CombinedQueryAgents200Response data, response status code and response headers
     def combined_query_agents_with_http_info(body, opts = {})
@@ -368,6 +368,138 @@ module Falcon
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: SeraphicEnterpriseBrowser#combined_query_agents\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Query audit logs and return their details in a single call.
+    # @param body [AuditLogQuery] Filter, sort and pagination for the audit-log search. start and end are required; console rejects a body without them. Returns the matching entries themselves, as one page object in resources[0].
+    # @param [Hash] opts the optional parameters
+    # @return [CombinedQueryAuditLogEntries200Response]
+    def combined_query_audit_log_entries(body, opts = {})
+      data, _status_code, _headers = combined_query_audit_log_entries_with_http_info(body, opts)
+      data
+    end
+
+    # Query audit logs and return their details in a single call.
+    # @param body [AuditLogQuery] Filter, sort and pagination for the audit-log search. start and end are required; console rejects a body without them. Returns the matching entries themselves, as one page object in resources[0].
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CombinedQueryAuditLogEntries200Response, Integer, Hash)>] CombinedQueryAuditLogEntries200Response data, response status code and response headers
+    def combined_query_audit_log_entries_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SeraphicEnterpriseBrowser.combined_query_audit_log_entries ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling SeraphicEnterpriseBrowser.combined_query_audit_log_entries"
+      end
+      # resource path
+      local_var_path = '/seraphic-enterprise-browser/combined/audit-logs/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+        header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CombinedQueryAuditLogEntries200Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"SeraphicEnterpriseBrowser.combined_query_audit_log_entries",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SeraphicEnterpriseBrowser#combined_query_audit_log_entries\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Query browser extensions and return their details in a single call.
+    # @param body [BrowserExtensionQuery] Filter, sort and pagination for the browser-extension inventory search. limit accepts up to 1000, and search is a case-insensitive substring match. Returns the matching extensions themselves, one record per element of resources.
+    # @param [Hash] opts the optional parameters
+    # @return [CombinedQueryBrowserExtensions200Response]
+    def combined_query_browser_extensions(body, opts = {})
+      data, _status_code, _headers = combined_query_browser_extensions_with_http_info(body, opts)
+      data
+    end
+
+    # Query browser extensions and return their details in a single call.
+    # @param body [BrowserExtensionQuery] Filter, sort and pagination for the browser-extension inventory search. limit accepts up to 1000, and search is a case-insensitive substring match. Returns the matching extensions themselves, one record per element of resources.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CombinedQueryBrowserExtensions200Response, Integer, Hash)>] CombinedQueryBrowserExtensions200Response data, response status code and response headers
+    def combined_query_browser_extensions_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SeraphicEnterpriseBrowser.combined_query_browser_extensions ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling SeraphicEnterpriseBrowser.combined_query_browser_extensions"
+      end
+      # resource path
+      local_var_path = '/seraphic-enterprise-browser/combined/browser-extensions/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+        header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CombinedQueryBrowserExtensions200Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"SeraphicEnterpriseBrowser.combined_query_browser_extensions",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SeraphicEnterpriseBrowser#combined_query_browser_extensions\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -439,7 +571,7 @@ module Falcon
     end
 
     # Create a sensitive data profile.
-    # @param body [SensitiveDataProfile] The sensitive data profile to create. name is required and must be at least 2 characters; the predefined-PII and custom-regex lists are both optional and combine into one profile.
+    # @param body [SensitiveDataProfile] The sensitive data profile to create. name is required and must be at least 2 characters. At least one predefined PII or custom regex is required, and each custom regex must be a valid regular expression.
     # @param [Hash] opts the optional parameters
     # @return [CreateSensitiveDataProfile201Response]
     def create_sensitive_data_profile(body, opts = {})
@@ -448,7 +580,7 @@ module Falcon
     end
 
     # Create a sensitive data profile.
-    # @param body [SensitiveDataProfile] The sensitive data profile to create. name is required and must be at least 2 characters; the predefined-PII and custom-regex lists are both optional and combine into one profile.
+    # @param body [SensitiveDataProfile] The sensitive data profile to create. name is required and must be at least 2 characters. At least one predefined PII or custom regex is required, and each custom regex must be a valid regular expression.
     # @param [Hash] opts the optional parameters
     # @return [Array<(CreateSensitiveDataProfile201Response, Integer, Hash)>] CreateSensitiveDataProfile201Response data, response status code and response headers
     def create_sensitive_data_profile_with_http_info(body, opts = {})
@@ -571,7 +703,7 @@ module Falcon
     end
 
     # Delete a destination group.
-    # @param id [String] The resource ID.
+    # @param id [String] The ID of the destination group to delete.
     # @param [Hash] opts the optional parameters
     # @return [DeleteDestinationGroup200Response]
     def delete_destination_group(id, opts = {})
@@ -580,7 +712,7 @@ module Falcon
     end
 
     # Delete a destination group.
-    # @param id [String] The resource ID.
+    # @param id [String] The ID of the destination group to delete.
     # @param [Hash] opts the optional parameters
     # @return [Array<(DeleteDestinationGroup200Response, Integer, Hash)>] DeleteDestinationGroup200Response data, response status code and response headers
     def delete_destination_group_with_http_info(id, opts = {})
@@ -633,7 +765,7 @@ module Falcon
     end
 
     # Delete a sensitive data profile.
-    # @param id [String] The resource ID.
+    # @param id [String] The ID of the sensitive data profile to delete.
     # @param [Hash] opts the optional parameters
     # @return [DeleteSensitiveDataProfile200Response]
     def delete_sensitive_data_profile(id, opts = {})
@@ -642,7 +774,7 @@ module Falcon
     end
 
     # Delete a sensitive data profile.
-    # @param id [String] The resource ID.
+    # @param id [String] The ID of the sensitive data profile to delete.
     # @param [Hash] opts the optional parameters
     # @return [Array<(DeleteSensitiveDataProfile200Response, Integer, Hash)>] DeleteSensitiveDataProfile200Response data, response status code and response headers
     def delete_sensitive_data_profile_with_http_info(id, opts = {})
@@ -694,8 +826,70 @@ module Falcon
       return data, status_code, headers
     end
 
+    # Delete sensitive data profiles by ID.
+    # @param ids [Array<String>] The IDs of the sensitive data profiles to delete. Comma-separate several IDs. Each ID is deleted on its own: one that does not resolve, or that rules still use, is reported in the response&#39;s errors array rather than failing the call.
+    # @param [Hash] opts the optional parameters
+    # @return [DeleteSensitiveDataProfiles200Response]
+    def delete_sensitive_data_profiles(ids, opts = {})
+      data, _status_code, _headers = delete_sensitive_data_profiles_with_http_info(ids, opts)
+      data
+    end
+
+    # Delete sensitive data profiles by ID.
+    # @param ids [Array<String>] The IDs of the sensitive data profiles to delete. Comma-separate several IDs. Each ID is deleted on its own: one that does not resolve, or that rules still use, is reported in the response&#39;s errors array rather than failing the call.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(DeleteSensitiveDataProfiles200Response, Integer, Hash)>] DeleteSensitiveDataProfiles200Response data, response status code and response headers
+    def delete_sensitive_data_profiles_with_http_info(ids, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SeraphicEnterpriseBrowser.delete_sensitive_data_profiles ...'
+      end
+      # verify the required parameter 'ids' is set
+      if @api_client.config.client_side_validation && ids.nil?
+        fail ArgumentError, "Missing the required parameter 'ids' when calling SeraphicEnterpriseBrowser.delete_sensitive_data_profiles"
+      end
+      # resource path
+      local_var_path = '/seraphic-enterprise-browser/entities/sensitive-data-profiles/v2'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'ids'] = @api_client.build_collection_param(ids, :csv)
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeleteSensitiveDataProfiles200Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"SeraphicEnterpriseBrowser.delete_sensitive_data_profiles",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SeraphicEnterpriseBrowser#delete_sensitive_data_profiles\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Delete URLs and domains from an integration list.
-    # @param id [String] The resource ID.
+    # @param id [String] The ID of the URL/domain integration.
     # @param body [UrlDomainListRequest] The integration to remove from, and the URLs and domains to remove. Both fields are required and urls must be non-empty.
     # @param [Hash] opts the optional parameters
     # @return [AddUrlDomainList200Response]
@@ -705,7 +899,7 @@ module Falcon
     end
 
     # Delete URLs and domains from an integration list.
-    # @param id [String] The resource ID.
+    # @param id [String] The ID of the URL/domain integration.
     # @param body [UrlDomainListRequest] The integration to remove from, and the URLs and domains to remove. Both fields are required and urls must be non-empty.
     # @param [Hash] opts the optional parameters
     # @return [Array<(AddUrlDomainList200Response, Integer, Hash)>] AddUrlDomainList200Response data, response status code and response headers
@@ -768,7 +962,7 @@ module Falcon
     end
 
     # Retrieve agents by ID.
-    # @param ids [Array<String>] One or more resource IDs.
+    # @param ids [Array<String>] The IDs of the agents to retrieve. Comma-separate several IDs.
     # @param [Hash] opts the optional parameters
     # @return [ActivateAgents200Response]
     def get_agents(ids, opts = {})
@@ -777,7 +971,7 @@ module Falcon
     end
 
     # Retrieve agents by ID.
-    # @param ids [Array<String>] One or more resource IDs.
+    # @param ids [Array<String>] The IDs of the agents to retrieve. Comma-separate several IDs.
     # @param [Hash] opts the optional parameters
     # @return [Array<(ActivateAgents200Response, Integer, Hash)>] ActivateAgents200Response data, response status code and response headers
     def get_agents_with_http_info(ids, opts = {})
@@ -830,25 +1024,25 @@ module Falcon
     end
 
     # Retrieve audit log entries by ID.
-    # @param ids [Array<String>] One or more resource IDs.
+    # @param ids [Array<String>] The IDs of the audit log to retrieve. Comma-separate several IDs.
     # @param [Hash] opts the optional parameters
-    # @return [GetAuditLogsMixin0200Response]
-    def get_audit_logs_mixin0(ids, opts = {})
-      data, _status_code, _headers = get_audit_logs_mixin0_with_http_info(ids, opts)
+    # @return [GetAuditLogEntries200Response]
+    def get_audit_log_entries(ids, opts = {})
+      data, _status_code, _headers = get_audit_log_entries_with_http_info(ids, opts)
       data
     end
 
     # Retrieve audit log entries by ID.
-    # @param ids [Array<String>] One or more resource IDs.
+    # @param ids [Array<String>] The IDs of the audit log to retrieve. Comma-separate several IDs.
     # @param [Hash] opts the optional parameters
-    # @return [Array<(GetAuditLogsMixin0200Response, Integer, Hash)>] GetAuditLogsMixin0200Response data, response status code and response headers
-    def get_audit_logs_mixin0_with_http_info(ids, opts = {})
+    # @return [Array<(GetAuditLogEntries200Response, Integer, Hash)>] GetAuditLogEntries200Response data, response status code and response headers
+    def get_audit_log_entries_with_http_info(ids, opts = {})
       if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: SeraphicEnterpriseBrowser.get_audit_logs_mixin0 ...'
+        @api_client.config.logger.debug 'Calling API: SeraphicEnterpriseBrowser.get_audit_log_entries ...'
       end
       # verify the required parameter 'ids' is set
       if @api_client.config.client_side_validation && ids.nil?
-        fail ArgumentError, "Missing the required parameter 'ids' when calling SeraphicEnterpriseBrowser.get_audit_logs_mixin0"
+        fail ArgumentError, "Missing the required parameter 'ids' when calling SeraphicEnterpriseBrowser.get_audit_log_entries"
       end
       # resource path
       local_var_path = '/seraphic-enterprise-browser/entities/audit-logs/v1'
@@ -869,13 +1063,13 @@ module Falcon
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'GetAuditLogsMixin0200Response'
+      return_type = opts[:debug_return_type] || 'GetAuditLogEntries200Response'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['oauth2']
 
       new_options = opts.merge(
-        :operation => :"SeraphicEnterpriseBrowser.get_audit_logs_mixin0",
+        :operation => :"SeraphicEnterpriseBrowser.get_audit_log_entries",
         :header_params => header_params,
         :query_params => query_params,
         :form_params => form_params,
@@ -886,13 +1080,75 @@ module Falcon
 
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: SeraphicEnterpriseBrowser#get_audit_logs_mixin0\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+        @api_client.config.logger.debug "API called: SeraphicEnterpriseBrowser#get_audit_log_entries\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Retrieve browser extensions by ID. An ID that does not resolve is reported in errors[] with code 404.
+    # @param ids [Array<String>] The IDs of the browser extensions to retrieve. Comma-separate several IDs. At most 100 IDs per request; more is a 400.
+    # @param [Hash] opts the optional parameters
+    # @return [CombinedQueryBrowserExtensions200Response]
+    def get_browser_extensions(ids, opts = {})
+      data, _status_code, _headers = get_browser_extensions_with_http_info(ids, opts)
+      data
+    end
+
+    # Retrieve browser extensions by ID. An ID that does not resolve is reported in errors[] with code 404.
+    # @param ids [Array<String>] The IDs of the browser extensions to retrieve. Comma-separate several IDs. At most 100 IDs per request; more is a 400.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(CombinedQueryBrowserExtensions200Response, Integer, Hash)>] CombinedQueryBrowserExtensions200Response data, response status code and response headers
+    def get_browser_extensions_with_http_info(ids, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SeraphicEnterpriseBrowser.get_browser_extensions ...'
+      end
+      # verify the required parameter 'ids' is set
+      if @api_client.config.client_side_validation && ids.nil?
+        fail ArgumentError, "Missing the required parameter 'ids' when calling SeraphicEnterpriseBrowser.get_browser_extensions"
+      end
+      # resource path
+      local_var_path = '/seraphic-enterprise-browser/entities/browser-extensions/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'ids'] = @api_client.build_collection_param(ids, :csv)
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'CombinedQueryBrowserExtensions200Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"SeraphicEnterpriseBrowser.get_browser_extensions",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SeraphicEnterpriseBrowser#get_browser_extensions\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
 
     # Retrieve destination groups by ID.
-    # @param ids [Array<String>] One or more resource IDs.
+    # @param ids [Array<String>] The IDs of the destination groups to retrieve. Comma-separate several IDs.
     # @param [Hash] opts the optional parameters
     # @return [GetDestinationGroups200Response]
     def get_destination_groups(ids, opts = {})
@@ -901,7 +1157,7 @@ module Falcon
     end
 
     # Retrieve destination groups by ID.
-    # @param ids [Array<String>] One or more resource IDs.
+    # @param ids [Array<String>] The IDs of the destination groups to retrieve. Comma-separate several IDs.
     # @param [Hash] opts the optional parameters
     # @return [Array<(GetDestinationGroups200Response, Integer, Hash)>] GetDestinationGroups200Response data, response status code and response headers
     def get_destination_groups_with_http_info(ids, opts = {})
@@ -954,8 +1210,8 @@ module Falcon
     end
 
     # Retrieve browser-extension risk analysis by store and extension ID.
-    # @param store [String] The extension store platform.
-    # @param id [String] The extension ID.
+    # @param store [String] The store the extension is published in.
+    # @param id [String] The ID of the extension to analyze. This is the store&#39;s own extension ID.
     # @param [Hash] opts the optional parameters
     # @return [GetExtensionAnalysis200Response]
     def get_extension_analysis(store, id, opts = {})
@@ -964,8 +1220,8 @@ module Falcon
     end
 
     # Retrieve browser-extension risk analysis by store and extension ID.
-    # @param store [String] The extension store platform.
-    # @param id [String] The extension ID.
+    # @param store [String] The store the extension is published in.
+    # @param id [String] The ID of the extension to analyze. This is the store&#39;s own extension ID.
     # @param [Hash] opts the optional parameters
     # @return [Array<(GetExtensionAnalysis200Response, Integer, Hash)>] GetExtensionAnalysis200Response data, response status code and response headers
     def get_extension_analysis_with_http_info(store, id, opts = {})
@@ -1028,7 +1284,7 @@ module Falcon
     end
 
     # Retrieve rules by ID.
-    # @param ids [Array<String>] One or more resource IDs.
+    # @param ids [Array<String>] The IDs of the rules to retrieve. Comma-separate several IDs.
     # @param [Hash] opts the optional parameters
     # @return [GetRules200Response]
     def get_rules(ids, opts = {})
@@ -1037,7 +1293,7 @@ module Falcon
     end
 
     # Retrieve rules by ID.
-    # @param ids [Array<String>] One or more resource IDs.
+    # @param ids [Array<String>] The IDs of the rules to retrieve. Comma-separate several IDs.
     # @param [Hash] opts the optional parameters
     # @return [Array<(GetRules200Response, Integer, Hash)>] GetRules200Response data, response status code and response headers
     def get_rules_with_http_info(ids, opts = {})
@@ -1090,7 +1346,7 @@ module Falcon
     end
 
     # Retrieve sensitive data profiles by ID, with the rules that reference them.
-    # @param ids [Array<String>] One or more resource IDs.
+    # @param ids [Array<String>] The IDs of the sensitive data profiles to retrieve. Comma-separate several IDs.
     # @param [Hash] opts the optional parameters
     # @return [GetSensitiveDataProfiles200Response]
     def get_sensitive_data_profiles(ids, opts = {})
@@ -1099,7 +1355,7 @@ module Falcon
     end
 
     # Retrieve sensitive data profiles by ID, with the rules that reference them.
-    # @param ids [Array<String>] One or more resource IDs.
+    # @param ids [Array<String>] The IDs of the sensitive data profiles to retrieve. Comma-separate several IDs.
     # @param [Hash] opts the optional parameters
     # @return [Array<(GetSensitiveDataProfiles200Response, Integer, Hash)>] GetSensitiveDataProfiles200Response data, response status code and response headers
     def get_sensitive_data_profiles_with_http_info(ids, opts = {})
@@ -1207,10 +1463,10 @@ module Falcon
     end
 
     # Retrieve URL/domain integration lists by ID.
-    # @param ids [Array<String>] One or more resource IDs.
+    # @param ids [Array<String>] The IDs of the URL/domain integrations to retrieve. Comma-separate several IDs.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :skip Number of items to skip. Default 0.
-    # @option opts [Integer] :limit Maximum items to return. Default 50.
+    # @option opts [Integer] :skip The number of list entries to skip before returning results. Default 0.
+    # @option opts [Integer] :limit The maximum number of list entries to return. Default 50.
     # @return [GetUrlDomainLists200Response]
     def get_url_domain_lists(ids, opts = {})
       data, _status_code, _headers = get_url_domain_lists_with_http_info(ids, opts)
@@ -1218,10 +1474,10 @@ module Falcon
     end
 
     # Retrieve URL/domain integration lists by ID.
-    # @param ids [Array<String>] One or more resource IDs.
+    # @param ids [Array<String>] The IDs of the URL/domain integrations to retrieve. Comma-separate several IDs.
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :skip Number of items to skip. Default 0.
-    # @option opts [Integer] :limit Maximum items to return. Default 50.
+    # @option opts [Integer] :skip The number of list entries to skip before returning results. Default 0.
+    # @option opts [Integer] :limit The maximum number of list entries to return. Default 50.
     # @return [Array<(GetUrlDomainLists200Response, Integer, Hash)>] GetUrlDomainLists200Response data, response status code and response headers
     def get_url_domain_lists_with_http_info(ids, opts = {})
       if @api_client.config.debugging
@@ -1275,7 +1531,7 @@ module Falcon
     end
 
     # Query agent IDs by filter, sort and pagination. limit accepts up to 1000.
-    # @param body [AgentQuery] Filter, sort and pagination for the agent search. limit accepts up to 1000. filter.protection_type is honoured here.
+    # @param body [AgentQuery] Filter, sort and pagination for the agent search. limit accepts up to 1000.
     # @param [Hash] opts the optional parameters
     # @return [DeleteSensitiveDataProfile200Response]
     def query_agents(body, opts = {})
@@ -1284,7 +1540,7 @@ module Falcon
     end
 
     # Query agent IDs by filter, sort and pagination. limit accepts up to 1000.
-    # @param body [AgentQuery] Filter, sort and pagination for the agent search. limit accepts up to 1000. filter.protection_type is honoured here.
+    # @param body [AgentQuery] Filter, sort and pagination for the agent search. limit accepts up to 1000.
     # @param [Hash] opts the optional parameters
     # @return [Array<(DeleteSensitiveDataProfile200Response, Integer, Hash)>] DeleteSensitiveDataProfile200Response data, response status code and response headers
     def query_agents_with_http_info(body, opts = {})
@@ -1336,6 +1592,138 @@ module Falcon
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: SeraphicEnterpriseBrowser#query_agents\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Query audit log IDs by filter, sort and pagination.
+    # @param body [AuditLogQuery] Filter, sort and pagination for the audit-log search. start and end are required; console rejects a body without them. Returns matching entry IDs, which the entities operation then resolves to records.
+    # @param [Hash] opts the optional parameters
+    # @return [DeleteSensitiveDataProfile200Response]
+    def query_audit_log_entries(body, opts = {})
+      data, _status_code, _headers = query_audit_log_entries_with_http_info(body, opts)
+      data
+    end
+
+    # Query audit log IDs by filter, sort and pagination.
+    # @param body [AuditLogQuery] Filter, sort and pagination for the audit-log search. start and end are required; console rejects a body without them. Returns matching entry IDs, which the entities operation then resolves to records.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(DeleteSensitiveDataProfile200Response, Integer, Hash)>] DeleteSensitiveDataProfile200Response data, response status code and response headers
+    def query_audit_log_entries_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SeraphicEnterpriseBrowser.query_audit_log_entries ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling SeraphicEnterpriseBrowser.query_audit_log_entries"
+      end
+      # resource path
+      local_var_path = '/seraphic-enterprise-browser/queries/audit-logs/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+        header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeleteSensitiveDataProfile200Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"SeraphicEnterpriseBrowser.query_audit_log_entries",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SeraphicEnterpriseBrowser#query_audit_log_entries\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Query browser extension IDs by filter, sort and pagination.
+    # @param body [BrowserExtensionQuery] Filter, sort and pagination for the browser-extension inventory search. limit accepts up to 1000, and search is a case-insensitive substring match. Returns matching extension IDs, which the entities operation then resolves to records, up to 100 IDs per request.
+    # @param [Hash] opts the optional parameters
+    # @return [DeleteSensitiveDataProfile200Response]
+    def query_browser_extensions(body, opts = {})
+      data, _status_code, _headers = query_browser_extensions_with_http_info(body, opts)
+      data
+    end
+
+    # Query browser extension IDs by filter, sort and pagination.
+    # @param body [BrowserExtensionQuery] Filter, sort and pagination for the browser-extension inventory search. limit accepts up to 1000, and search is a case-insensitive substring match. Returns matching extension IDs, which the entities operation then resolves to records, up to 100 IDs per request.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(DeleteSensitiveDataProfile200Response, Integer, Hash)>] DeleteSensitiveDataProfile200Response data, response status code and response headers
+    def query_browser_extensions_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SeraphicEnterpriseBrowser.query_browser_extensions ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling SeraphicEnterpriseBrowser.query_browser_extensions"
+      end
+      # resource path
+      local_var_path = '/seraphic-enterprise-browser/queries/browser-extensions/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+        header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DeleteSensitiveDataProfile200Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"SeraphicEnterpriseBrowser.query_browser_extensions",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SeraphicEnterpriseBrowser#query_browser_extensions\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1410,9 +1798,9 @@ module Falcon
     # @param category [String] The rule category to query.
     # @param body [RuleQuery] Filter, advanced filter, rule-ID selection, sort and pagination for the rule search. Applies within the category given in the query string.
     # @param [Hash] opts the optional parameters
-    # @return [QueryRulesMixin0200Response]
-    def query_rules_mixin0(category, body, opts = {})
-      data, _status_code, _headers = query_rules_mixin0_with_http_info(category, body, opts)
+    # @return [QueryRulesByCategory200Response]
+    def query_rules_by_category(category, body, opts = {})
+      data, _status_code, _headers = query_rules_by_category_with_http_info(category, body, opts)
       data
     end
 
@@ -1420,14 +1808,14 @@ module Falcon
     # @param category [String] The rule category to query.
     # @param body [RuleQuery] Filter, advanced filter, rule-ID selection, sort and pagination for the rule search. Applies within the category given in the query string.
     # @param [Hash] opts the optional parameters
-    # @return [Array<(QueryRulesMixin0200Response, Integer, Hash)>] QueryRulesMixin0200Response data, response status code and response headers
-    def query_rules_mixin0_with_http_info(category, body, opts = {})
+    # @return [Array<(QueryRulesByCategory200Response, Integer, Hash)>] QueryRulesByCategory200Response data, response status code and response headers
+    def query_rules_by_category_with_http_info(category, body, opts = {})
       if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: SeraphicEnterpriseBrowser.query_rules_mixin0 ...'
+        @api_client.config.logger.debug 'Calling API: SeraphicEnterpriseBrowser.query_rules_by_category ...'
       end
       # verify the required parameter 'category' is set
       if @api_client.config.client_side_validation && category.nil?
-        fail ArgumentError, "Missing the required parameter 'category' when calling SeraphicEnterpriseBrowser.query_rules_mixin0"
+        fail ArgumentError, "Missing the required parameter 'category' when calling SeraphicEnterpriseBrowser.query_rules_by_category"
       end
       # verify enum value
       allowable_values = ["general", "protection", "sessions_and_credentials", "content_governance", "dlp", "privacy", "it_hygiene", "telemetry", "proxy", "extensions", "applications"]
@@ -1436,7 +1824,7 @@ module Falcon
       end
       # verify the required parameter 'body' is set
       if @api_client.config.client_side_validation && body.nil?
-        fail ArgumentError, "Missing the required parameter 'body' when calling SeraphicEnterpriseBrowser.query_rules_mixin0"
+        fail ArgumentError, "Missing the required parameter 'body' when calling SeraphicEnterpriseBrowser.query_rules_by_category"
       end
       # resource path
       local_var_path = '/seraphic-enterprise-browser/queries/rules/v1'
@@ -1462,13 +1850,13 @@ module Falcon
       post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
 
       # return_type
-      return_type = opts[:debug_return_type] || 'QueryRulesMixin0200Response'
+      return_type = opts[:debug_return_type] || 'QueryRulesByCategory200Response'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['oauth2']
 
       new_options = opts.merge(
-        :operation => :"SeraphicEnterpriseBrowser.query_rules_mixin0",
+        :operation => :"SeraphicEnterpriseBrowser.query_rules_by_category",
         :header_params => header_params,
         :query_params => query_params,
         :form_params => form_params,
@@ -1479,7 +1867,7 @@ module Falcon
 
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: SeraphicEnterpriseBrowser#query_rules_mixin0\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+        @api_client.config.logger.debug "API called: SeraphicEnterpriseBrowser#query_rules_by_category\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -1550,8 +1938,81 @@ module Falcon
       return data, status_code, headers
     end
 
+    # Partial-update a rule (extensions, targets, destination groups, status).
+    # @param id [String] The ID of the rule.
+    # @param body [RulePatch] The changes to apply. Each field is an independent partial update — extension IDs and names to add or remove, target and destination-group changes, and activation status. These are not applied transactionally; a combined body can half-apply.
+    # @param [Hash] opts the optional parameters
+    # @return [UpdateBrowserRule200Response]
+    def update_browser_rule(id, body, opts = {})
+      data, _status_code, _headers = update_browser_rule_with_http_info(id, body, opts)
+      data
+    end
+
+    # Partial-update a rule (extensions, targets, destination groups, status).
+    # @param id [String] The ID of the rule.
+    # @param body [RulePatch] The changes to apply. Each field is an independent partial update — extension IDs and names to add or remove, target and destination-group changes, and activation status. These are not applied transactionally; a combined body can half-apply.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(UpdateBrowserRule200Response, Integer, Hash)>] UpdateBrowserRule200Response data, response status code and response headers
+    def update_browser_rule_with_http_info(id, body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: SeraphicEnterpriseBrowser.update_browser_rule ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling SeraphicEnterpriseBrowser.update_browser_rule"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling SeraphicEnterpriseBrowser.update_browser_rule"
+      end
+      # resource path
+      local_var_path = '/seraphic-enterprise-browser/entities/rules/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'id'] = id
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+        header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'UpdateBrowserRule200Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"SeraphicEnterpriseBrowser.update_browser_rule",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: SeraphicEnterpriseBrowser#update_browser_rule\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Partial-update a destination group.
-    # @param id [String] The resource ID.
+    # @param id [String] The ID of the destination group.
     # @param body [DestinationGroup] The fields to change on the destination group. Every field is optional; only those present are updated.
     # @param [Hash] opts the optional parameters
     # @return [GetDestinationGroups200Response]
@@ -1561,7 +2022,7 @@ module Falcon
     end
 
     # Partial-update a destination group.
-    # @param id [String] The resource ID.
+    # @param id [String] The ID of the destination group.
     # @param body [DestinationGroup] The fields to change on the destination group. Every field is optional; only those present are updated.
     # @param [Hash] opts the optional parameters
     # @return [Array<(GetDestinationGroups200Response, Integer, Hash)>] GetDestinationGroups200Response data, response status code and response headers
@@ -1623,94 +2084,21 @@ module Falcon
       return data, status_code, headers
     end
 
-    # Partial-update a rule (extensions, targets, destination groups, status).
-    # @param id [String] The resource ID.
-    # @param body [RulePatch] The changes to apply. Each field is an independent partial update — extension IDs and names to add or remove, target and destination-group changes, and activation status. These are not applied transactionally; a combined body can half-apply.
-    # @param [Hash] opts the optional parameters
-    # @return [UpdateRuleMixin0200Response]
-    def update_rule_mixin0(id, body, opts = {})
-      data, _status_code, _headers = update_rule_mixin0_with_http_info(id, body, opts)
-      data
-    end
-
-    # Partial-update a rule (extensions, targets, destination groups, status).
-    # @param id [String] The resource ID.
-    # @param body [RulePatch] The changes to apply. Each field is an independent partial update — extension IDs and names to add or remove, target and destination-group changes, and activation status. These are not applied transactionally; a combined body can half-apply.
-    # @param [Hash] opts the optional parameters
-    # @return [Array<(UpdateRuleMixin0200Response, Integer, Hash)>] UpdateRuleMixin0200Response data, response status code and response headers
-    def update_rule_mixin0_with_http_info(id, body, opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: SeraphicEnterpriseBrowser.update_rule_mixin0 ...'
-      end
-      # verify the required parameter 'id' is set
-      if @api_client.config.client_side_validation && id.nil?
-        fail ArgumentError, "Missing the required parameter 'id' when calling SeraphicEnterpriseBrowser.update_rule_mixin0"
-      end
-      # verify the required parameter 'body' is set
-      if @api_client.config.client_side_validation && body.nil?
-        fail ArgumentError, "Missing the required parameter 'body' when calling SeraphicEnterpriseBrowser.update_rule_mixin0"
-      end
-      # resource path
-      local_var_path = '/seraphic-enterprise-browser/entities/rules/v1'
-
-      # query parameters
-      query_params = opts[:query_params] || {}
-      query_params[:'id'] = id
-
-      # header parameters
-      header_params = opts[:header_params] || {}
-      # HTTP header 'Accept' (if needed)
-      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
-      # HTTP header 'Content-Type'
-      content_type = @api_client.select_header_content_type(['application/json'])
-      if !content_type.nil?
-        header_params['Content-Type'] = content_type
-      end
-
-      # form parameters
-      form_params = opts[:form_params] || {}
-
-      # http body (model)
-      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
-
-      # return_type
-      return_type = opts[:debug_return_type] || 'UpdateRuleMixin0200Response'
-
-      # auth_names
-      auth_names = opts[:debug_auth_names] || ['oauth2']
-
-      new_options = opts.merge(
-        :operation => :"SeraphicEnterpriseBrowser.update_rule_mixin0",
-        :header_params => header_params,
-        :query_params => query_params,
-        :form_params => form_params,
-        :body => post_body,
-        :auth_names => auth_names,
-        :return_type => return_type
-      )
-
-      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: SeraphicEnterpriseBrowser#update_rule_mixin0\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
-    end
-
     # Partial-update a sensitive data profile.
-    # @param id [String] The resource ID.
-    # @param body [SensitiveDataProfile] The fields to change on the sensitive data profile. Every field is optional, but at least one must be present or console rejects the request.
+    # @param id [String] The ID of the sensitive data profile to update.
+    # @param body [SensitiveDataProfile] The fields to change on the sensitive data profile. Every field is optional, but at least one must be present or console rejects the request. custom_regex and predefined_piis each replace the profile&#39;s whole list, and an empty array is rejected with 400. Each custom regex must be a valid regular expression.
     # @param [Hash] opts the optional parameters
-    # @return [CreateSensitiveDataProfile201Response]
+    # @return [UpdateSensitiveDataProfile200Response]
     def update_sensitive_data_profile(id, body, opts = {})
       data, _status_code, _headers = update_sensitive_data_profile_with_http_info(id, body, opts)
       data
     end
 
     # Partial-update a sensitive data profile.
-    # @param id [String] The resource ID.
-    # @param body [SensitiveDataProfile] The fields to change on the sensitive data profile. Every field is optional, but at least one must be present or console rejects the request.
+    # @param id [String] The ID of the sensitive data profile to update.
+    # @param body [SensitiveDataProfile] The fields to change on the sensitive data profile. Every field is optional, but at least one must be present or console rejects the request. custom_regex and predefined_piis each replace the profile&#39;s whole list, and an empty array is rejected with 400. Each custom regex must be a valid regular expression.
     # @param [Hash] opts the optional parameters
-    # @return [Array<(CreateSensitiveDataProfile201Response, Integer, Hash)>] CreateSensitiveDataProfile201Response data, response status code and response headers
+    # @return [Array<(UpdateSensitiveDataProfile200Response, Integer, Hash)>] UpdateSensitiveDataProfile200Response data, response status code and response headers
     def update_sensitive_data_profile_with_http_info(id, body, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: SeraphicEnterpriseBrowser.update_sensitive_data_profile ...'
@@ -1747,7 +2135,7 @@ module Falcon
       post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
 
       # return_type
-      return_type = opts[:debug_return_type] || 'CreateSensitiveDataProfile201Response'
+      return_type = opts[:debug_return_type] || 'UpdateSensitiveDataProfile200Response'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['oauth2']

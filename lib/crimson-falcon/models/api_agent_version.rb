@@ -73,6 +73,10 @@ module Falcon
 
     attr_accessor :project_id
 
+    attr_accessor :published_at
+
+    attr_accessor :published_by
+
     attr_accessor :semantic_version
 
     attr_accessor :skill_ids
@@ -111,6 +115,8 @@ module Falcon
         :'output_format' => :'output_format',
         :'parent_version_ids' => :'parent_version_ids',
         :'project_id' => :'project_id',
+        :'published_at' => :'published_at',
+        :'published_by' => :'published_by',
         :'semantic_version' => :'semantic_version',
         :'skill_ids' => :'skill_ids',
         :'system_prompt' => :'system_prompt',
@@ -150,6 +156,8 @@ module Falcon
         :'output_format' => :'ApiAgentOutputFormat',
         :'parent_version_ids' => :'Array<String>',
         :'project_id' => :'String',
+        :'published_at' => :'Time',
+        :'published_by' => :'ApiUser',
         :'semantic_version' => :'String',
         :'skill_ids' => :'Array<String>',
         :'system_prompt' => :'String',
@@ -271,6 +279,14 @@ module Falcon
         self.project_id = attributes[:'project_id']
       end
 
+      if attributes.key?(:'published_at')
+        self.published_at = attributes[:'published_at']
+      end
+
+      if attributes.key?(:'published_by')
+        self.published_by = attributes[:'published_by']
+      end
+
       if attributes.key?(:'semantic_version')
         self.semantic_version = attributes[:'semantic_version']
       end
@@ -380,6 +396,14 @@ module Falcon
         invalid_properties.push('invalid value for "parent_version_ids", parent_version_ids cannot be nil.')
       end
 
+      if @published_at.nil?
+        invalid_properties.push('invalid value for "published_at", published_at cannot be nil.')
+      end
+
+      if @published_by.nil?
+        invalid_properties.push('invalid value for "published_by", published_by cannot be nil.')
+      end
+
       if @skill_ids.nil?
         invalid_properties.push('invalid value for "skill_ids", skill_ids cannot be nil.')
       end
@@ -428,6 +452,8 @@ module Falcon
       return false if @name.nil?
       return false if @output_format.nil?
       return false if @parent_version_ids.nil?
+      return false if @published_at.nil?
+      return false if @published_by.nil?
       return false if @skill_ids.nil?
       return false if @system_prompt.nil?
       return false if @targeting_config.nil?
@@ -463,6 +489,8 @@ module Falcon
           output_format == o.output_format &&
           parent_version_ids == o.parent_version_ids &&
           project_id == o.project_id &&
+          published_at == o.published_at &&
+          published_by == o.published_by &&
           semantic_version == o.semantic_version &&
           skill_ids == o.skill_ids &&
           system_prompt == o.system_prompt &&
@@ -481,7 +509,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [agent_id, cid, compaction_config, created_at, created_by, description, flight_control_config, id, input_format, is_enabled, is_in_sync, is_published, knowledge_base_ids, metadata, metadata_updated_at, model, model_config, name, output_format, parent_version_ids, project_id, semantic_version, skill_ids, system_prompt, targeting_config, tools, updated_at, updated_by].hash
+      [agent_id, cid, compaction_config, created_at, created_by, description, flight_control_config, id, input_format, is_enabled, is_in_sync, is_published, knowledge_base_ids, metadata, metadata_updated_at, model, model_config, name, output_format, parent_version_ids, project_id, published_at, published_by, semantic_version, skill_ids, system_prompt, targeting_config, tools, updated_at, updated_by].hash
     end
 
     # Builds the object from hash

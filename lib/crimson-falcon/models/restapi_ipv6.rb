@@ -46,7 +46,7 @@ module Falcon
     # ISO 3166-1 alpha-2 code of the country the address is located in
     attr_accessor :country_code
 
-    attr_accessor :honeypot_intelligence
+    attr_accessor :external_exposure
 
     # This can be one of: `AdversaryControlled`, `CDN`, `PublicDNSResolver`, `CaptivePortal`, `DNSSinkhole`, `DNSRootServer`, `HoneypotHoneypot`, etc.
     attr_accessor :ip_properties
@@ -56,6 +56,8 @@ module Falcon
 
     # Internet service provider
     attr_accessor :isp
+
+    attr_accessor :observed_activity
 
     # Organization associated with the address, often but not always the ISP
     attr_accessor :organization
@@ -68,10 +70,11 @@ module Falcon
         :'city' => :'City',
         :'country' => :'Country',
         :'country_code' => :'CountryCode',
-        :'honeypot_intelligence' => :'HoneypotIntelligence',
+        :'external_exposure' => :'ExternalExposure',
         :'ip_properties' => :'IPProperties',
         :'ipv6' => :'IPv6',
         :'isp' => :'ISP',
+        :'observed_activity' => :'ObservedActivity',
         :'organization' => :'Organization'
       }
     end
@@ -89,10 +92,11 @@ module Falcon
         :'city' => :'String',
         :'country' => :'String',
         :'country_code' => :'String',
-        :'honeypot_intelligence' => :'RestapiHoneypotIntelligence',
+        :'external_exposure' => :'RestapiExternalExposure',
         :'ip_properties' => :'Array<String>',
         :'ipv6' => :'String',
         :'isp' => :'String',
+        :'observed_activity' => :'RestapiObservedActivity',
         :'organization' => :'String'
       }
     end
@@ -140,8 +144,8 @@ module Falcon
         self.country_code = attributes[:'country_code']
       end
 
-      if attributes.key?(:'honeypot_intelligence')
-        self.honeypot_intelligence = attributes[:'honeypot_intelligence']
+      if attributes.key?(:'external_exposure')
+        self.external_exposure = attributes[:'external_exposure']
       end
 
       if attributes.key?(:'ip_properties')
@@ -156,6 +160,10 @@ module Falcon
 
       if attributes.key?(:'isp')
         self.isp = attributes[:'isp']
+      end
+
+      if attributes.key?(:'observed_activity')
+        self.observed_activity = attributes[:'observed_activity']
       end
 
       if attributes.key?(:'organization')
@@ -186,10 +194,11 @@ module Falcon
           city == o.city &&
           country == o.country &&
           country_code == o.country_code &&
-          honeypot_intelligence == o.honeypot_intelligence &&
+          external_exposure == o.external_exposure &&
           ip_properties == o.ip_properties &&
           ipv6 == o.ipv6 &&
           isp == o.isp &&
+          observed_activity == o.observed_activity &&
           organization == o.organization
     end
 
@@ -202,7 +211,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [asn, asn_org, city, country, country_code, honeypot_intelligence, ip_properties, ipv6, isp, organization].hash
+      [asn, asn_org, city, country, country_code, external_exposure, ip_properties, ipv6, isp, observed_activity, organization].hash
     end
 
     # Builds the object from hash

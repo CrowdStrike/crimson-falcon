@@ -43,6 +43,10 @@ module Falcon
 
     attr_accessor :initiated_by
 
+    attr_accessor :patches_blocked
+
+    attr_accessor :patches_matched
+
     attr_accessor :patches_targeted
 
     attr_accessor :platforms
@@ -80,6 +84,8 @@ module Falcon
         :'id' => :'id',
         :'initiated_at' => :'initiated_at',
         :'initiated_by' => :'initiated_by',
+        :'patches_blocked' => :'patches_blocked',
+        :'patches_matched' => :'patches_matched',
         :'patches_targeted' => :'patches_targeted',
         :'platforms' => :'platforms',
         :'status' => :'status'
@@ -100,6 +106,8 @@ module Falcon
         :'id' => :'String',
         :'initiated_at' => :'Time',
         :'initiated_by' => :'String',
+        :'patches_blocked' => :'Integer',
+        :'patches_matched' => :'Integer',
         :'patches_targeted' => :'Integer',
         :'platforms' => :'Array<String>',
         :'status' => :'String'
@@ -151,6 +159,14 @@ module Falcon
         self.initiated_by = attributes[:'initiated_by']
       end
 
+      if attributes.key?(:'patches_blocked')
+        self.patches_blocked = attributes[:'patches_blocked']
+      end
+
+      if attributes.key?(:'patches_matched')
+        self.patches_matched = attributes[:'patches_matched']
+      end
+
       if attributes.key?(:'patches_targeted')
         self.patches_targeted = attributes[:'patches_targeted']
       end
@@ -186,6 +202,14 @@ module Falcon
         invalid_properties.push('invalid value for "initiated_at", initiated_at cannot be nil.')
       end
 
+      if @patches_blocked.nil?
+        invalid_properties.push('invalid value for "patches_blocked", patches_blocked cannot be nil.')
+      end
+
+      if @patches_matched.nil?
+        invalid_properties.push('invalid value for "patches_matched", patches_matched cannot be nil.')
+      end
+
       if @patches_targeted.nil?
         invalid_properties.push('invalid value for "patches_targeted", patches_targeted cannot be nil.')
       end
@@ -208,6 +232,8 @@ module Falcon
       return false if @hosts_targeted.nil?
       return false if @id.nil?
       return false if @initiated_at.nil?
+      return false if @patches_blocked.nil?
+      return false if @patches_matched.nil?
       return false if @patches_targeted.nil?
       return false if @platforms.nil?
       return false if @status.nil?
@@ -237,6 +263,8 @@ module Falcon
           id == o.id &&
           initiated_at == o.initiated_at &&
           initiated_by == o.initiated_by &&
+          patches_blocked == o.patches_blocked &&
+          patches_matched == o.patches_matched &&
           patches_targeted == o.patches_targeted &&
           platforms == o.platforms &&
           status == o.status
@@ -251,7 +279,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [completed_at, deployment_config, hosts_targeted, id, initiated_at, initiated_by, patches_targeted, platforms, status].hash
+      [completed_at, deployment_config, hosts_targeted, id, initiated_at, initiated_by, patches_blocked, patches_matched, patches_targeted, platforms, status].hash
     end
 
     # Builds the object from hash

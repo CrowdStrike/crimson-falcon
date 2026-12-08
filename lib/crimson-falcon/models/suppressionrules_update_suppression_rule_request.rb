@@ -78,7 +78,7 @@ module Falcon
         :'description' => :'String',
         :'id' => :'String',
         :'name' => :'String',
-        :'rule_selection_filter' => :'SuppressionrulesRuleSelectionFilter',
+        :'rule_selection_filter' => :'ApimodelsRuleSelectionFilter',
         :'rule_selection_type' => :'String',
         :'scope_asset_filter' => :'SuppressionrulesScopeAssetFilter',
         :'scope_type' => :'String',

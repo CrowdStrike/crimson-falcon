@@ -35,11 +35,14 @@ module Falcon
 
     attr_accessor :folder_name
 
+    attr_accessor :organization_id
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'folder_id' => :'folder_id',
-        :'folder_name' => :'folder_name'
+        :'folder_name' => :'folder_name',
+        :'organization_id' => :'organization_id'
       }
     end
 
@@ -52,7 +55,8 @@ module Falcon
     def self.openapi_types
       {
         :'folder_id' => :'String',
-        :'folder_name' => :'String'
+        :'folder_name' => :'String',
+        :'organization_id' => :'String'
       }
     end
 
@@ -84,6 +88,10 @@ module Falcon
       if attributes.key?(:'folder_name')
         self.folder_name = attributes[:'folder_name']
       end
+
+      if attributes.key?(:'organization_id')
+        self.organization_id = attributes[:'organization_id']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -105,7 +113,8 @@ module Falcon
       return true if self.equal?(o)
       self.class == o.class &&
           folder_id == o.folder_id &&
-          folder_name == o.folder_name
+          folder_name == o.folder_name &&
+          organization_id == o.organization_id
     end
 
     # @see the `==` method
@@ -117,7 +126,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [folder_id, folder_name].hash
+      [folder_id, folder_name, organization_id].hash
     end
 
     # Builds the object from hash

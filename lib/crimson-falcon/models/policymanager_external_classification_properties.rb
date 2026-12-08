@@ -118,6 +118,9 @@ module Falcon
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'content_patterns_operator',
+        :'evidence_duplication_enabled',
+        :'protection_mode',
       ])
     end
 

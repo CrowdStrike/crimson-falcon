@@ -525,7 +525,7 @@ module Falcon
     end
 
     # POST Dismiss Security Check by ID
-    # Perform dismiss to a security check
+    # Dismiss a security check in any status (Failed, Passed or already Dismissed), as the console's Dismiss does. Dismissing an already-dismissed check replaces its reason and snooze duration
     # @param id [String] Security Check ID
     # @param body [DismissSecurityCheckV3Request]
     # @param [Hash] opts the optional parameters
@@ -536,7 +536,7 @@ module Falcon
     end
 
     # POST Dismiss Security Check by ID
-    # Perform dismiss to a security check
+    # Dismiss a security check in any status (Failed, Passed or already Dismissed), as the console&#39;s Dismiss does. Dismissing an already-dismissed check replaces its reason and snooze duration
     # @param id [String] Security Check ID
     # @param body [DismissSecurityCheckV3Request]
     # @param [Hash] opts the optional parameters

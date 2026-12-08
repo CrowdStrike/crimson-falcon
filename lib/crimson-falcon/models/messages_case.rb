@@ -47,6 +47,8 @@ module Falcon
 
     attr_accessor :detections
 
+    attr_accessor :due_date
+
     attr_accessor :hosts
 
     attr_accessor :id
@@ -86,6 +88,7 @@ module Falcon
         :'cid' => :'cid',
         :'created_time' => :'created_time',
         :'detections' => :'detections',
+        :'due_date' => :'due_date',
         :'hosts' => :'hosts',
         :'id' => :'id',
         :'incidents' => :'incidents',
@@ -119,6 +122,7 @@ module Falcon
         :'cid' => :'String',
         :'created_time' => :'String',
         :'detections' => :'Array<MessagesDetection>',
+        :'due_date' => :'String',
         :'hosts' => :'Array<String>',
         :'id' => :'String',
         :'incidents' => :'Array<MessagesIncident>',
@@ -193,6 +197,10 @@ module Falcon
         if (value = attributes[:'detections']).is_a?(Array)
           self.detections = value
         end
+      end
+
+      if attributes.key?(:'due_date')
+        self.due_date = attributes[:'due_date']
       end
 
       if attributes.key?(:'hosts')
@@ -384,6 +392,7 @@ module Falcon
           cid == o.cid &&
           created_time == o.created_time &&
           detections == o.detections &&
+          due_date == o.due_date &&
           hosts == o.hosts &&
           id == o.id &&
           incidents == o.incidents &&
@@ -409,7 +418,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [aids, assigner, attachments, body, case_type, cid, created_time, detections, hosts, id, incidents, ip_addresses, key, last_modified_time, malware_submission_id, malware_submission_url, recon_rule_type, resolution_time, rfi_id, status, title, type].hash
+      [aids, assigner, attachments, body, case_type, cid, created_time, detections, due_date, hosts, id, incidents, ip_addresses, key, last_modified_time, malware_submission_id, malware_submission_url, recon_rule_type, resolution_time, rfi_id, status, title, type].hash
     end
 
     # Builds the object from hash

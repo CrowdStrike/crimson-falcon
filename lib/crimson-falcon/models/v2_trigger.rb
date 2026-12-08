@@ -33,6 +33,8 @@ module Falcon
   class V2Trigger
     attr_accessor :event
 
+    attr_accessor :id
+
     attr_accessor :name
 
     attr_accessor :_next
@@ -51,6 +53,7 @@ module Falcon
     def self.attribute_map
       {
         :'event' => :'event',
+        :'id' => :'id',
         :'name' => :'name',
         :'_next' => :'next',
         :'parameters' => :'parameters',
@@ -70,6 +73,7 @@ module Falcon
     def self.openapi_types
       {
         :'event' => :'String',
+        :'id' => :'String',
         :'name' => :'String',
         :'_next' => :'Array<String>',
         :'parameters' => :'String',
@@ -103,6 +107,10 @@ module Falcon
 
       if attributes.key?(:'event')
         self.event = attributes[:'event']
+      end
+
+      if attributes.key?(:'id')
+        self.id = attributes[:'id']
       end
 
       if attributes.key?(:'name')
@@ -160,6 +168,7 @@ module Falcon
       return true if self.equal?(o)
       self.class == o.class &&
           event == o.event &&
+          id == o.id &&
           name == o.name &&
           _next == o._next &&
           parameters == o.parameters &&
@@ -178,7 +187,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [event, name, _next, parameters, schedule, type, version_constraint, webhook_config].hash
+      [event, id, name, _next, parameters, schedule, type, version_constraint, webhook_config].hash
     end
 
     # Builds the object from hash

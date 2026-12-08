@@ -48,6 +48,19 @@ describe 'ScanningOrchestrator' do
     end
   end
 
+  # unit tests for create_scans_mixin0
+  # Create on-demand scans
+  # Creates one on-demand scan per resource, for an explicit list of asset IDs. Each asset ID must belong to the customer and be of a service type the scan product supports for the customer, or its resource is rejected with an error that names the asset. Per-asset scan outcomes are available from scan-results.
+  # @param authorization Bearer Token
+  # @param body Scans to create
+  # @param [Hash] opts the optional parameters
+  # @return [TypesScansResponse]
+  describe 'create_scans_mixin0 test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   # unit tests for create_schedules
   # Create scanning schedules
   # Create one or more scanning schedules

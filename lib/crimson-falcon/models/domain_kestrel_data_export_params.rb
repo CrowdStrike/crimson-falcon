@@ -41,6 +41,8 @@ module Falcon
 
     attr_accessor :store_headers
 
+    attr_accessor :view_branch_name
+
     attr_accessor :view_id
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -51,6 +53,7 @@ module Falcon
         :'gqe_query' => :'gqe_query',
         :'limit' => :'limit',
         :'store_headers' => :'store_headers',
+        :'view_branch_name' => :'view_branch_name',
         :'view_id' => :'view_id'
       }
     end
@@ -68,6 +71,7 @@ module Falcon
         :'gqe_query' => :'String',
         :'limit' => :'Integer',
         :'store_headers' => :'Hash<String, Object>',
+        :'view_branch_name' => :'String',
         :'view_id' => :'String'
       }
     end
@@ -117,6 +121,10 @@ module Falcon
         end
       end
 
+      if attributes.key?(:'view_branch_name')
+        self.view_branch_name = attributes[:'view_branch_name']
+      end
+
       if attributes.key?(:'view_id')
         self.view_id = attributes[:'view_id']
       end
@@ -134,6 +142,10 @@ module Falcon
         invalid_properties.push('invalid value for "gqe_query", gqe_query cannot be nil.')
       end
 
+      if @view_branch_name.nil?
+        invalid_properties.push('invalid value for "view_branch_name", view_branch_name cannot be nil.')
+      end
+
       if @view_id.nil?
         invalid_properties.push('invalid value for "view_id", view_id cannot be nil.')
       end
@@ -146,6 +158,7 @@ module Falcon
     def valid?
       return false if @export_mapping_v2.nil?
       return false if @gqe_query.nil?
+      return false if @view_branch_name.nil?
       return false if @view_id.nil?
       true
     end
@@ -160,6 +173,7 @@ module Falcon
           gqe_query == o.gqe_query &&
           limit == o.limit &&
           store_headers == o.store_headers &&
+          view_branch_name == o.view_branch_name &&
           view_id == o.view_id
     end
 
@@ -172,7 +186,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [execution_context, export_mapping_v2, gqe_query, limit, store_headers, view_id].hash
+      [execution_context, export_mapping_v2, gqe_query, limit, store_headers, view_branch_name, view_id].hash
     end
 
     # Builds the object from hash

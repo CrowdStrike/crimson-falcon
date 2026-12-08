@@ -41,6 +41,12 @@ describe Falcon::DtoWorkspaceAvailability do
       expect(instance).to be_instance_of(Falcon::DtoWorkspaceAvailability)
     end
   end
+  describe 'test attribute "connected_through_registration"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   describe 'test attribute "customer_id"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/

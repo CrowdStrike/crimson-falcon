@@ -31,19 +31,19 @@ require 'time'
 
 module Falcon
   class SensitiveDataProfile
-    # When true, retrieve only exact regex matches; when false, retrieve all matches.
+    # When true, match only exact matches. Default false.
     attr_accessor :apply_exact_match
 
-    # Custom regular expressions to apply.
+    # Custom patterns to apply.
     attr_accessor :custom_regex
 
     # The sensitive data profile description.
     attr_accessor :description
 
-    # The sensitive data profile name.
+    # The sensitive data profile name. Required on create, minimum 2 characters.
     attr_accessor :name
 
-    # The predefined PII detectors to apply.
+    # The built-in PII detectors to apply.
     attr_accessor :predefined_piis
 
     # Attribute mapping from ruby-style variable name to JSON key.

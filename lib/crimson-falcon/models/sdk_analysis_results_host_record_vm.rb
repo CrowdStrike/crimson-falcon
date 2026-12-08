@@ -35,9 +35,15 @@ module Falcon
 
     attr_accessor :aid
 
+    attr_accessor :asset_id
+
     attr_accessor :cloud_instance_id
 
+    attr_accessor :csrn
+
     attr_accessor :device_ip
+
+    attr_accessor :host_id
 
     attr_accessor :hostname
 
@@ -45,16 +51,22 @@ module Falcon
 
     attr_accessor :observed_ip
 
+    attr_accessor :qualified_csrn
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'agent_ip' => :'agent_ip',
         :'aid' => :'aid',
+        :'asset_id' => :'asset_id',
         :'cloud_instance_id' => :'cloud_instance_id',
+        :'csrn' => :'csrn',
         :'device_ip' => :'device_ip',
+        :'host_id' => :'host_id',
         :'hostname' => :'hostname',
         :'local_ip' => :'local_ip',
-        :'observed_ip' => :'observed_ip'
+        :'observed_ip' => :'observed_ip',
+        :'qualified_csrn' => :'qualified_csrn'
       }
     end
 
@@ -68,11 +80,15 @@ module Falcon
       {
         :'agent_ip' => :'String',
         :'aid' => :'String',
+        :'asset_id' => :'String',
         :'cloud_instance_id' => :'String',
+        :'csrn' => :'String',
         :'device_ip' => :'String',
+        :'host_id' => :'String',
         :'hostname' => :'String',
         :'local_ip' => :'String',
-        :'observed_ip' => :'String'
+        :'observed_ip' => :'String',
+        :'qualified_csrn' => :'String'
       }
     end
 
@@ -105,12 +121,24 @@ module Falcon
         self.aid = attributes[:'aid']
       end
 
+      if attributes.key?(:'asset_id')
+        self.asset_id = attributes[:'asset_id']
+      end
+
       if attributes.key?(:'cloud_instance_id')
         self.cloud_instance_id = attributes[:'cloud_instance_id']
       end
 
+      if attributes.key?(:'csrn')
+        self.csrn = attributes[:'csrn']
+      end
+
       if attributes.key?(:'device_ip')
         self.device_ip = attributes[:'device_ip']
+      end
+
+      if attributes.key?(:'host_id')
+        self.host_id = attributes[:'host_id']
       end
 
       if attributes.key?(:'hostname')
@@ -123,6 +151,10 @@ module Falcon
 
       if attributes.key?(:'observed_ip')
         self.observed_ip = attributes[:'observed_ip']
+      end
+
+      if attributes.key?(:'qualified_csrn')
+        self.qualified_csrn = attributes[:'qualified_csrn']
       end
     end
 
@@ -144,6 +176,10 @@ module Falcon
 
       if @device_ip.nil?
         invalid_properties.push('invalid value for "device_ip", device_ip cannot be nil.')
+      end
+
+      if @host_id.nil?
+        invalid_properties.push('invalid value for "host_id", host_id cannot be nil.')
       end
 
       if @hostname.nil?
@@ -168,6 +204,7 @@ module Falcon
       return false if @aid.nil?
       return false if @cloud_instance_id.nil?
       return false if @device_ip.nil?
+      return false if @host_id.nil?
       return false if @hostname.nil?
       return false if @local_ip.nil?
       return false if @observed_ip.nil?
@@ -181,11 +218,15 @@ module Falcon
       self.class == o.class &&
           agent_ip == o.agent_ip &&
           aid == o.aid &&
+          asset_id == o.asset_id &&
           cloud_instance_id == o.cloud_instance_id &&
+          csrn == o.csrn &&
           device_ip == o.device_ip &&
+          host_id == o.host_id &&
           hostname == o.hostname &&
           local_ip == o.local_ip &&
-          observed_ip == o.observed_ip
+          observed_ip == o.observed_ip &&
+          qualified_csrn == o.qualified_csrn
     end
 
     # @see the `==` method
@@ -197,7 +238,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [agent_ip, aid, cloud_instance_id, device_ip, hostname, local_ip, observed_ip].hash
+      [agent_ip, aid, asset_id, cloud_instance_id, csrn, device_ip, host_id, hostname, local_ip, observed_ip, qualified_csrn].hash
     end
 
     # Builds the object from hash

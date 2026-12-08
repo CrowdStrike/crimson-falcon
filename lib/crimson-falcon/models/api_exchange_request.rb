@@ -31,6 +31,8 @@ require 'time'
 
 module Falcon
   class ApiExchangeRequest
+    attr_accessor :action
+
     attr_accessor :code
 
     attr_accessor :installation_id
@@ -42,6 +44,7 @@ module Falcon
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'action' => :'action',
         :'code' => :'code',
         :'installation_id' => :'installation_id',
         :'org' => :'org',
@@ -57,6 +60,7 @@ module Falcon
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'action' => :'String',
         :'code' => :'String',
         :'installation_id' => :'String',
         :'org' => :'String',
@@ -85,6 +89,10 @@ module Falcon
         h[k.to_sym] = v
       }
 
+      if attributes.key?(:'action')
+        self.action = attributes[:'action']
+      end
+
       if attributes.key?(:'code')
         self.code = attributes[:'code']
       end
@@ -106,6 +114,10 @@ module Falcon
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
+      if @action.nil?
+        invalid_properties.push('invalid value for "action", action cannot be nil.')
+      end
+
       if @code.nil?
         invalid_properties.push('invalid value for "code", code cannot be nil.')
       end
@@ -128,6 +140,7 @@ module Falcon
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
+      return false if @action.nil?
       return false if @code.nil?
       return false if @installation_id.nil?
       return false if @org.nil?
@@ -140,6 +153,7 @@ module Falcon
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          action == o.action &&
           code == o.code &&
           installation_id == o.installation_id &&
           org == o.org &&
@@ -155,7 +169,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [code, installation_id, org, state].hash
+      [action, code, installation_id, org, state].hash
     end
 
     # Builds the object from hash

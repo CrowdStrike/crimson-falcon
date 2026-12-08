@@ -61,6 +61,9 @@ module Falcon
     # label for each entry of a group-array input, e.g. Indicator
     attr_accessor :item_label
 
+    # field to be used as label for each entry of a group-array input, e.g. name, id, description
+    attr_accessor :item_label_field
+
     # specify the position of the label relative to its associated element
     attr_accessor :label_position
 
@@ -110,6 +113,7 @@ module Falcon
         :'hide' => :'hide',
         :'input_type' => :'inputType',
         :'item_label' => :'itemLabel',
+        :'item_label_field' => :'itemLabelField',
         :'label_position' => :'labelPosition',
         :'meta' => :'meta',
         :'navigate_on_success' => :'navigateOnSuccess',
@@ -145,6 +149,7 @@ module Falcon
         :'hide' => :'Boolean',
         :'input_type' => :'String',
         :'item_label' => :'String',
+        :'item_label_field' => :'String',
         :'label_position' => :'String',
         :'meta' => :'JsonschemaMeta',
         :'navigate_on_success' => :'String',
@@ -235,6 +240,10 @@ module Falcon
         self.item_label = attributes[:'item_label']
       end
 
+      if attributes.key?(:'item_label_field')
+        self.item_label_field = attributes[:'item_label_field']
+      end
+
       if attributes.key?(:'label_position')
         self.label_position = attributes[:'label_position']
       end
@@ -316,6 +325,7 @@ module Falcon
           hide == o.hide &&
           input_type == o.input_type &&
           item_label == o.item_label &&
+          item_label_field == o.item_label_field &&
           label_position == o.label_position &&
           meta == o.meta &&
           navigate_on_success == o.navigate_on_success &&
@@ -339,7 +349,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [accept, add_button, columns, component, custom_group_name, duration_options, encoding, footer_action, helper_text, hide, input_type, item_label, label_position, meta, navigate_on_success, placeholder, read_only, row_actions, schema_reference, skip, sky_check, statement, step, tooltip].hash
+      [accept, add_button, columns, component, custom_group_name, duration_options, encoding, footer_action, helper_text, hide, input_type, item_label, item_label_field, label_position, meta, navigate_on_success, placeholder, read_only, row_actions, schema_reference, skip, sky_check, statement, step, tooltip].hash
     end
 
     # Builds the object from hash

@@ -31,31 +31,31 @@ require 'time'
 
 module Falcon
   class DestinationGroup
-    # A list of classifications.
+    # Content classification names in the group.
     attr_accessor :classification
 
-    # A list of countries.
+    # Countries in the group.
     attr_accessor :countries
 
     # The destination group description.
     attr_accessor :description
 
-    # A list of domains.
+    # Domain names in the group.
     attr_accessor :domains
 
-    # A list of IP ranges.
+    # IP ranges in the group, each with range_from and range_to.
     attr_accessor :ips_range
 
-    # A boolean indicating whether to match the specified IP addresses.
+    # Whether the group matches on singleIps and ipsRange.
     attr_accessor :match_ips
 
     # The destination group name.
     attr_accessor :name
 
-    # A list of individual IP addresses.
+    # Individual IP addresses in the group.
     attr_accessor :single_ips
 
-    # A list of top-level domains.
+    # Top-level domains in the group.
     attr_accessor :top_level_domains
 
     # Attribute mapping from ruby-style variable name to JSON key.

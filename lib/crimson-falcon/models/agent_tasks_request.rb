@@ -31,10 +31,10 @@ require 'time'
 
 module Falcon
   class AgentTasksRequest
-    # Actions to perform on agent.
+    # The actions to queue on the agent. Required.
     attr_accessor :actions
 
-    # Time to live (in hours) for the tasks request.
+    # How long the queued actions stay valid, in hours. Default 72, range 1-168.
     attr_accessor :ttl_hours
 
     # Attribute mapping from ruby-style variable name to JSON key.

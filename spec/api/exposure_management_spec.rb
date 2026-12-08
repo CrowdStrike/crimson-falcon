@@ -89,6 +89,8 @@ describe 'ExposureManagement' do
   # unit tests for combined_ecosystem_subsidiaries
   # Retrieves a list of ecosystem subsidiaries with their detailed information.
   # @param [Hash] opts the optional parameters
+  # @option opts [String] :cid Customer ID.
+  # @option opts [String] :id ID.
   # @option opts [Integer] :offset Starting index of result set from which to return subsidiaries
   # @option opts [Integer] :limit The maximum number of subsidiaries to return in the response.
   # @option opts [String] :filter Filter ecosystem subsidiaries

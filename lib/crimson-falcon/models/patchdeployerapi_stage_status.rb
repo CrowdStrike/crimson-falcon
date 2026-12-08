@@ -189,7 +189,7 @@ module Falcon
       return false if @name.nil?
       return false if @order.nil?
       return false if @status.nil?
-      status_validator = EnumAttributeValidator.new('String', ["Pending", "Running", "Completed", "Failed"])
+      status_validator = EnumAttributeValidator.new('String', ["Pending", "Running", "Completed", "Failed", "NotApplicable"])
       return false unless status_validator.valid?(@status)
       true
     end
@@ -197,7 +197,7 @@ module Falcon
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] status Object to be assigned
     def status=(status)
-      validator = EnumAttributeValidator.new('String', ["Pending", "Running", "Completed", "Failed"])
+      validator = EnumAttributeValidator.new('String', ["Pending", "Running", "Completed", "Failed", "NotApplicable"])
       unless validator.valid?(status)
         fail ArgumentError, "invalid value for \"status\", must be one of #{validator.allowable_values}."
       end

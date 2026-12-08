@@ -57,6 +57,8 @@ module Falcon
 
     attr_accessor :container_count
 
+    attr_accessor :container_workload_policy_id
+
     attr_accessor :containers
 
     attr_accessor :created_at
@@ -141,6 +143,7 @@ module Falcon
         :'cluster_id' => :'cluster_id',
         :'cluster_name' => :'cluster_name',
         :'container_count' => :'container_count',
+        :'container_workload_policy_id' => :'container_workload_policy_id',
         :'containers' => :'containers',
         :'created_at' => :'created_at',
         :'deleted_at' => :'deleted_at',
@@ -199,6 +202,7 @@ module Falcon
         :'cluster_id' => :'String',
         :'cluster_name' => :'String',
         :'container_count' => :'Integer',
+        :'container_workload_policy_id' => :'String',
         :'containers' => :'Array<Hash>',
         :'created_at' => :'String',
         :'deleted_at' => :'String',
@@ -311,6 +315,10 @@ module Falcon
 
       if attributes.key?(:'container_count')
         self.container_count = attributes[:'container_count']
+      end
+
+      if attributes.key?(:'container_workload_policy_id')
+        self.container_workload_policy_id = attributes[:'container_workload_policy_id']
       end
 
       if attributes.key?(:'containers')
@@ -516,6 +524,10 @@ module Falcon
         invalid_properties.push('invalid value for "container_count", container_count cannot be nil.')
       end
 
+      if @container_workload_policy_id.nil?
+        invalid_properties.push('invalid value for "container_workload_policy_id", container_workload_policy_id cannot be nil.')
+      end
+
       if @containers.nil?
         invalid_properties.push('invalid value for "containers", containers cannot be nil.')
       end
@@ -667,6 +679,7 @@ module Falcon
       return false if @cluster_id.nil?
       return false if @cluster_name.nil?
       return false if @container_count.nil?
+      return false if @container_workload_policy_id.nil?
       return false if @containers.nil?
       return false if @created_at.nil?
       return false if @first_seen.nil?
@@ -721,6 +734,7 @@ module Falcon
           cluster_id == o.cluster_id &&
           cluster_name == o.cluster_name &&
           container_count == o.container_count &&
+          container_workload_policy_id == o.container_workload_policy_id &&
           containers == o.containers &&
           created_at == o.created_at &&
           deleted_at == o.deleted_at &&
@@ -766,7 +780,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [agents, allow_privilege_escalation, annotations_list, app_name, automount_service_token, cid, cloud_account_id, cloud_name, cloud_region, cloud_service, cluster_id, cluster_name, container_count, containers, created_at, deleted_at, first_seen, host_ipc, host_network, host_pid, image_pull_secrets, ipv4, ipv6, kac_agent_id, labels, labels_list, last_seen, namespace, node_ipv4, node_name, node_selector, node_uid, owner_id, owner_type, pod_external_id, pod_id, pod_name, ports, privileged, resource_status, root_write_access, run_as_root_group, run_as_root_user, scheduler_name, service_account_name, share_process_namespace, volume_mounts].hash
+      [agents, allow_privilege_escalation, annotations_list, app_name, automount_service_token, cid, cloud_account_id, cloud_name, cloud_region, cloud_service, cluster_id, cluster_name, container_count, container_workload_policy_id, containers, created_at, deleted_at, first_seen, host_ipc, host_network, host_pid, image_pull_secrets, ipv4, ipv6, kac_agent_id, labels, labels_list, last_seen, namespace, node_ipv4, node_name, node_selector, node_uid, owner_id, owner_type, pod_external_id, pod_id, pod_name, ports, privileged, resource_status, root_write_access, run_as_root_group, run_as_root_user, scheduler_name, service_account_name, share_process_namespace, volume_mounts].hash
     end
 
     # Builds the object from hash

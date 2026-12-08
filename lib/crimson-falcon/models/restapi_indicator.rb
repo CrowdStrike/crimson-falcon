@@ -38,7 +38,7 @@ module Falcon
 
     attr_accessor :certificates
 
-    # Automated assessment of the indicator, one of: `Clean`, `LikelyBenign`, `Suspicious`, `Malicious`, `Unknown`. Derived from the available observations and NOT human reviewed, so it is a triage aid rather than a verdict: for files from the file reputation tags and `MaliciousConfidence`, for IP addresses from the honeypot observations under `IPv4Details.HoneypotIntelligence` and `MaliciousConfidence`, and for every other type from `MaliciousConfidence` alone. Absent when no source contributed to the indicator.
+    # Automated assessment of the indicator, one of: `Clean`, `LikelyBenign`, `Suspicious`, `LikelyMalicious`, `Malicious`, `Unknown`. Derived from the available observations and NOT human reviewed, so it is a triage aid rather than a verdict: an indicator CAO publishes (`PublishedIndicator`) is `Malicious`; otherwise files are assessed from their file reputation tags and known-good software matches, IP addresses from the honeypot observations under `ObservedActivity`, and domains from their DomainTools risk score. The most severe assessment wins, and `Unknown` means no observation classifies the indicator. Returned on lookup to premium callers only, and absent when no source contributed to the indicator.
     attr_accessor :classification
 
     attr_accessor :coin_address_details
@@ -81,7 +81,7 @@ module Falcon
 
     attr_accessor :publish_date
 
-    # Whether CAO publishes this indicator
+    # Whether CAO publishes this indicator. Returned on lookup to premium callers only
     attr_accessor :published_indicator
 
     attr_accessor :reports
@@ -362,17 +362,12 @@ module Falcon
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
-      if @published_indicator.nil?
-        invalid_properties.push('invalid value for "published_indicator", published_indicator cannot be nil.')
-      end
-
       invalid_properties
     end
 
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
-      return false if @published_indicator.nil?
       true
     end
 

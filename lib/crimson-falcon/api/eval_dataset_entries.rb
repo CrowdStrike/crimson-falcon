@@ -236,6 +236,7 @@ module Falcon
     # @param ids [Array<String>] IDs of entities to retrieve.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :project_id Scope the operation to a project.
+    # @option opts [Boolean] :include_deleted Include deleted dataset entries in the result. Defaults to false. (default to false)
     # @return [EvalsEvalDatasetEntriesResponse]
     def entities_eval_dataset_entries_v1(ids, opts = {})
       data, _status_code, _headers = entities_eval_dataset_entries_v1_with_http_info(ids, opts)
@@ -246,6 +247,7 @@ module Falcon
     # @param ids [Array<String>] IDs of entities to retrieve.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :project_id Scope the operation to a project.
+    # @option opts [Boolean] :include_deleted Include deleted dataset entries in the result. Defaults to false. (default to false)
     # @return [Array<(EvalsEvalDatasetEntriesResponse, Integer, Hash)>] EvalsEvalDatasetEntriesResponse data, response status code and response headers
     def entities_eval_dataset_entries_v1_with_http_info(ids, opts = {})
       if @api_client.config.debugging
@@ -262,6 +264,7 @@ module Falcon
       query_params = opts[:query_params] || {}
       query_params[:'ids'] = @api_client.build_collection_param(ids, :multi)
       query_params[:'project_id'] = opts[:'project_id'] if !opts[:'project_id'].nil?
+      query_params[:'include_deleted'] = opts[:'include_deleted'] if !opts[:'include_deleted'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
@@ -304,6 +307,7 @@ module Falcon
     # @option opts [String] :sort Possible order by fields: name, created_at. Ex: &#39;created_at|desc&#39; or &#39;name|asc&#39;.
     # @option opts [String] :filter FQL query specifying the filter parameters.
     # @option opts [String] :project_id Scope the operation to a project.
+    # @option opts [Boolean] :include_deleted Include deleted dataset entries in the result. Defaults to false. (default to false)
     # @return [DomainMSAQueryResponse]
     def queries_eval_dataset_entries_v1(opts = {})
       data, _status_code, _headers = queries_eval_dataset_entries_v1_with_http_info(opts)
@@ -317,6 +321,7 @@ module Falcon
     # @option opts [String] :sort Possible order by fields: name, created_at. Ex: &#39;created_at|desc&#39; or &#39;name|asc&#39;.
     # @option opts [String] :filter FQL query specifying the filter parameters.
     # @option opts [String] :project_id Scope the operation to a project.
+    # @option opts [Boolean] :include_deleted Include deleted dataset entries in the result. Defaults to false. (default to false)
     # @return [Array<(DomainMSAQueryResponse, Integer, Hash)>] DomainMSAQueryResponse data, response status code and response headers
     def queries_eval_dataset_entries_v1_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -340,6 +345,7 @@ module Falcon
       query_params[:'sort'] = opts[:'sort'] if !opts[:'sort'].nil?
       query_params[:'filter'] = opts[:'filter'] if !opts[:'filter'].nil?
       query_params[:'project_id'] = opts[:'project_id'] if !opts[:'project_id'].nil?
+      query_params[:'include_deleted'] = opts[:'include_deleted'] if !opts[:'include_deleted'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}
