@@ -235,7 +235,7 @@ module Falcon
     # @option opts [Integer] :limit Number of ids to return.
     # @option opts [String] :sort Possible order by fields: hostname, username, date_updated, date_created, paths.path, state, paths.state. Ex: &#39;date_created|asc&#39;.
     # @option opts [String] :filter FQL query specifying the filter parameters. Special value &#39;*&#39; means to not filter on anything. Filter term criteria: status, adversary_id, device.device_id, device.country, device.hostname, behaviors.behavior_id, behaviors.ioc_type, behaviors.ioc_value, behaviors.username, behaviors.tree_root_hash. Filter range criteria:, max_severity, max_confidence, first_behavior, last_behavior.
-    # @option opts [String] :q Match phrase_prefix query criteria; included fields: _all (all filter string fields), sha256, state, paths.path, paths.state, hostname, username, date_updated, date_created.
+    # @option opts [String] :q Full-text match query criteria; matches any word against all string fields (such as sha256, state, paths.path, paths.state, hostname, username). Date fields are not included.
     # @return [MsaspecQueryResponse]
     def query_quarantine_files(opts = {})
       data, _status_code, _headers = query_quarantine_files_with_http_info(opts)
@@ -248,7 +248,7 @@ module Falcon
     # @option opts [Integer] :limit Number of ids to return.
     # @option opts [String] :sort Possible order by fields: hostname, username, date_updated, date_created, paths.path, state, paths.state. Ex: &#39;date_created|asc&#39;.
     # @option opts [String] :filter FQL query specifying the filter parameters. Special value &#39;*&#39; means to not filter on anything. Filter term criteria: status, adversary_id, device.device_id, device.country, device.hostname, behaviors.behavior_id, behaviors.ioc_type, behaviors.ioc_value, behaviors.username, behaviors.tree_root_hash. Filter range criteria:, max_severity, max_confidence, first_behavior, last_behavior.
-    # @option opts [String] :q Match phrase_prefix query criteria; included fields: _all (all filter string fields), sha256, state, paths.path, paths.state, hostname, username, date_updated, date_created.
+    # @option opts [String] :q Full-text match query criteria; matches any word against all string fields (such as sha256, state, paths.path, paths.state, hostname, username). Date fields are not included.
     # @return [Array<(MsaspecQueryResponse, Integer, Hash)>] MsaspecQueryResponse data, response status code and response headers
     def query_quarantine_files_with_http_info(opts = {})
       if @api_client.config.debugging

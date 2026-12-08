@@ -31,7 +31,7 @@ require 'time'
 
 module Falcon
   class SensitiveDataPredefinedPII
-    # Name of the predefined PII detector.
+    # The name of the built-in PII detector to apply.
     attr_accessor :predefined_pii
 
     # Minimum number of occurrences. Minimum 1.

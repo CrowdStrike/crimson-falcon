@@ -45,6 +45,8 @@ module Falcon
 
     attr_accessor :managed_host_group
 
+    attr_accessor :managed_trusted_scanner_host_group
+
     # Maximum scan tasks to run in parallel
     attr_accessor :max_concurrent_tasks
 
@@ -73,6 +75,7 @@ module Falcon
         :'created_by' => :'created_by',
         :'created_timestamp' => :'created_timestamp',
         :'managed_host_group' => :'managed_host_group',
+        :'managed_trusted_scanner_host_group' => :'managed_trusted_scanner_host_group',
         :'max_concurrent_tasks' => :'max_concurrent_tasks',
         :'network_scanning_enabled' => :'network_scanning_enabled',
         :'scan_exclusion' => :'scan_exclusion',
@@ -96,6 +99,7 @@ module Falcon
         :'created_by' => :'String',
         :'created_timestamp' => :'String',
         :'managed_host_group' => :'NvaapiManagedHostGroup',
+        :'managed_trusted_scanner_host_group' => :'NvaapiManagedHostGroup',
         :'max_concurrent_tasks' => :'Integer',
         :'network_scanning_enabled' => :'Boolean',
         :'scan_exclusion' => :'NvaapiScanExclusionV1',
@@ -145,6 +149,10 @@ module Falcon
 
       if attributes.key?(:'managed_host_group')
         self.managed_host_group = attributes[:'managed_host_group']
+      end
+
+      if attributes.key?(:'managed_trusted_scanner_host_group')
+        self.managed_trusted_scanner_host_group = attributes[:'managed_trusted_scanner_host_group']
       end
 
       if attributes.key?(:'max_concurrent_tasks')
@@ -228,6 +236,7 @@ module Falcon
           created_by == o.created_by &&
           created_timestamp == o.created_timestamp &&
           managed_host_group == o.managed_host_group &&
+          managed_trusted_scanner_host_group == o.managed_trusted_scanner_host_group &&
           max_concurrent_tasks == o.max_concurrent_tasks &&
           network_scanning_enabled == o.network_scanning_enabled &&
           scan_exclusion == o.scan_exclusion &&
@@ -246,7 +255,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [auto_confirm_ownership, cid, created_by, created_timestamp, managed_host_group, max_concurrent_tasks, network_scanning_enabled, scan_exclusion, scanners, scanners_exclusion, updated_by, updated_timestamp].hash
+      [auto_confirm_ownership, cid, created_by, created_timestamp, managed_host_group, managed_trusted_scanner_host_group, max_concurrent_tasks, network_scanning_enabled, scan_exclusion, scanners, scanners_exclusion, updated_by, updated_timestamp].hash
     end
 
     # Builds the object from hash

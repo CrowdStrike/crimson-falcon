@@ -49,10 +49,10 @@ module Falcon
     # Whether to show user notification before reboot
     attr_accessor :user_notification
 
-    # Message for user notification
+    # Message for user notification (max 200 characters)
     attr_accessor :user_notification_message
 
-    # Title for user notification
+    # Title for user notification (max 40 characters)
     attr_accessor :user_notification_title
 
     class EnumAttributeValidator

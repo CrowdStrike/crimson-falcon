@@ -33,6 +33,12 @@ module Falcon
   class GraphNodePosition
     attr_accessor :anchor
 
+    # The display height of the node as rendered in the UI.
+    attr_accessor :height
+
+    # The display width of the node as rendered in the UI.
+    attr_accessor :width
+
     attr_accessor :x
 
     attr_accessor :y
@@ -41,6 +47,8 @@ module Falcon
     def self.attribute_map
       {
         :'anchor' => :'anchor',
+        :'height' => :'height',
+        :'width' => :'width',
         :'x' => :'x',
         :'y' => :'y'
       }
@@ -55,6 +63,8 @@ module Falcon
     def self.openapi_types
       {
         :'anchor' => :'String',
+        :'height' => :'Float',
+        :'width' => :'Float',
         :'x' => :'Float',
         :'y' => :'Float'
       }
@@ -83,6 +93,14 @@ module Falcon
 
       if attributes.key?(:'anchor')
         self.anchor = attributes[:'anchor']
+      end
+
+      if attributes.key?(:'height')
+        self.height = attributes[:'height']
+      end
+
+      if attributes.key?(:'width')
+        self.width = attributes[:'width']
       end
 
       if attributes.key?(:'x')
@@ -128,6 +146,8 @@ module Falcon
       return true if self.equal?(o)
       self.class == o.class &&
           anchor == o.anchor &&
+          height == o.height &&
+          width == o.width &&
           x == o.x &&
           y == o.y
     end
@@ -141,7 +161,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [anchor, x, y].hash
+      [anchor, height, width, x, y].hash
     end
 
     # Builds the object from hash

@@ -49,6 +49,8 @@ module Falcon
 
     attr_accessor :event_count
 
+    attr_accessor :extra_log_fields
+
     attr_accessor :file_link
 
     attr_accessor :filtered_event_count
@@ -56,6 +58,8 @@ module Falcon
     attr_accessor :job_id
 
     attr_accessor :job_url
+
+    attr_accessor :logscale_job_id
 
     attr_accessor :message
 
@@ -66,6 +70,8 @@ module Falcon
     attr_accessor :run_duration
 
     attr_accessor :status
+
+    attr_accessor :warnings
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
@@ -79,15 +85,18 @@ module Falcon
         :'error_retryable' => :'error_retryable',
         :'error_type' => :'error_type',
         :'event_count' => :'event_count',
+        :'extra_log_fields' => :'extra_log_fields',
         :'file_link' => :'file_link',
         :'filtered_event_count' => :'filtered_event_count',
         :'job_id' => :'job_id',
         :'job_url' => :'job_url',
+        :'logscale_job_id' => :'logscale_job_id',
         :'message' => :'message',
         :'percent_complete' => :'percent_complete',
         :'result_count' => :'result_count',
         :'run_duration' => :'run_duration',
-        :'status' => :'status'
+        :'status' => :'status',
+        :'warnings' => :'warnings'
       }
     end
 
@@ -108,15 +117,18 @@ module Falcon
         :'error_retryable' => :'Boolean',
         :'error_type' => :'String',
         :'event_count' => :'Integer',
+        :'extra_log_fields' => :'Hash<String, String>',
         :'file_link' => :'String',
         :'filtered_event_count' => :'Integer',
         :'job_id' => :'String',
         :'job_url' => :'String',
+        :'logscale_job_id' => :'String',
         :'message' => :'String',
         :'percent_complete' => :'Integer',
         :'result_count' => :'Integer',
         :'run_duration' => :'Float',
-        :'status' => :'String'
+        :'status' => :'String',
+        :'warnings' => :'Array<String>'
       }
     end
 
@@ -177,6 +189,12 @@ module Falcon
         self.event_count = attributes[:'event_count']
       end
 
+      if attributes.key?(:'extra_log_fields')
+        if (value = attributes[:'extra_log_fields']).is_a?(Hash)
+          self.extra_log_fields = value
+        end
+      end
+
       if attributes.key?(:'file_link')
         self.file_link = attributes[:'file_link']
       end
@@ -191,6 +209,10 @@ module Falcon
 
       if attributes.key?(:'job_url')
         self.job_url = attributes[:'job_url']
+      end
+
+      if attributes.key?(:'logscale_job_id')
+        self.logscale_job_id = attributes[:'logscale_job_id']
       end
 
       if attributes.key?(:'message')
@@ -212,6 +234,12 @@ module Falcon
       if attributes.key?(:'status')
         self.status = attributes[:'status']
       end
+
+      if attributes.key?(:'warnings')
+        if (value = attributes[:'warnings']).is_a?(Array)
+          self.warnings = value
+        end
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -222,6 +250,10 @@ module Falcon
         invalid_properties.push('invalid value for "job_id", job_id cannot be nil.')
       end
 
+      if @warnings.nil?
+        invalid_properties.push('invalid value for "warnings", warnings cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -229,6 +261,7 @@ module Falcon
     # @return true if the model is valid
     def valid?
       return false if @job_id.nil?
+      return false if @warnings.nil?
       true
     end
 
@@ -246,15 +279,18 @@ module Falcon
           error_retryable == o.error_retryable &&
           error_type == o.error_type &&
           event_count == o.event_count &&
+          extra_log_fields == o.extra_log_fields &&
           file_link == o.file_link &&
           filtered_event_count == o.filtered_event_count &&
           job_id == o.job_id &&
           job_url == o.job_url &&
+          logscale_job_id == o.logscale_job_id &&
           message == o.message &&
           percent_complete == o.percent_complete &&
           result_count == o.result_count &&
           run_duration == o.run_duration &&
-          status == o.status
+          status == o.status &&
+          warnings == o.warnings
     end
 
     # @see the `==` method
@@ -266,7 +302,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [content_length, digest_algo, digest_hex, error_category, error_http_code, error_message, error_retryable, error_type, event_count, file_link, filtered_event_count, job_id, job_url, message, percent_complete, result_count, run_duration, status].hash
+      [content_length, digest_algo, digest_hex, error_category, error_http_code, error_message, error_retryable, error_type, event_count, extra_log_fields, file_link, filtered_event_count, job_id, job_url, logscale_job_id, message, percent_complete, result_count, run_duration, status, warnings].hash
     end
 
     # Builds the object from hash

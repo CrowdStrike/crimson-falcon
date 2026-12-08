@@ -87,6 +87,7 @@ describe 'EvalDatasetEntries' do
   # @param ids IDs of entities to retrieve.
   # @param [Hash] opts the optional parameters
   # @option opts [String] :project_id Scope the operation to a project.
+  # @option opts [Boolean] :include_deleted Include deleted dataset entries in the result. Defaults to false.
   # @return [EvalsEvalDatasetEntriesResponse]
   describe 'entities_eval_dataset_entries_v1 test' do
     it 'should work' do
@@ -102,6 +103,7 @@ describe 'EvalDatasetEntries' do
   # @option opts [String] :sort Possible order by fields: name, created_at. Ex: &#39;created_at|desc&#39; or &#39;name|asc&#39;.
   # @option opts [String] :filter FQL query specifying the filter parameters.
   # @option opts [String] :project_id Scope the operation to a project.
+  # @option opts [Boolean] :include_deleted Include deleted dataset entries in the result. Defaults to false.
   # @return [DomainMSAQueryResponse]
   describe 'queries_eval_dataset_entries_v1 test' do
     it 'should work' do

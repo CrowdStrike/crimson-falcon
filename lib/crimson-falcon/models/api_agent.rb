@@ -37,6 +37,10 @@ module Falcon
 
     attr_accessor :cid
 
+    attr_accessor :created_at
+
+    attr_accessor :created_by
+
     attr_accessor :duplicate_from_agent_id
 
     attr_accessor :id
@@ -53,12 +57,18 @@ module Falcon
 
     attr_accessor :template_id
 
+    attr_accessor :updated_at
+
+    attr_accessor :updated_by
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'active_version' => :'active_version',
         :'attribution' => :'attribution',
         :'cid' => :'cid',
+        :'created_at' => :'created_at',
+        :'created_by' => :'created_by',
         :'duplicate_from_agent_id' => :'duplicate_from_agent_id',
         :'id' => :'id',
         :'is_deleted' => :'is_deleted',
@@ -66,7 +76,9 @@ module Falcon
         :'project_id' => :'project_id',
         :'published_version_ids' => :'published_version_ids',
         :'tags' => :'tags',
-        :'template_id' => :'template_id'
+        :'template_id' => :'template_id',
+        :'updated_at' => :'updated_at',
+        :'updated_by' => :'updated_by'
       }
     end
 
@@ -81,6 +93,8 @@ module Falcon
         :'active_version' => :'ApiIdentifiableAgentVersionDefinition',
         :'attribution' => :'ApiAttribution',
         :'cid' => :'String',
+        :'created_at' => :'Time',
+        :'created_by' => :'ApiUser',
         :'duplicate_from_agent_id' => :'String',
         :'id' => :'String',
         :'is_deleted' => :'Boolean',
@@ -88,7 +102,9 @@ module Falcon
         :'project_id' => :'String',
         :'published_version_ids' => :'Array<String>',
         :'tags' => :'Array<String>',
-        :'template_id' => :'String'
+        :'template_id' => :'String',
+        :'updated_at' => :'Time',
+        :'updated_by' => :'ApiUser'
       }
     end
 
@@ -123,6 +139,14 @@ module Falcon
 
       if attributes.key?(:'cid')
         self.cid = attributes[:'cid']
+      end
+
+      if attributes.key?(:'created_at')
+        self.created_at = attributes[:'created_at']
+      end
+
+      if attributes.key?(:'created_by')
+        self.created_by = attributes[:'created_by']
       end
 
       if attributes.key?(:'duplicate_from_agent_id')
@@ -160,6 +184,14 @@ module Falcon
       if attributes.key?(:'template_id')
         self.template_id = attributes[:'template_id']
       end
+
+      if attributes.key?(:'updated_at')
+        self.updated_at = attributes[:'updated_at']
+      end
+
+      if attributes.key?(:'updated_by')
+        self.updated_by = attributes[:'updated_by']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -172,6 +204,14 @@ module Falcon
 
       if @cid.nil?
         invalid_properties.push('invalid value for "cid", cid cannot be nil.')
+      end
+
+      if @created_at.nil?
+        invalid_properties.push('invalid value for "created_at", created_at cannot be nil.')
+      end
+
+      if @created_by.nil?
+        invalid_properties.push('invalid value for "created_by", created_by cannot be nil.')
       end
 
       if @id.nil?
@@ -194,6 +234,14 @@ module Falcon
         invalid_properties.push('invalid value for "tags", tags cannot be nil.')
       end
 
+      if @updated_at.nil?
+        invalid_properties.push('invalid value for "updated_at", updated_at cannot be nil.')
+      end
+
+      if @updated_by.nil?
+        invalid_properties.push('invalid value for "updated_by", updated_by cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -202,11 +250,15 @@ module Falcon
     def valid?
       return false if @active_version.nil?
       return false if @cid.nil?
+      return false if @created_at.nil?
+      return false if @created_by.nil?
       return false if @id.nil?
       return false if @is_deleted.nil?
       return false if @is_in_sync.nil?
       return false if @published_version_ids.nil?
       return false if @tags.nil?
+      return false if @updated_at.nil?
+      return false if @updated_by.nil?
       true
     end
 
@@ -218,6 +270,8 @@ module Falcon
           active_version == o.active_version &&
           attribution == o.attribution &&
           cid == o.cid &&
+          created_at == o.created_at &&
+          created_by == o.created_by &&
           duplicate_from_agent_id == o.duplicate_from_agent_id &&
           id == o.id &&
           is_deleted == o.is_deleted &&
@@ -225,7 +279,9 @@ module Falcon
           project_id == o.project_id &&
           published_version_ids == o.published_version_ids &&
           tags == o.tags &&
-          template_id == o.template_id
+          template_id == o.template_id &&
+          updated_at == o.updated_at &&
+          updated_by == o.updated_by
     end
 
     # @see the `==` method
@@ -237,7 +293,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [active_version, attribution, cid, duplicate_from_agent_id, id, is_deleted, is_in_sync, project_id, published_version_ids, tags, template_id].hash
+      [active_version, attribution, cid, created_at, created_by, duplicate_from_agent_id, id, is_deleted, is_in_sync, project_id, published_version_ids, tags, template_id, updated_at, updated_by].hash
     end
 
     # Builds the object from hash

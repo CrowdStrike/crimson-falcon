@@ -1265,6 +1265,7 @@ module Falcon
     # @option opts [Array<String>] :ids Snapshot IDs
     # @option opts [Array<String>] :template_ids Retrieves the latest snapshot for all Template IDs
     # @option opts [Array<Integer>] :versions Retrieve a specific version of the template from the parallel array &#x60;template_ids&#x60;. A value of zero will return the latest snapshot.
+    # @option opts [String] :cid For Flight Control customers, improves performance by restricting snapshot lookup to a specific CID.
     # @return [ApiTemplateSnapshotV1Response]
     def entities_template_snapshots_get_v1(opts = {})
       data, _status_code, _headers = entities_template_snapshots_get_v1_with_http_info(opts)
@@ -1276,6 +1277,7 @@ module Falcon
     # @option opts [Array<String>] :ids Snapshot IDs
     # @option opts [Array<String>] :template_ids Retrieves the latest snapshot for all Template IDs
     # @option opts [Array<Integer>] :versions Retrieve a specific version of the template from the parallel array &#x60;template_ids&#x60;. A value of zero will return the latest snapshot.
+    # @option opts [String] :cid For Flight Control customers, improves performance by restricting snapshot lookup to a specific CID.
     # @return [Array<(ApiTemplateSnapshotV1Response, Integer, Hash)>] ApiTemplateSnapshotV1Response data, response status code and response headers
     def entities_template_snapshots_get_v1_with_http_info(opts = {})
       if @api_client.config.debugging
@@ -1289,6 +1291,7 @@ module Falcon
       query_params[:'ids'] = @api_client.build_collection_param(opts[:'ids'], :multi) if !opts[:'ids'].nil?
       query_params[:'template_ids'] = @api_client.build_collection_param(opts[:'template_ids'], :multi) if !opts[:'template_ids'].nil?
       query_params[:'versions'] = @api_client.build_collection_param(opts[:'versions'], :multi) if !opts[:'versions'].nil?
+      query_params[:'cid'] = opts[:'cid'] if !opts[:'cid'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}

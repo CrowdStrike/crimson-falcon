@@ -33,16 +33,16 @@ module Falcon
   class AgentQuery
     attr_accessor :filter
 
-    # The maximum number of items to return in the response.
+    # The maximum number of items to return in one page. Default 20.
     attr_accessor :limit
 
-    # Search query. Can include wildcards.
+    # A free-text search query. Can include wildcards.
     attr_accessor :search
 
-    # The number of items to skip before returning results.
+    # The number of items to skip before returning results. Default 0.
     attr_accessor :skip
 
-    # Sort by field or order.
+    # Sort by field and order.
     attr_accessor :sort
 
     # Attribute mapping from ruby-style variable name to JSON key.

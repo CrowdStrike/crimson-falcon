@@ -32,7 +32,10 @@ require 'time'
 module Falcon
   # Represents IP target specification
   class NvaapiTargetIP
-    # Formatted as either CIDR or specific IP or IP range
+    # Fully qualified domain names to scan. Resolved by a scanner in the selected zone, so internal DNS names are supported. Optional if ip_specs is provided; at least one of the two is required.
+    attr_accessor :fqdns
+
+    # Formatted as either CIDR or specific IP or IP range. Optional if fqdns is provided; at least one of the two is required.
     attr_accessor :ip_specs
 
     # The zone ID associated with this scan
@@ -41,6 +44,7 @@ module Falcon
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'fqdns' => :'fqdns',
         :'ip_specs' => :'ip_specs',
         :'zone_id' => :'zone_id'
       }
@@ -54,6 +58,7 @@ module Falcon
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'fqdns' => :'Array<String>',
         :'ip_specs' => :'Array<String>',
         :'zone_id' => :'String'
       }
@@ -79,6 +84,12 @@ module Falcon
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'fqdns')
+        if (value = attributes[:'fqdns']).is_a?(Array)
+          self.fqdns = value
+        end
+      end
 
       if attributes.key?(:'ip_specs')
         if (value = attributes[:'ip_specs']).is_a?(Array)
@@ -114,6 +125,7 @@ module Falcon
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          fqdns == o.fqdns &&
           ip_specs == o.ip_specs &&
           zone_id == o.zone_id
     end
@@ -127,7 +139,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [ip_specs, zone_id].hash
+      [fqdns, ip_specs, zone_id].hash
     end
 
     # Builds the object from hash

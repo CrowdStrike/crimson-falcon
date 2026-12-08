@@ -34,6 +34,18 @@ module Falcon
     # App classification for the clean file
     attr_accessor :app_classification
 
+    # CRC32 checksum of the file
+    attr_accessor :crc32
+
+    # PE compilers detected on the sample, one of: `Delphi`, `DotNET`, `VB`, `VBPcode`, `VC`, `MinGW`
+    attr_accessor :compiler
+
+    # Shannon entropy of the file contents; high values suggest packing or encryption
+    attr_accessor :entropy
+
+    # File names the sample was observed under, taken from the file paths linked to it
+    attr_accessor :file_names
+
     # This can be one of: `C2Config`, `Phishing`, `ProxyScript`, `RansomNote`, `Certificate`, `JA3`, `PEResource`, `PEOverlay`, `PESection`
     attr_accessor :file_properties
 
@@ -46,17 +58,38 @@ module Falcon
     # Published filename(s) for the clean file
     attr_accessor :filename
 
+    # Hash of the PE import table, used to find samples sharing the same imports
+    attr_accessor :imphash
+
+    # PE installers detected on the sample (e.g. `NSIS`, `InnoSetup`, `InstallShield`)
+    attr_accessor :installer
+
     # MD5 hash of the file
     attr_accessor :md5
 
+    # Detected content type of the file, per the WHATWG mimesniff specification
+    attr_accessor :mime_type
+
     # libmagic (file command) output on the sample
     attr_accessor :magic_file_type
+
+    # PEiD signature matches on the sample (e.g. `UPX v1.24`)
+    attr_accessor :pei_d
+
+    # PE packers detected on the sample (e.g. `UPX`, `ASPack`, `Themida`)
+    attr_accessor :packer
+
+    # Structural hash of the PE file
+    attr_accessor :pehash
 
     # SHA1 hash of the file
     attr_accessor :sha1
 
     # SHA256 hash of the file
     attr_accessor :sha256
+
+    # Fuzzy hash of the file, used to find near-identical samples
+    attr_accessor :ssdeep
 
     # Known-good software matches for the clean file
     attr_accessor :vendor
@@ -65,14 +98,25 @@ module Falcon
     def self.attribute_map
       {
         :'app_classification' => :'AppClassification',
+        :'crc32' => :'CRC32',
+        :'compiler' => :'Compiler',
+        :'entropy' => :'Entropy',
+        :'file_names' => :'FileNames',
         :'file_properties' => :'FileProperties',
         :'file_size' => :'FileSize',
         :'file_type' => :'FileType',
         :'filename' => :'Filename',
+        :'imphash' => :'Imphash',
+        :'installer' => :'Installer',
         :'md5' => :'MD5',
+        :'mime_type' => :'MIMEType',
         :'magic_file_type' => :'MagicFileType',
+        :'pei_d' => :'PEiD',
+        :'packer' => :'Packer',
+        :'pehash' => :'Pehash',
         :'sha1' => :'SHA1',
         :'sha256' => :'SHA256',
+        :'ssdeep' => :'Ssdeep',
         :'vendor' => :'Vendor'
       }
     end
@@ -86,14 +130,25 @@ module Falcon
     def self.openapi_types
       {
         :'app_classification' => :'Array<String>',
+        :'crc32' => :'Integer',
+        :'compiler' => :'Array<String>',
+        :'entropy' => :'Float',
+        :'file_names' => :'Array<String>',
         :'file_properties' => :'Array<String>',
         :'file_size' => :'Integer',
         :'file_type' => :'Array<String>',
         :'filename' => :'Array<String>',
+        :'imphash' => :'String',
+        :'installer' => :'Array<String>',
         :'md5' => :'String',
+        :'mime_type' => :'String',
         :'magic_file_type' => :'String',
+        :'pei_d' => :'Array<String>',
+        :'packer' => :'Array<String>',
+        :'pehash' => :'String',
         :'sha1' => :'String',
         :'sha256' => :'String',
+        :'ssdeep' => :'String',
         :'vendor' => :'Array<RestapiVendor>'
       }
     end
@@ -125,6 +180,26 @@ module Falcon
         end
       end
 
+      if attributes.key?(:'crc32')
+        self.crc32 = attributes[:'crc32']
+      end
+
+      if attributes.key?(:'compiler')
+        if (value = attributes[:'compiler']).is_a?(Array)
+          self.compiler = value
+        end
+      end
+
+      if attributes.key?(:'entropy')
+        self.entropy = attributes[:'entropy']
+      end
+
+      if attributes.key?(:'file_names')
+        if (value = attributes[:'file_names']).is_a?(Array)
+          self.file_names = value
+        end
+      end
+
       if attributes.key?(:'file_properties')
         if (value = attributes[:'file_properties']).is_a?(Array)
           self.file_properties = value
@@ -147,12 +222,42 @@ module Falcon
         end
       end
 
+      if attributes.key?(:'imphash')
+        self.imphash = attributes[:'imphash']
+      end
+
+      if attributes.key?(:'installer')
+        if (value = attributes[:'installer']).is_a?(Array)
+          self.installer = value
+        end
+      end
+
       if attributes.key?(:'md5')
         self.md5 = attributes[:'md5']
       end
 
+      if attributes.key?(:'mime_type')
+        self.mime_type = attributes[:'mime_type']
+      end
+
       if attributes.key?(:'magic_file_type')
         self.magic_file_type = attributes[:'magic_file_type']
+      end
+
+      if attributes.key?(:'pei_d')
+        if (value = attributes[:'pei_d']).is_a?(Array)
+          self.pei_d = value
+        end
+      end
+
+      if attributes.key?(:'packer')
+        if (value = attributes[:'packer']).is_a?(Array)
+          self.packer = value
+        end
+      end
+
+      if attributes.key?(:'pehash')
+        self.pehash = attributes[:'pehash']
       end
 
       if attributes.key?(:'sha1')
@@ -161,6 +266,10 @@ module Falcon
 
       if attributes.key?(:'sha256')
         self.sha256 = attributes[:'sha256']
+      end
+
+      if attributes.key?(:'ssdeep')
+        self.ssdeep = attributes[:'ssdeep']
       end
 
       if attributes.key?(:'vendor')
@@ -189,14 +298,25 @@ module Falcon
       return true if self.equal?(o)
       self.class == o.class &&
           app_classification == o.app_classification &&
+          crc32 == o.crc32 &&
+          compiler == o.compiler &&
+          entropy == o.entropy &&
+          file_names == o.file_names &&
           file_properties == o.file_properties &&
           file_size == o.file_size &&
           file_type == o.file_type &&
           filename == o.filename &&
+          imphash == o.imphash &&
+          installer == o.installer &&
           md5 == o.md5 &&
+          mime_type == o.mime_type &&
           magic_file_type == o.magic_file_type &&
+          pei_d == o.pei_d &&
+          packer == o.packer &&
+          pehash == o.pehash &&
           sha1 == o.sha1 &&
           sha256 == o.sha256 &&
+          ssdeep == o.ssdeep &&
           vendor == o.vendor
     end
 
@@ -209,7 +329,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [app_classification, file_properties, file_size, file_type, filename, md5, magic_file_type, sha1, sha256, vendor].hash
+      [app_classification, crc32, compiler, entropy, file_names, file_properties, file_size, file_type, filename, imphash, installer, md5, mime_type, magic_file_type, pei_d, packer, pehash, sha1, sha256, ssdeep, vendor].hash
     end
 
     # Builds the object from hash

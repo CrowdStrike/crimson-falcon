@@ -89,6 +89,9 @@ module Falcon
     # Up to 34 character AWS provided unique identifier for the organization.
     attr_accessor :organization_id
 
+    # Parent OU or root ID of the account within its AWS organization.
+    attr_accessor :organizational_unit
+
     attr_accessor :products
 
     attr_accessor :registration_id
@@ -150,6 +153,7 @@ module Falcon
         :'is_master' => :'is_master',
         :'ngsiem_enabled' => :'ngsiem_enabled',
         :'organization_id' => :'organization_id',
+        :'organizational_unit' => :'organizational_unit',
         :'products' => :'products',
         :'registration_id' => :'registration_id',
         :'registration_status' => :'registration_status',
@@ -202,6 +206,7 @@ module Falcon
         :'is_master' => :'Boolean',
         :'ngsiem_enabled' => :'Boolean',
         :'organization_id' => :'String',
+        :'organizational_unit' => :'String',
         :'products' => :'Array<DomainProductFeatures>',
         :'registration_id' => :'String',
         :'registration_status' => :'String',
@@ -351,6 +356,10 @@ module Falcon
 
       if attributes.key?(:'organization_id')
         self.organization_id = attributes[:'organization_id']
+      end
+
+      if attributes.key?(:'organizational_unit')
+        self.organizational_unit = attributes[:'organizational_unit']
       end
 
       if attributes.key?(:'products')
@@ -509,6 +518,7 @@ module Falcon
           is_master == o.is_master &&
           ngsiem_enabled == o.ngsiem_enabled &&
           organization_id == o.organization_id &&
+          organizational_unit == o.organizational_unit &&
           products == o.products &&
           registration_id == o.registration_id &&
           registration_status == o.registration_status &&
@@ -535,7 +545,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [created_at, deleted_at, id, updated_at, account_id, account_name, account_type, active_regions, cid, cloud_registration_enabled, cloudformation_stack_arn, cloudformation_update_url, cloudformation_url, conditions, csp_events, cspm_enabled, environment, falcon_client_id, iam_service_permissions_status, inventory_filter, is_cspm_lite, is_custom_rolename, is_delegated_admin, is_master, ngsiem_enabled, organization_id, products, registration_id, registration_status, remediation_cloudformation_url, resource_metadata, resource_name_prefix, resource_name_suffix, root_account_id, root_iam_role, s3_url, settings, status, target_ous, template_source_region, use_existing_cloudtrail].hash
+      [created_at, deleted_at, id, updated_at, account_id, account_name, account_type, active_regions, cid, cloud_registration_enabled, cloudformation_stack_arn, cloudformation_update_url, cloudformation_url, conditions, csp_events, cspm_enabled, environment, falcon_client_id, iam_service_permissions_status, inventory_filter, is_cspm_lite, is_custom_rolename, is_delegated_admin, is_master, ngsiem_enabled, organization_id, organizational_unit, products, registration_id, registration_status, remediation_cloudformation_url, resource_metadata, resource_name_prefix, resource_name_suffix, root_account_id, root_iam_role, s3_url, settings, status, target_ous, template_source_region, use_existing_cloudtrail].hash
     end
 
     # Builds the object from hash

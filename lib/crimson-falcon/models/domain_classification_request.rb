@@ -31,7 +31,7 @@ require 'time'
 
 module Falcon
   class DomainClassificationRequest
-    # List of domains to classify.
+    # The domains to classify. Required, must be non-empty.
     attr_accessor :domains
 
     # Attribute mapping from ruby-style variable name to JSON key.

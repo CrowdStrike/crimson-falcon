@@ -41,6 +41,8 @@ module Falcon
 
     attr_accessor :name
 
+    attr_accessor :package_url
+
     attr_accessor :path
 
     attr_accessor :paths
@@ -57,6 +59,7 @@ module Falcon
         :'layer_index' => :'LayerIndex',
         :'license' => :'License',
         :'name' => :'Name',
+        :'package_url' => :'PackageURL',
         :'path' => :'Path',
         :'paths' => :'Paths',
         :'version' => :'Version',
@@ -77,6 +80,7 @@ module Falcon
         :'layer_index' => :'Integer',
         :'license' => :'String',
         :'name' => :'String',
+        :'package_url' => :'String',
         :'path' => :'String',
         :'paths' => :'Array<ModelsPathInfo>',
         :'version' => :'String',
@@ -123,6 +127,10 @@ module Falcon
 
       if attributes.key?(:'name')
         self.name = attributes[:'name']
+      end
+
+      if attributes.key?(:'package_url')
+        self.package_url = attributes[:'package_url']
       end
 
       if attributes.key?(:'path')
@@ -172,6 +180,7 @@ module Falcon
           layer_index == o.layer_index &&
           license == o.license &&
           name == o.name &&
+          package_url == o.package_url &&
           path == o.path &&
           paths == o.paths &&
           version == o.version &&
@@ -187,7 +196,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [hash, layer_hash, layer_index, license, name, path, paths, version, ai_related].hash
+      [hash, layer_hash, layer_index, license, name, package_url, path, paths, version, ai_related].hash
     end
 
     # Builds the object from hash

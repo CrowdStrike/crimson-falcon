@@ -35,6 +35,81 @@ module Falcon
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
+    # Create on-demand scans
+    # Creates one on-demand scan per resource, for an explicit list of asset IDs. Each asset ID must belong to the customer and be of a service type the scan product supports for the customer, or its resource is rejected with an error that names the asset. Per-asset scan outcomes are available from scan-results.
+    # @param authorization [String] Bearer Token
+    # @param body [TypesCreateScansRequest] Scans to create
+    # @param [Hash] opts the optional parameters
+    # @return [TypesScansResponse]
+    def create_scans_mixin0(authorization, body, opts = {})
+      data, _status_code, _headers = create_scans_mixin0_with_http_info(authorization, body, opts)
+      data
+    end
+
+    # Create on-demand scans
+    # Creates one on-demand scan per resource, for an explicit list of asset IDs. Each asset ID must belong to the customer and be of a service type the scan product supports for the customer, or its resource is rejected with an error that names the asset. Per-asset scan outcomes are available from scan-results.
+    # @param authorization [String] Bearer Token
+    # @param body [TypesCreateScansRequest] Scans to create
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(TypesScansResponse, Integer, Hash)>] TypesScansResponse data, response status code and response headers
+    def create_scans_mixin0_with_http_info(authorization, body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: ScanningOrchestrator.create_scans_mixin0 ...'
+      end
+      # verify the required parameter 'authorization' is set
+      if @api_client.config.client_side_validation && authorization.nil?
+        fail ArgumentError, "Missing the required parameter 'authorization' when calling ScanningOrchestrator.create_scans_mixin0"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling ScanningOrchestrator.create_scans_mixin0"
+      end
+      # resource path
+      local_var_path = '/agentless-scanning/entities/scans/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+        header_params['Content-Type'] = content_type
+      end
+      header_params[:'Authorization'] = authorization
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'TypesScansResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"ScanningOrchestrator.create_scans_mixin0",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: ScanningOrchestrator#create_scans_mixin0\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create scanning schedules
     # Create one or more scanning schedules
     # @param authorization [String] Bearer Token

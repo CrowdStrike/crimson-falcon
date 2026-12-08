@@ -57,7 +57,7 @@ describe 'Aspmapi' do
   # @option opts [String] :filter FQL filter over findings content (e.g. name:*&#39;lib&#39;). Application selection is via the gcrn param.
   # @option opts [Integer] :offset Pagination offset
   # @option opts [Integer] :limit Page size (max 1000)
-  # @option opts [String] :sort Sort expression field|direction (e.g. key|desc). Supported per finding type; packages support &#39;key&#39; and &#39;vulnerabilities&#39;.
+  # @option opts [String] :sort Sort expression field|direction (e.g. key|desc). Supported per finding type; packages support &#39;key&#39;, &#39;vulnerabilities&#39; and &#39;supply_chain&#39; (supply_chain|desc puts supply chain exposed packages first).
   # @return [ApiGetResourceApplicationFindingsResponse]
   describe 'aspm_combined_application_findings test' do
     it 'should work' do

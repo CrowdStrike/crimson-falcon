@@ -35,14 +35,11 @@ module Falcon
 
     attr_accessor :offset
 
-    attr_accessor :total
-
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'limit' => :'limit',
-        :'offset' => :'offset',
-        :'total' => :'total'
+        :'offset' => :'offset'
       }
     end
 
@@ -55,8 +52,7 @@ module Falcon
     def self.openapi_types
       {
         :'limit' => :'Integer',
-        :'offset' => :'Integer',
-        :'total' => :'Integer'
+        :'offset' => :'Integer'
       }
     end
 
@@ -88,10 +84,6 @@ module Falcon
       if attributes.key?(:'offset')
         self.offset = attributes[:'offset']
       end
-
-      if attributes.key?(:'total')
-        self.total = attributes[:'total']
-      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -106,10 +98,6 @@ module Falcon
         invalid_properties.push('invalid value for "offset", offset cannot be nil.')
       end
 
-      if @total.nil?
-        invalid_properties.push('invalid value for "total", total cannot be nil.')
-      end
-
       invalid_properties
     end
 
@@ -118,7 +106,6 @@ module Falcon
     def valid?
       return false if @limit.nil?
       return false if @offset.nil?
-      return false if @total.nil?
       true
     end
 
@@ -128,8 +115,7 @@ module Falcon
       return true if self.equal?(o)
       self.class == o.class &&
           limit == o.limit &&
-          offset == o.offset &&
-          total == o.total
+          offset == o.offset
     end
 
     # @see the `==` method
@@ -141,7 +127,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [limit, offset, total].hash
+      [limit, offset].hash
     end
 
     # Builds the object from hash

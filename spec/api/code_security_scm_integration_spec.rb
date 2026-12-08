@@ -114,7 +114,7 @@ describe 'CodeSecurityScmIntegration' do
   end
 
   # unit tests for exchange_git_hub_app_code
-  # Exchange a GitHub App manifest code or complete registration after installation
+  # Start GitHub App creation, exchange a manifest code, or complete registration after installation
   # @param body
   # @param [Hash] opts the optional parameters
   # @return [ApiResponse]

@@ -39,6 +39,8 @@ module Falcon
 
     attr_accessor :cloud_scopes
 
+    attr_accessor :cluster_type
+
     attr_accessor :creation_time
 
     attr_accessor :gcrn
@@ -46,6 +48,8 @@ module Falcon
     attr_accessor :id
 
     attr_accessor :namespace
+
+    attr_accessor :node_type
 
     attr_accessor :resource_id
 
@@ -72,10 +76,12 @@ module Falcon
         :'cloud_groups' => :'cloud_groups',
         :'cloud_labels' => :'cloud_labels',
         :'cloud_scopes' => :'cloud_scopes',
+        :'cluster_type' => :'cluster_type',
         :'creation_time' => :'creation_time',
         :'gcrn' => :'gcrn',
         :'id' => :'id',
         :'namespace' => :'namespace',
+        :'node_type' => :'node_type',
         :'resource_id' => :'resource_id',
         :'resource_name' => :'resource_name',
         :'resource_type' => :'resource_type',
@@ -100,10 +106,12 @@ module Falcon
         :'cloud_groups' => :'Array<CloudScope>',
         :'cloud_labels' => :'Array<ClassificationLabel>',
         :'cloud_scopes' => :'Array<ClassificationCloudScopeRule>',
+        :'cluster_type' => :'String',
         :'creation_time' => :'Time',
         :'gcrn' => :'String',
         :'id' => :'String',
         :'namespace' => :'String',
+        :'node_type' => :'String',
         :'resource_id' => :'String',
         :'resource_name' => :'String',
         :'resource_type' => :'String',
@@ -159,6 +167,10 @@ module Falcon
         end
       end
 
+      if attributes.key?(:'cluster_type')
+        self.cluster_type = attributes[:'cluster_type']
+      end
+
       if attributes.key?(:'creation_time')
         self.creation_time = attributes[:'creation_time']
       end
@@ -173,6 +185,10 @@ module Falcon
 
       if attributes.key?(:'namespace')
         self.namespace = attributes[:'namespace']
+      end
+
+      if attributes.key?(:'node_type')
+        self.node_type = attributes[:'node_type']
       end
 
       if attributes.key?(:'resource_id')
@@ -236,10 +252,12 @@ module Falcon
           cloud_groups == o.cloud_groups &&
           cloud_labels == o.cloud_labels &&
           cloud_scopes == o.cloud_scopes &&
+          cluster_type == o.cluster_type &&
           creation_time == o.creation_time &&
           gcrn == o.gcrn &&
           id == o.id &&
           namespace == o.namespace &&
+          node_type == o.node_type &&
           resource_id == o.resource_id &&
           resource_name == o.resource_name &&
           resource_type == o.resource_type &&
@@ -260,7 +278,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [captured, cloud_groups, cloud_labels, cloud_scopes, creation_time, gcrn, id, namespace, resource_id, resource_name, resource_type, resource_type_name, service, service_category, status, tags, version].hash
+      [captured, cloud_groups, cloud_labels, cloud_scopes, cluster_type, creation_time, gcrn, id, namespace, node_type, resource_id, resource_name, resource_type, resource_type_name, service, service_category, status, tags, version].hash
     end
 
     # Builds the object from hash

@@ -474,6 +474,7 @@ module Falcon
     # @param [Hash] opts the optional parameters
     # @option opts [Boolean] :sanitize whether or not to sanitize PII from workflow before it&#39;s exported (default to true)
     # @option opts [Boolean] :include_mocks when enabled, includes referenced node-mocks inline in the exported YAML. Each mock&#39;s output_data field is a JSON-encoded string rather than native YAML. (default to false)
+    # @option opts [Boolean] :include_sharing_options when enabled, includes the workflow&#39;s sharing options (invoker_bindings and exposed_as_activity) in the exported YAML, so that importing it shares the new workflow the same way. Only on-demand workflows have sharing options; exposed_as_activity is omitted if it was never set. (default to false)
     # @option opts [Integer] :version version of the definition to export (e.g. 0 for draft); omit for active/published
     # @return [Array<Integer>]
     def workflow_definitions_export(id, opts = {})
@@ -486,6 +487,7 @@ module Falcon
     # @param [Hash] opts the optional parameters
     # @option opts [Boolean] :sanitize whether or not to sanitize PII from workflow before it&#39;s exported (default to true)
     # @option opts [Boolean] :include_mocks when enabled, includes referenced node-mocks inline in the exported YAML. Each mock&#39;s output_data field is a JSON-encoded string rather than native YAML. (default to false)
+    # @option opts [Boolean] :include_sharing_options when enabled, includes the workflow&#39;s sharing options (invoker_bindings and exposed_as_activity) in the exported YAML, so that importing it shares the new workflow the same way. Only on-demand workflows have sharing options; exposed_as_activity is omitted if it was never set. (default to false)
     # @option opts [Integer] :version version of the definition to export (e.g. 0 for draft); omit for active/published
     # @return [Array<(Array<Integer>, Integer, Hash)>] Array<Integer> data, response status code and response headers
     def workflow_definitions_export_with_http_info(id, opts = {})
@@ -512,6 +514,7 @@ module Falcon
       query_params[:'id'] = id
       query_params[:'sanitize'] = opts[:'sanitize'] if !opts[:'sanitize'].nil?
       query_params[:'include_mocks'] = opts[:'include_mocks'] if !opts[:'include_mocks'].nil?
+      query_params[:'include_sharing_options'] = opts[:'include_sharing_options'] if !opts[:'include_sharing_options'].nil?
       query_params[:'version'] = opts[:'version'] if !opts[:'version'].nil?
 
       # header parameters
@@ -1150,6 +1153,145 @@ module Falcon
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: Workflows#workflow_get_human_input_v1\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Check workflow limit status for a trigger: current counts, configured limits and available capacity for the caller's CID or one of its flight control child CIDs
+    # @param trigger_id [String] Trigger ID
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :cid CID to report on; defaults to the caller&#39;s CID. A flight control parent may pass one of its child CIDs
+    # @option opts [String] :definition_id Definition ID to exclude from the counts, e.g. the workflow being edited
+    # @return [DomainLimitStatusResponse]
+    def workflow_limits_check(trigger_id, opts = {})
+      data, _status_code, _headers = workflow_limits_check_with_http_info(trigger_id, opts)
+      data
+    end
+
+    # Check workflow limit status for a trigger: current counts, configured limits and available capacity for the caller&#39;s CID or one of its flight control child CIDs
+    # @param trigger_id [String] Trigger ID
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :cid CID to report on; defaults to the caller&#39;s CID. A flight control parent may pass one of its child CIDs
+    # @option opts [String] :definition_id Definition ID to exclude from the counts, e.g. the workflow being edited
+    # @return [Array<(DomainLimitStatusResponse, Integer, Hash)>] DomainLimitStatusResponse data, response status code and response headers
+    def workflow_limits_check_with_http_info(trigger_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Workflows.workflow_limits_check ...'
+      end
+      # verify the required parameter 'trigger_id' is set
+      if @api_client.config.client_side_validation && trigger_id.nil?
+        fail ArgumentError, "Missing the required parameter 'trigger_id' when calling Workflows.workflow_limits_check"
+      end
+      # resource path
+      local_var_path = '/workflows/entities/workflow-limits/check/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'trigger_id'] = trigger_id
+      query_params[:'cid'] = opts[:'cid'] if !opts[:'cid'].nil?
+      query_params[:'definition_id'] = opts[:'definition_id'] if !opts[:'definition_id'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DomainLimitStatusResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"Workflows.workflow_limits_check",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Workflows#workflow_limits_check\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List the workflows that count toward a trigger's workflow limit for the caller's CID or one of its flight control child CIDs
+    # @param trigger_id [String] Trigger ID
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :cid CID to report on; defaults to the caller&#39;s CID. A flight control parent may pass one of its child CIDs
+    # @option opts [String] :condition Only list workflows matching this condition (tier) of the trigger, for example sub_hourly or hourly for scheduled workflows
+    # @option opts [String] :definition_id Definition ID to exclude from the counts, e.g. the workflow being edited
+    # @return [DomainWorkflowListResponse]
+    def workflow_limits_list(trigger_id, opts = {})
+      data, _status_code, _headers = workflow_limits_list_with_http_info(trigger_id, opts)
+      data
+    end
+
+    # List the workflows that count toward a trigger&#39;s workflow limit for the caller&#39;s CID or one of its flight control child CIDs
+    # @param trigger_id [String] Trigger ID
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :cid CID to report on; defaults to the caller&#39;s CID. A flight control parent may pass one of its child CIDs
+    # @option opts [String] :condition Only list workflows matching this condition (tier) of the trigger, for example sub_hourly or hourly for scheduled workflows
+    # @option opts [String] :definition_id Definition ID to exclude from the counts, e.g. the workflow being edited
+    # @return [Array<(DomainWorkflowListResponse, Integer, Hash)>] DomainWorkflowListResponse data, response status code and response headers
+    def workflow_limits_list_with_http_info(trigger_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Workflows.workflow_limits_list ...'
+      end
+      # verify the required parameter 'trigger_id' is set
+      if @api_client.config.client_side_validation && trigger_id.nil?
+        fail ArgumentError, "Missing the required parameter 'trigger_id' when calling Workflows.workflow_limits_list"
+      end
+      # resource path
+      local_var_path = '/workflows/entities/workflow-limits/workflows/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'trigger_id'] = trigger_id
+      query_params[:'cid'] = opts[:'cid'] if !opts[:'cid'].nil?
+      query_params[:'condition'] = opts[:'condition'] if !opts[:'condition'].nil?
+      query_params[:'definition_id'] = opts[:'definition_id'] if !opts[:'definition_id'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'DomainWorkflowListResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"Workflows.workflow_limits_list",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Workflows#workflow_limits_list\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

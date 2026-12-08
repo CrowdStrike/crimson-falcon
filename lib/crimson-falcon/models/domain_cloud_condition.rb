@@ -35,6 +35,8 @@ module Falcon
 
     attr_accessor :is_visible
 
+    attr_accessor :issue_id
+
     attr_accessor :last_transition
 
     attr_accessor :message
@@ -52,6 +54,7 @@ module Falcon
       {
         :'feature' => :'feature',
         :'is_visible' => :'is_visible',
+        :'issue_id' => :'issue_id',
         :'last_transition' => :'last_transition',
         :'message' => :'message',
         :'product' => :'product',
@@ -71,6 +74,7 @@ module Falcon
       {
         :'feature' => :'String',
         :'is_visible' => :'Boolean',
+        :'issue_id' => :'Integer',
         :'last_transition' => :'Time',
         :'message' => :'String',
         :'product' => :'String',
@@ -107,6 +111,10 @@ module Falcon
 
       if attributes.key?(:'is_visible')
         self.is_visible = attributes[:'is_visible']
+      end
+
+      if attributes.key?(:'issue_id')
+        self.issue_id = attributes[:'issue_id']
       end
 
       if attributes.key?(:'last_transition')
@@ -179,6 +187,7 @@ module Falcon
       self.class == o.class &&
           feature == o.feature &&
           is_visible == o.is_visible &&
+          issue_id == o.issue_id &&
           last_transition == o.last_transition &&
           message == o.message &&
           product == o.product &&
@@ -196,7 +205,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [feature, is_visible, last_transition, message, product, reason, status, type].hash
+      [feature, is_visible, issue_id, last_transition, message, product, reason, status, type].hash
     end
 
     # Builds the object from hash

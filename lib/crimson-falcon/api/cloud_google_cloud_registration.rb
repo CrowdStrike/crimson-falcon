@@ -36,10 +36,10 @@ module Falcon
       @api_client = api_client
     end
     # Report whether a Google Workspace customer ID or organization ID is already registered
-    # A taken customer ID blocks registration, because it is unique per customer. An organization ID already in use does not block registration: more than one Google Workspace may share one Google Cloud organization. At least one of the two parameters is required.
+    # A taken customer ID is always registered, because it is unique per customer. An organization ID in use is registered only when its Google Workspace is complete, because the organization ID can change before that. An organization ID match also returns the Google Cloud registration that owns it in connected_through_registration. With no customer_id parameter, it also returns the customer ID of that Google Workspace. At least one of the two parameters is required.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :customer_id Google Workspace customer ID to check. A match blocks registration.
-    # @option opts [String] :organization_id Google Cloud organization ID to check. A match is informational and does not block registration.
+    # @option opts [String] :organization_id Google Cloud organization ID to check. A match is registered only when its Google Workspace is complete.
     # @option opts [String] :exclude_gcp_registration_id Google Cloud registration ID being edited. A match on this registration is reported as not registered.
     # @return [DtoWorkspaceAvailabilityResponseExtV1]
     def cloud_registration_gcp_check_workspace_availability(opts = {})
@@ -48,10 +48,10 @@ module Falcon
     end
 
     # Report whether a Google Workspace customer ID or organization ID is already registered
-    # A taken customer ID blocks registration, because it is unique per customer. An organization ID already in use does not block registration: more than one Google Workspace may share one Google Cloud organization. At least one of the two parameters is required.
+    # A taken customer ID is always registered, because it is unique per customer. An organization ID in use is registered only when its Google Workspace is complete, because the organization ID can change before that. An organization ID match also returns the Google Cloud registration that owns it in connected_through_registration. With no customer_id parameter, it also returns the customer ID of that Google Workspace. At least one of the two parameters is required.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :customer_id Google Workspace customer ID to check. A match blocks registration.
-    # @option opts [String] :organization_id Google Cloud organization ID to check. A match is informational and does not block registration.
+    # @option opts [String] :organization_id Google Cloud organization ID to check. A match is registered only when its Google Workspace is complete.
     # @option opts [String] :exclude_gcp_registration_id Google Cloud registration ID being edited. A match on this registration is reported as not registered.
     # @return [Array<(DtoWorkspaceAvailabilityResponseExtV1, Integer, Hash)>] DtoWorkspaceAvailabilityResponseExtV1 data, response status code and response headers
     def cloud_registration_gcp_check_workspace_availability_with_http_info(opts = {})
@@ -440,6 +440,67 @@ module Falcon
       return data, status_code, headers
     end
 
+    # Return a script for customer to run in their cloud environment to grant access to their GCP environment as a downloadable attachment
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :parent_type GCP parent type filter (organization, folder, project)
+    # @option opts [Array<String>] :ids Parent entity IDs to filter by; repeat the parameter for each ID
+    # @return [File]
+    def cloud_registration_gcp_get_user_scripts_download(opts = {})
+      data, _status_code, _headers = cloud_registration_gcp_get_user_scripts_download_with_http_info(opts)
+      data
+    end
+
+    # Return a script for customer to run in their cloud environment to grant access to their GCP environment as a downloadable attachment
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :parent_type GCP parent type filter (organization, folder, project)
+    # @option opts [Array<String>] :ids Parent entity IDs to filter by; repeat the parameter for each ID
+    # @return [Array<(File, Integer, Hash)>] File data, response status code and response headers
+    def cloud_registration_gcp_get_user_scripts_download_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CloudGoogleCloudRegistration.cloud_registration_gcp_get_user_scripts_download ...'
+      end
+      # resource path
+      local_var_path = '/cloud-security-registration-google-cloud/entities/user-scripts-download/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'parent_type'] = opts[:'parent_type'] if !opts[:'parent_type'].nil?
+      query_params[:'ids'] = @api_client.build_collection_param(opts[:'ids'], :multi) if !opts[:'ids'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json', 'application/octet-stream'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'File'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"CloudGoogleCloudRegistration.cloud_registration_gcp_get_user_scripts_download",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CloudGoogleCloudRegistration#cloud_registration_gcp_get_user_scripts_download\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Generate Google Cloud Infrastructure Manager deployment commands
     # Only supports infrastructure-manager deployment method. Returns gcloud infra-manager commands as structured JSON.
     # @param body [DtoGCPInfraManagerScriptRequestV1]
@@ -512,17 +573,17 @@ module Falcon
     # Only supports terraform-native deployment method. Returns zip files containing Terraform scripts.
     # @param body [DtoGCPTerraformScriptRequestV1]
     # @param [Hash] opts the optional parameters
-    # @return [nil]
+    # @return [File]
     def cloud_registration_gcp_post_terraform_script(body, opts = {})
-      cloud_registration_gcp_post_terraform_script_with_http_info(body, opts)
-      nil
+      data, _status_code, _headers = cloud_registration_gcp_post_terraform_script_with_http_info(body, opts)
+      data
     end
 
     # Generate Google Cloud Terraform deployment scripts (zip files)
     # Only supports terraform-native deployment method. Returns zip files containing Terraform scripts.
     # @param body [DtoGCPTerraformScriptRequestV1]
     # @param [Hash] opts the optional parameters
-    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    # @return [Array<(File, Integer, Hash)>] File data, response status code and response headers
     def cloud_registration_gcp_post_terraform_script_with_http_info(body, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: CloudGoogleCloudRegistration.cloud_registration_gcp_post_terraform_script ...'
@@ -533,6 +594,74 @@ module Falcon
       end
       # resource path
       local_var_path = '/cloud-security-registration-google-cloud/entities/scripts-terraform/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json', 'application/octet-stream'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+        header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'File'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"CloudGoogleCloudRegistration.cloud_registration_gcp_post_terraform_script",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CloudGoogleCloudRegistration#cloud_registration_gcp_post_terraform_script\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Generate Google Workspace Infrastructure Manager deployment commands
+    # Takes the Google Cloud registration ID of the parent registration. Only supports the infrastructure-manager deployment method. Returns gcloud infra-manager commands as structured JSON.
+    # @param body [DtoGWSInfraManagerScriptRequestV1]
+    # @param [Hash] opts the optional parameters
+    # @return [DtoGWSDeploymentCommandResponseV1]
+    def cloud_registration_gcp_post_workspace_infra_manager_script(body, opts = {})
+      data, _status_code, _headers = cloud_registration_gcp_post_workspace_infra_manager_script_with_http_info(body, opts)
+      data
+    end
+
+    # Generate Google Workspace Infrastructure Manager deployment commands
+    # Takes the Google Cloud registration ID of the parent registration. Only supports the infrastructure-manager deployment method. Returns gcloud infra-manager commands as structured JSON.
+    # @param body [DtoGWSInfraManagerScriptRequestV1]
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(DtoGWSDeploymentCommandResponseV1, Integer, Hash)>] DtoGWSDeploymentCommandResponseV1 data, response status code and response headers
+    def cloud_registration_gcp_post_workspace_infra_manager_script_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CloudGoogleCloudRegistration.cloud_registration_gcp_post_workspace_infra_manager_script ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling CloudGoogleCloudRegistration.cloud_registration_gcp_post_workspace_infra_manager_script"
+      end
+      # resource path
+      local_var_path = '/cloud-security-registration-google-workspace/entities/scripts-infra-manager/v1'
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -554,13 +683,13 @@ module Falcon
       post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
 
       # return_type
-      return_type = opts[:debug_return_type]
+      return_type = opts[:debug_return_type] || 'DtoGWSDeploymentCommandResponseV1'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['oauth2']
 
       new_options = opts.merge(
-        :operation => :"CloudGoogleCloudRegistration.cloud_registration_gcp_post_terraform_script",
+        :operation => :"CloudGoogleCloudRegistration.cloud_registration_gcp_post_workspace_infra_manager_script",
         :header_params => header_params,
         :query_params => query_params,
         :form_params => form_params,
@@ -571,7 +700,75 @@ module Falcon
 
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: CloudGoogleCloudRegistration#cloud_registration_gcp_post_terraform_script\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+        @api_client.config.logger.debug "API called: CloudGoogleCloudRegistration#cloud_registration_gcp_post_workspace_infra_manager_script\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Generate Google Workspace Terraform deployment scripts (zip file)
+    # Takes the Google Cloud registration ID of the parent registration. Only supports the terraform-native deployment method. Returns one zip file, so only the first resource is used.
+    # @param body [DtoGWSTerraformScriptRequestV1]
+    # @param [Hash] opts the optional parameters
+    # @return [File]
+    def cloud_registration_gcp_post_workspace_terraform_script(body, opts = {})
+      data, _status_code, _headers = cloud_registration_gcp_post_workspace_terraform_script_with_http_info(body, opts)
+      data
+    end
+
+    # Generate Google Workspace Terraform deployment scripts (zip file)
+    # Takes the Google Cloud registration ID of the parent registration. Only supports the terraform-native deployment method. Returns one zip file, so only the first resource is used.
+    # @param body [DtoGWSTerraformScriptRequestV1]
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(File, Integer, Hash)>] File data, response status code and response headers
+    def cloud_registration_gcp_post_workspace_terraform_script_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CloudGoogleCloudRegistration.cloud_registration_gcp_post_workspace_terraform_script ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling CloudGoogleCloudRegistration.cloud_registration_gcp_post_workspace_terraform_script"
+      end
+      # resource path
+      local_var_path = '/cloud-security-registration-google-workspace/entities/scripts-terraform/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json', 'application/octet-stream'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+        header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'File'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"CloudGoogleCloudRegistration.cloud_registration_gcp_post_workspace_terraform_script",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CloudGoogleCloudRegistration#cloud_registration_gcp_post_workspace_terraform_script\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

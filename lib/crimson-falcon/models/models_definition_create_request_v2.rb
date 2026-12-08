@@ -36,14 +36,25 @@ module Falcon
     # Specifies whether a new definition should be enabled when created, always set to false if it's imported'
     attr_accessor :enabled
 
+    # Indicates whether an on-demand workflow is exposed as an activity, so that other workflows can use it as an action. Omitting this field leaves it unset, which exposes an on-demand workflow; send false to keep it unexposed. Ignored for workflows whose trigger is not on-demand, and sending true for one is rejected. On update, omitting it resets the value, so resend false to keep a workflow unexposed.
+    attr_accessor :exposed_as_activity
+
     attr_accessor :flight_control
+
+    attr_accessor :invoker_bindings
+
+    # optional ProjectId of the workflow, as in the v1 API. A workflow with a ProjectId (created in Kestrel) is validated against v2 input schemas.
+    attr_accessor :project_id
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'definition' => :'Definition',
         :'enabled' => :'enabled',
-        :'flight_control' => :'flight_control'
+        :'exposed_as_activity' => :'exposed_as_activity',
+        :'flight_control' => :'flight_control',
+        :'invoker_bindings' => :'invoker_bindings',
+        :'project_id' => :'project_id'
       }
     end
 
@@ -57,7 +68,10 @@ module Falcon
       {
         :'definition' => :'V2Definition',
         :'enabled' => :'Boolean',
-        :'flight_control' => :'DefinitionsFlightControlRequest'
+        :'exposed_as_activity' => :'Boolean',
+        :'flight_control' => :'DefinitionsFlightControlRequest',
+        :'invoker_bindings' => :'Hash<String, ClientInvokerBindingMeta>',
+        :'project_id' => :'String'
       }
     end
 
@@ -90,8 +104,22 @@ module Falcon
         self.enabled = attributes[:'enabled']
       end
 
+      if attributes.key?(:'exposed_as_activity')
+        self.exposed_as_activity = attributes[:'exposed_as_activity']
+      end
+
       if attributes.key?(:'flight_control')
         self.flight_control = attributes[:'flight_control']
+      end
+
+      if attributes.key?(:'invoker_bindings')
+        if (value = attributes[:'invoker_bindings']).is_a?(Hash)
+          self.invoker_bindings = value
+        end
+      end
+
+      if attributes.key?(:'project_id')
+        self.project_id = attributes[:'project_id']
       end
     end
 
@@ -125,7 +153,10 @@ module Falcon
       self.class == o.class &&
           definition == o.definition &&
           enabled == o.enabled &&
-          flight_control == o.flight_control
+          exposed_as_activity == o.exposed_as_activity &&
+          flight_control == o.flight_control &&
+          invoker_bindings == o.invoker_bindings &&
+          project_id == o.project_id
     end
 
     # @see the `==` method
@@ -137,7 +168,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [definition, enabled, flight_control].hash
+      [definition, enabled, exposed_as_activity, flight_control, invoker_bindings, project_id].hash
     end
 
     # Builds the object from hash

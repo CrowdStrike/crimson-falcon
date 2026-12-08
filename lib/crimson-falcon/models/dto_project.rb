@@ -31,6 +31,8 @@ require 'time'
 
 module Falcon
   class DtoProject
+    attr_accessor :organization_id
+
     attr_accessor :project_id
 
     attr_accessor :project_name
@@ -40,6 +42,7 @@ module Falcon
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'organization_id' => :'organization_id',
         :'project_id' => :'project_id',
         :'project_name' => :'project_name',
         :'project_number' => :'project_number'
@@ -54,6 +57,7 @@ module Falcon
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'organization_id' => :'String',
         :'project_id' => :'String',
         :'project_name' => :'String',
         :'project_number' => :'String'
@@ -80,6 +84,10 @@ module Falcon
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'organization_id')
+        self.organization_id = attributes[:'organization_id']
+      end
 
       if attributes.key?(:'project_id')
         self.project_id = attributes[:'project_id']
@@ -112,6 +120,7 @@ module Falcon
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          organization_id == o.organization_id &&
           project_id == o.project_id &&
           project_name == o.project_name &&
           project_number == o.project_number
@@ -126,7 +135,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [project_id, project_name, project_number].hash
+      [organization_id, project_id, project_name, project_number].hash
     end
 
     # Builds the object from hash

@@ -31,10 +31,10 @@ require 'time'
 
 module Falcon
   class UrlDomainListRequest
-    # The ID of the integration.
+    # The ID of the URL/domain integration to change.
     attr_accessor :integration_id
 
-    # List of URLs and domains.
+    # The URLs and domains to add or remove. Required, must be non-empty.
     attr_accessor :urls
 
     # Attribute mapping from ruby-style variable name to JSON key.

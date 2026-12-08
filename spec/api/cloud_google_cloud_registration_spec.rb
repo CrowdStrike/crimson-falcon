@@ -50,10 +50,10 @@ describe 'CloudGoogleCloudRegistration' do
 
   # unit tests for cloud_registration_gcp_check_workspace_availability
   # Report whether a Google Workspace customer ID or organization ID is already registered
-  # A taken customer ID blocks registration, because it is unique per customer. An organization ID already in use does not block registration: more than one Google Workspace may share one Google Cloud organization. At least one of the two parameters is required.
+  # A taken customer ID is always registered, because it is unique per customer. An organization ID in use is registered only when its Google Workspace is complete, because the organization ID can change before that. An organization ID match also returns the Google Cloud registration that owns it in connected_through_registration. With no customer_id parameter, it also returns the customer ID of that Google Workspace. At least one of the two parameters is required.
   # @param [Hash] opts the optional parameters
   # @option opts [String] :customer_id Google Workspace customer ID to check. A match blocks registration.
-  # @option opts [String] :organization_id Google Cloud organization ID to check. A match is informational and does not block registration.
+  # @option opts [String] :organization_id Google Cloud organization ID to check. A match is registered only when its Google Workspace is complete.
   # @option opts [String] :exclude_gcp_registration_id Google Cloud registration ID being edited. A match on this registration is reported as not registered.
   # @return [DtoWorkspaceAvailabilityResponseExtV1]
   describe 'cloud_registration_gcp_check_workspace_availability test' do
@@ -123,6 +123,18 @@ describe 'CloudGoogleCloudRegistration' do
     end
   end
 
+  # unit tests for cloud_registration_gcp_get_user_scripts_download
+  # Return a script for customer to run in their cloud environment to grant access to their GCP environment as a downloadable attachment
+  # @param [Hash] opts the optional parameters
+  # @option opts [String] :parent_type GCP parent type filter (organization, folder, project)
+  # @option opts [Array<String>] :ids Parent entity IDs to filter by; repeat the parameter for each ID
+  # @return [File]
+  describe 'cloud_registration_gcp_get_user_scripts_download test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   # unit tests for cloud_registration_gcp_post_infra_manager_script
   # Generate Google Cloud Infrastructure Manager deployment commands
   # Only supports infrastructure-manager deployment method. Returns gcloud infra-manager commands as structured JSON.
@@ -140,8 +152,32 @@ describe 'CloudGoogleCloudRegistration' do
   # Only supports terraform-native deployment method. Returns zip files containing Terraform scripts.
   # @param body
   # @param [Hash] opts the optional parameters
-  # @return [nil]
+  # @return [File]
   describe 'cloud_registration_gcp_post_terraform_script test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for cloud_registration_gcp_post_workspace_infra_manager_script
+  # Generate Google Workspace Infrastructure Manager deployment commands
+  # Takes the Google Cloud registration ID of the parent registration. Only supports the infrastructure-manager deployment method. Returns gcloud infra-manager commands as structured JSON.
+  # @param body
+  # @param [Hash] opts the optional parameters
+  # @return [DtoGWSDeploymentCommandResponseV1]
+  describe 'cloud_registration_gcp_post_workspace_infra_manager_script test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for cloud_registration_gcp_post_workspace_terraform_script
+  # Generate Google Workspace Terraform deployment scripts (zip file)
+  # Takes the Google Cloud registration ID of the parent registration. Only supports the terraform-native deployment method. Returns one zip file, so only the first resource is used.
+  # @param body
+  # @param [Hash] opts the optional parameters
+  # @return [File]
+  describe 'cloud_registration_gcp_post_workspace_terraform_script test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end

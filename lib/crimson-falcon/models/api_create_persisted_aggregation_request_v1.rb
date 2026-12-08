@@ -52,6 +52,9 @@ module Falcon
     # LogScale query
     attr_accessor :query_string
 
+    # Whether PA should be rollupable for future rollup functionality (defaults to false if not specified)
+    attr_accessor :rollupable
+
     attr_accessor :schedule
 
     # Search domain (view or repository) name to query
@@ -73,6 +76,7 @@ module Falcon
         :'name' => :'name',
         :'query_ownership_type' => :'query_ownership_type',
         :'query_string' => :'query_string',
+        :'rollupable' => :'rollupable',
         :'schedule' => :'schedule',
         :'search_domain' => :'search_domain',
         :'static_fields' => :'static_fields',
@@ -95,6 +99,7 @@ module Falcon
         :'name' => :'String',
         :'query_ownership_type' => :'String',
         :'query_string' => :'String',
+        :'rollupable' => :'Boolean',
         :'schedule' => :'ApiPersistedAggregationSchedule',
         :'search_domain' => :'String',
         :'static_fields' => :'Array<Hash>',
@@ -151,6 +156,10 @@ module Falcon
 
       if attributes.key?(:'query_string')
         self.query_string = attributes[:'query_string']
+      end
+
+      if attributes.key?(:'rollupable')
+        self.rollupable = attributes[:'rollupable']
       end
 
       if attributes.key?(:'schedule')
@@ -232,6 +241,7 @@ module Falcon
           name == o.name &&
           query_ownership_type == o.query_ownership_type &&
           query_string == o.query_string &&
+          rollupable == o.rollupable &&
           schedule == o.schedule &&
           search_domain == o.search_domain &&
           static_fields == o.static_fields &&
@@ -247,7 +257,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [description, destination, enabled, labels, name, query_ownership_type, query_string, schedule, search_domain, static_fields, tag].hash
+      [description, destination, enabled, labels, name, query_ownership_type, query_string, rollupable, schedule, search_domain, static_fields, tag].hash
     end
 
     # Builds the object from hash

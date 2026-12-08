@@ -31,6 +31,8 @@ require 'time'
 
 module Falcon
   class ApiLocalApplicationCreateRequestV1
+    attr_accessor :allow_child_cid_to_override
+
     attr_accessor :apply_rules_for_children_processes
 
     attr_accessor :emit_rule_matched_events_only
@@ -50,6 +52,7 @@ module Falcon
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'allow_child_cid_to_override' => :'allow_child_cid_to_override',
         :'apply_rules_for_children_processes' => :'apply_rules_for_children_processes',
         :'emit_rule_matched_events_only' => :'emit_rule_matched_events_only',
         :'enable_rename_detection' => :'enable_rename_detection',
@@ -69,6 +72,7 @@ module Falcon
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'allow_child_cid_to_override' => :'Boolean',
         :'apply_rules_for_children_processes' => :'Boolean',
         :'emit_rule_matched_events_only' => :'Boolean',
         :'enable_rename_detection' => :'Boolean',
@@ -83,6 +87,7 @@ module Falcon
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'allow_child_cid_to_override',
       ])
     end
 
@@ -100,6 +105,10 @@ module Falcon
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'allow_child_cid_to_override')
+        self.allow_child_cid_to_override = attributes[:'allow_child_cid_to_override']
+      end
 
       if attributes.key?(:'apply_rules_for_children_processes')
         self.apply_rules_for_children_processes = attributes[:'apply_rules_for_children_processes']
@@ -194,6 +203,7 @@ module Falcon
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          allow_child_cid_to_override == o.allow_child_cid_to_override &&
           apply_rules_for_children_processes == o.apply_rules_for_children_processes &&
           emit_rule_matched_events_only == o.emit_rule_matched_events_only &&
           enable_rename_detection == o.enable_rename_detection &&
@@ -213,7 +223,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [apply_rules_for_children_processes, emit_rule_matched_events_only, enable_rename_detection, executable_name, group_ids, mac_block_on_timeout, name, platform].hash
+      [allow_child_cid_to_override, apply_rules_for_children_processes, emit_rule_matched_events_only, enable_rename_detection, executable_name, group_ids, mac_block_on_timeout, name, platform].hash
     end
 
     # Builds the object from hash

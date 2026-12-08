@@ -35,6 +35,8 @@ module Falcon
 
     attr_accessor :id
 
+    attr_accessor :is_beta
+
     attr_accessor :name
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -42,6 +44,7 @@ module Falcon
       {
         :'creation_schema' => :'creation_schema',
         :'id' => :'id',
+        :'is_beta' => :'is_beta',
         :'name' => :'name'
       }
     end
@@ -56,6 +59,7 @@ module Falcon
       {
         :'creation_schema' => :'SupportedSaasCreationSchema',
         :'id' => :'String',
+        :'is_beta' => :'Boolean',
         :'name' => :'String'
       }
     end
@@ -90,6 +94,10 @@ module Falcon
         self.id = attributes[:'id']
       end
 
+      if attributes.key?(:'is_beta')
+        self.is_beta = attributes[:'is_beta']
+      end
+
       if attributes.key?(:'name')
         self.name = attributes[:'name']
       end
@@ -101,6 +109,10 @@ module Falcon
       invalid_properties = Array.new
       if @id.nil?
         invalid_properties.push('invalid value for "id", id cannot be nil.')
+      end
+
+      if @is_beta.nil?
+        invalid_properties.push('invalid value for "is_beta", is_beta cannot be nil.')
       end
 
       if @name.nil?
@@ -118,6 +130,7 @@ module Falcon
     # @return true if the model is valid
     def valid?
       return false if @id.nil?
+      return false if @is_beta.nil?
       return false if @name.nil?
       return false if @name.to_s.length < 1
       true
@@ -144,6 +157,7 @@ module Falcon
       self.class == o.class &&
           creation_schema == o.creation_schema &&
           id == o.id &&
+          is_beta == o.is_beta &&
           name == o.name
     end
 
@@ -156,7 +170,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [creation_schema, id, name].hash
+      [creation_schema, id, is_beta, name].hash
     end
 
     # Builds the object from hash

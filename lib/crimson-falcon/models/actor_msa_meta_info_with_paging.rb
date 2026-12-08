@@ -35,14 +35,11 @@ module Falcon
 
     attr_accessor :paging
 
-    attr_accessor :trace_id
-
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'msa_meta_info' => :'MsaMetaInfo',
-        :'paging' => :'paging',
-        :'trace_id' => :'trace_id'
+        :'paging' => :'paging'
       }
     end
 
@@ -55,8 +52,7 @@ module Falcon
     def self.openapi_types
       {
         :'msa_meta_info' => :'MsaMetaInfo',
-        :'paging' => :'MsaPaging',
-        :'trace_id' => :'String'
+        :'paging' => :'MsaPaging'
       }
     end
 
@@ -88,10 +84,6 @@ module Falcon
       if attributes.key?(:'paging')
         self.paging = attributes[:'paging']
       end
-
-      if attributes.key?(:'trace_id')
-        self.trace_id = attributes[:'trace_id']
-      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -118,8 +110,7 @@ module Falcon
       return true if self.equal?(o)
       self.class == o.class &&
           msa_meta_info == o.msa_meta_info &&
-          paging == o.paging &&
-          trace_id == o.trace_id
+          paging == o.paging
     end
 
     # @see the `==` method
@@ -131,7 +122,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [msa_meta_info, paging, trace_id].hash
+      [msa_meta_info, paging].hash
     end
 
     # Builds the object from hash

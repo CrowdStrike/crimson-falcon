@@ -31,6 +31,9 @@ require 'time'
 
 module Falcon
   class ApiLocalApplication
+    # Whether child CIDs are allowed to override this local application. Default is true
+    attr_accessor :allow_child_cid_to_override
+
     # Whether rules for this application also apply to its child processes
     attr_accessor :apply_rules_for_children_processes
 
@@ -76,6 +79,7 @@ module Falcon
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'allow_child_cid_to_override' => :'allow_child_cid_to_override',
         :'apply_rules_for_children_processes' => :'apply_rules_for_children_processes',
         :'cid' => :'cid',
         :'created_at' => :'created_at',
@@ -101,6 +105,7 @@ module Falcon
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'allow_child_cid_to_override' => :'Boolean',
         :'apply_rules_for_children_processes' => :'Boolean',
         :'cid' => :'String',
         :'created_at' => :'Time',
@@ -138,6 +143,10 @@ module Falcon
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'allow_child_cid_to_override')
+        self.allow_child_cid_to_override = attributes[:'allow_child_cid_to_override']
+      end
 
       if attributes.key?(:'apply_rules_for_children_processes')
         self.apply_rules_for_children_processes = attributes[:'apply_rules_for_children_processes']
@@ -202,6 +211,10 @@ module Falcon
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
+      if @allow_child_cid_to_override.nil?
+        invalid_properties.push('invalid value for "allow_child_cid_to_override", allow_child_cid_to_override cannot be nil.')
+      end
+
       if @apply_rules_for_children_processes.nil?
         invalid_properties.push('invalid value for "apply_rules_for_children_processes", apply_rules_for_children_processes cannot be nil.')
       end
@@ -264,6 +277,7 @@ module Falcon
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
+      return false if @allow_child_cid_to_override.nil?
       return false if @apply_rules_for_children_processes.nil?
       return false if @cid.nil?
       return false if @created_at.nil?
@@ -286,6 +300,7 @@ module Falcon
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          allow_child_cid_to_override == o.allow_child_cid_to_override &&
           apply_rules_for_children_processes == o.apply_rules_for_children_processes &&
           cid == o.cid &&
           created_at == o.created_at &&
@@ -311,7 +326,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [apply_rules_for_children_processes, cid, created_at, deleted, deleted_at, emit_rule_matched_events_only, enable_rename_detection, executable_name, group_ids, id, mac_block_on_timeout, name, platform, updated_at].hash
+      [allow_child_cid_to_override, apply_rules_for_children_processes, cid, created_at, deleted, deleted_at, emit_rule_matched_events_only, enable_rename_detection, executable_name, group_ids, id, mac_block_on_timeout, name, platform, updated_at].hash
     end
 
     # Builds the object from hash

@@ -41,6 +41,18 @@ describe Falcon::SdkAnalysisResultsUserRecordVM do
       expect(instance).to be_instance_of(Falcon::SdkAnalysisResultsUserRecordVM)
     end
   end
+  describe 'test attribute "asset_id"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  describe 'test attribute "csrn"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   describe 'test attribute "email_addresses"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
@@ -48,6 +60,12 @@ describe Falcon::SdkAnalysisResultsUserRecordVM do
   end
 
   describe 'test attribute "idp_user_id"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  describe 'test attribute "qualified_csrn"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end

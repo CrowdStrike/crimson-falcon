@@ -48,12 +48,48 @@ describe 'FederatedConnections' do
     end
   end
 
+  # unit tests for create_federated_connection
+  # Create a federated connection
+  # Creates a federated connection for a federated connector so its data can be searched from Falcon Next-Gen SIEM. &#x60;app_id&#x60; and &#x60;name&#x60; are required. The response contains the new connection.
+  # @param body Connection to create
+  # @param [Hash] opts the optional parameters
+  # @return [ClientFederatedConnectionsResponseV1]
+  describe 'create_federated_connection test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for delete_federated_connection_by_id
+  # Delete a federated connection
+  # Deletes a federated connection. Its data can no longer be searched from Falcon Next-Gen SIEM. The response contains the deleted connection.
+  # @param id ID of the federated connection to delete
+  # @param [Hash] opts the optional parameters
+  # @return [ClientFederatedConnectionsResponseV1]
+  describe 'delete_federated_connection_by_id test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   # unit tests for delete_federated_connections_config
   # Delete configuration for a federated connection
   # @param connection_id Connection ID to delete configuration for
   # @param [Hash] opts the optional parameters
   # @return [nil]
   describe 'delete_federated_connections_config test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for get_federated_connections_by_ids
+  # Get details of federated connections by ID
+  # Returns the details of up to 100 federated connections. If any ID doesn&#39;t match a connection, the response status is 404, the missing IDs are listed in &#x60;errors&#x60;, and the connections that were found are still returned in &#x60;resources&#x60;.
+  # @param ids IDs of the federated connections to get. Up to 100 IDs.
+  # @param [Hash] opts the optional parameters
+  # @return [ClientFederatedConnectionsResponseV1]
+  describe 'get_federated_connections_by_ids test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end
@@ -77,6 +113,34 @@ describe 'FederatedConnections' do
   # @param [Hash] opts the optional parameters
   # @return [ClientFederatedConnectionConfigResponseV1]
   describe 'post_federated_connections_config test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for query_federated_connection_ids
+  # Search for federated connections and return their IDs
+  # Returns the IDs of federated connections that match the filter. Pass the IDs to GET /ngsiem/entities/federated-connections/v1 to get connection details.  Supported filter fields: &#x60;name&#x60;, &#x60;status&#x60; (&#x60;active&#x60;, &#x60;idle&#x60; or &#x60;error&#x60;) and &#x60;vendor_name&#x60;. A &#x60;name&#x60; filter matches connections whose name contains the value, ignoring case. Example: &#x60;status:&#39;active&#39;+name:&#39;prod&#39;&#x60;  &#x60;offset&#x60; can be up to 10000.
+  # @param [Hash] opts the optional parameters
+  # @option opts [Integer] :offset Zero-based index of the first result to return. Use with limit to page through results.
+  # @option opts [Integer] :limit Maximum number of results to return. [1-500]
+  # @option opts [String] :sort Field to sort results by, optionally followed by a direction of asc or desc. Supported fields: name, vendor_name, status, status_last_updated_at, created_at, updated_at. Example: name|desc
+  # @option opts [String] :filter FQL expression to filter results by
+  # @return [MsaspecQueryResponse]
+  describe 'query_federated_connection_ids test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for update_federated_connection
+  # Update a federated connection
+  # Updates the &#x60;description&#x60; or &#x60;plugin_config_id&#x60; of a federated connection. Omitted or empty fields are left unchanged. A connection&#39;s name can&#39;t be changed, and &#x60;app_id&#x60; is ignored. The response contains the ID of the updated connection.
+  # @param id ID of the federated connection to update
+  # @param body Fields to update. Omitted fields are left unchanged.
+  # @param [Hash] opts the optional parameters
+  # @return [ClientGenericAffectedEntitiesResponse]
+  describe 'update_federated_connection test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end

@@ -39,13 +39,16 @@ module Falcon
 
     attr_accessor :organization_id
 
+    attr_accessor :settings
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'customer_id' => :'customer_id',
         :'enabled' => :'enabled',
         :'infra_manager_region' => :'infra_manager_region',
-        :'organization_id' => :'organization_id'
+        :'organization_id' => :'organization_id',
+        :'settings' => :'settings'
       }
     end
 
@@ -60,7 +63,8 @@ module Falcon
         :'customer_id' => :'String',
         :'enabled' => :'Boolean',
         :'infra_manager_region' => :'String',
-        :'organization_id' => :'String'
+        :'organization_id' => :'String',
+        :'settings' => :'DtoWorkspaceSettingsRequest'
       }
     end
 
@@ -100,6 +104,10 @@ module Falcon
       if attributes.key?(:'organization_id')
         self.organization_id = attributes[:'organization_id']
       end
+
+      if attributes.key?(:'settings')
+        self.settings = attributes[:'settings']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -123,7 +131,8 @@ module Falcon
           customer_id == o.customer_id &&
           enabled == o.enabled &&
           infra_manager_region == o.infra_manager_region &&
-          organization_id == o.organization_id
+          organization_id == o.organization_id &&
+          settings == o.settings
     end
 
     # @see the `==` method
@@ -135,7 +144,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [customer_id, enabled, infra_manager_region, organization_id].hash
+      [customer_id, enabled, infra_manager_region, organization_id, settings].hash
     end
 
     # Builds the object from hash

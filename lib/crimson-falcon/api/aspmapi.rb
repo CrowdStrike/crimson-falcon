@@ -43,7 +43,7 @@ module Falcon
     # @option opts [String] :filter FQL filter over findings content (e.g. name:*&#39;lib&#39;). Application selection is via the gcrn param.
     # @option opts [Integer] :offset Pagination offset (default to 0)
     # @option opts [Integer] :limit Page size (max 1000) (default to 50)
-    # @option opts [String] :sort Sort expression field|direction (e.g. key|desc). Supported per finding type; packages support &#39;key&#39; and &#39;vulnerabilities&#39;.
+    # @option opts [String] :sort Sort expression field|direction (e.g. key|desc). Supported per finding type; packages support &#39;key&#39;, &#39;vulnerabilities&#39; and &#39;supply_chain&#39; (supply_chain|desc puts supply chain exposed packages first).
     # @return [ApiGetResourceApplicationFindingsResponse]
     def aspm_combined_application_findings(authorization, gcrn, type, opts = {})
       data, _status_code, _headers = aspm_combined_application_findings_with_http_info(authorization, gcrn, type, opts)
@@ -58,7 +58,7 @@ module Falcon
     # @option opts [String] :filter FQL filter over findings content (e.g. name:*&#39;lib&#39;). Application selection is via the gcrn param.
     # @option opts [Integer] :offset Pagination offset (default to 0)
     # @option opts [Integer] :limit Page size (max 1000) (default to 50)
-    # @option opts [String] :sort Sort expression field|direction (e.g. key|desc). Supported per finding type; packages support &#39;key&#39; and &#39;vulnerabilities&#39;.
+    # @option opts [String] :sort Sort expression field|direction (e.g. key|desc). Supported per finding type; packages support &#39;key&#39;, &#39;vulnerabilities&#39; and &#39;supply_chain&#39; (supply_chain|desc puts supply chain exposed packages first).
     # @return [Array<(ApiGetResourceApplicationFindingsResponse, Integer, Hash)>] ApiGetResourceApplicationFindingsResponse data, response status code and response headers
     def aspm_combined_application_findings_with_http_info(authorization, gcrn, type, opts = {})
       if @api_client.config.debugging

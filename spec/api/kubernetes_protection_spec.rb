@@ -561,7 +561,7 @@ describe 'KubernetesProtection' do
   # unit tests for read_kubernetes_iom_by_date_range
   # Returns the count of Kubernetes IOMs by the date. by default it&#39;s for 7 days.
   # @param [Hash] opts the optional parameters
-  # @option opts [String] :filter Filter Kubernetes IOMs using a query in Falcon Query Language (FQL). Supported filter fields: - &#x60;cid&#x60; - &#x60;created_timestamp&#x60; - &#x60;detect_timestamp&#x60; - &#x60;prevented&#x60; - &#x60;severity&#x60;
+  # @option opts [String] :filter Filter Kubernetes IOMs using a query in Falcon Query Language (FQL). Supported filter fields: - &#x60;cid&#x60; - &#x60;detect_timestamp&#x60; - &#x60;prevented&#x60; - &#x60;severity&#x60;
   # @return [K8siomsKubernetesIOMFieldValue]
   describe 'read_kubernetes_iom_by_date_range test' do
     it 'should work' do
@@ -586,6 +586,20 @@ describe 'KubernetesProtection' do
   # @option opts [Array<String>] :ids Search Kubernetes IOMs by ids - The maximum amount is 100 IDs
   # @return [K8siomsKubernetesIOMEntityResponse]
   describe 'read_kubernetes_iom_entities test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for read_namespace_combined
+  # Retrieve kubernetes namespaces identified by the provided filter criteria
+  # @param [Hash] opts the optional parameters
+  # @option opts [String] :filter Search Kubernetes namespaces using a query in Falcon Query Language (FQL). Supported filter fields: - &#x60;agent_id&#x60; - &#x60;agent_type&#x60; - &#x60;annotations_list&#x60; - &#x60;cid&#x60; - &#x60;cloud_account_id&#x60; - &#x60;cloud_name&#x60; - &#x60;cloud_region&#x60; - &#x60;cloud_service&#x60; - &#x60;cluster_id&#x60; - &#x60;cluster_name&#x60; - &#x60;first_seen&#x60; - &#x60;kac_agent_id&#x60; - &#x60;last_seen&#x60; - &#x60;namespace_id&#x60; - &#x60;namespace_name&#x60; - &#x60;resource_status&#x60;
+  # @option opts [String] :sort The fields to sort the records on.
+  # @option opts [Integer] :limit The upper-bound on the number of records to retrieve. Maximum limit: 200.
+  # @option opts [Integer] :offset The offset from where to begin. Maximum offset &#x3D; 10000 - limit.
+  # @return [ModelsNamespaceEntityResponse]
+  describe 'read_namespace_combined test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end

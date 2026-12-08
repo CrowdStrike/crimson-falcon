@@ -58,6 +58,9 @@ module Falcon
     # LogScale query
     attr_accessor :query_string
 
+    # Whether PA is rollupable for future rollup functionality
+    attr_accessor :rollupable
+
     attr_accessor :schedule
 
     # Search domain (view or repository) name
@@ -84,6 +87,7 @@ module Falcon
         :'name' => :'name',
         :'query_ownership_type' => :'query_ownership_type',
         :'query_string' => :'query_string',
+        :'rollupable' => :'rollupable',
         :'schedule' => :'schedule',
         :'search_domain' => :'search_domain',
         :'search_domain_type' => :'search_domain_type',
@@ -109,6 +113,7 @@ module Falcon
         :'name' => :'String',
         :'query_ownership_type' => :'String',
         :'query_string' => :'String',
+        :'rollupable' => :'Boolean',
         :'schedule' => :'ApiPersistedAggregationSchedule',
         :'search_domain' => :'String',
         :'search_domain_type' => :'String',
@@ -176,6 +181,10 @@ module Falcon
         self.query_string = attributes[:'query_string']
       end
 
+      if attributes.key?(:'rollupable')
+        self.rollupable = attributes[:'rollupable']
+      end
+
       if attributes.key?(:'schedule')
         self.schedule = attributes[:'schedule']
       end
@@ -223,6 +232,10 @@ module Falcon
         invalid_properties.push('invalid value for "query_string", query_string cannot be nil.')
       end
 
+      if @rollupable.nil?
+        invalid_properties.push('invalid value for "rollupable", rollupable cannot be nil.')
+      end
+
       if @schedule.nil?
         invalid_properties.push('invalid value for "schedule", schedule cannot be nil.')
       end
@@ -250,6 +263,7 @@ module Falcon
       return false if @name.nil?
       return false if @query_ownership_type.nil?
       return false if @query_string.nil?
+      return false if @rollupable.nil?
       return false if @schedule.nil?
       return false if @search_domain.nil?
       return false if @search_domain_type.nil?
@@ -271,6 +285,7 @@ module Falcon
           name == o.name &&
           query_ownership_type == o.query_ownership_type &&
           query_string == o.query_string &&
+          rollupable == o.rollupable &&
           schedule == o.schedule &&
           search_domain == o.search_domain &&
           search_domain_type == o.search_domain_type &&
@@ -287,7 +302,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [description, destination, destination_repository_id, enabled, id, labels, name, query_ownership_type, query_string, schedule, search_domain, search_domain_type, static_fields, tag].hash
+      [description, destination, destination_repository_id, enabled, id, labels, name, query_ownership_type, query_string, rollupable, schedule, search_domain, search_domain_type, static_fields, tag].hash
     end
 
     # Builds the object from hash

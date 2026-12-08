@@ -41,6 +41,8 @@ module Falcon
 
     attr_accessor :files
 
+    attr_accessor :hashes
+
     attr_accessor :hosts
 
     attr_accessor :leads
@@ -55,6 +57,7 @@ module Falcon
         :'data_domains' => :'data_domains',
         :'events' => :'events',
         :'files' => :'files',
+        :'hashes' => :'hashes',
         :'hosts' => :'hosts',
         :'leads' => :'leads',
         :'users' => :'users'
@@ -74,6 +77,7 @@ module Falcon
         :'data_domains' => :'Array<String>',
         :'events' => :'SdkAnalysisResultsEventsVM',
         :'files' => :'SdkAnalysisResultsFilesVM',
+        :'hashes' => :'SdkAnalysisResultsHashesVM',
         :'hosts' => :'SdkAnalysisResultsHostsVM',
         :'leads' => :'SdkAnalysisResultsLeadsVM',
         :'users' => :'SdkAnalysisResultsUsersVM'
@@ -123,6 +127,10 @@ module Falcon
         self.files = attributes[:'files']
       end
 
+      if attributes.key?(:'hashes')
+        self.hashes = attributes[:'hashes']
+      end
+
       if attributes.key?(:'hosts')
         self.hosts = attributes[:'hosts']
       end
@@ -160,6 +168,10 @@ module Falcon
         invalid_properties.push('invalid value for "files", files cannot be nil.')
       end
 
+      if @hashes.nil?
+        invalid_properties.push('invalid value for "hashes", hashes cannot be nil.')
+      end
+
       if @hosts.nil?
         invalid_properties.push('invalid value for "hosts", hosts cannot be nil.')
       end
@@ -183,6 +195,7 @@ module Falcon
       return false if @data_domains.nil?
       return false if @events.nil?
       return false if @files.nil?
+      return false if @hashes.nil?
       return false if @hosts.nil?
       return false if @leads.nil?
       return false if @users.nil?
@@ -199,6 +212,7 @@ module Falcon
           data_domains == o.data_domains &&
           events == o.events &&
           files == o.files &&
+          hashes == o.hashes &&
           hosts == o.hosts &&
           leads == o.leads &&
           users == o.users
@@ -213,7 +227,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [alerts, cloud_assets, data_domains, events, files, hosts, leads, users].hash
+      [alerts, cloud_assets, data_domains, events, files, hashes, hosts, leads, users].hash
     end
 
     # Builds the object from hash

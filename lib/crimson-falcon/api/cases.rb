@@ -35,6 +35,136 @@ module Falcon
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
+    # Retrieves the comments for a case, newest first.
+    # @param case_id [String] The ID of the case to retrieve comments for
+    # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :limit The maximum number of comments to return
+    # @option opts [Integer] :offset The offset to start retrieving comments from
+    # @return [OperationsCaseCommentsV1Response]
+    def combined_case_comments_get_v1(case_id, opts = {})
+      data, _status_code, _headers = combined_case_comments_get_v1_with_http_info(case_id, opts)
+      data
+    end
+
+    # Retrieves the comments for a case, newest first.
+    # @param case_id [String] The ID of the case to retrieve comments for
+    # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :limit The maximum number of comments to return
+    # @option opts [Integer] :offset The offset to start retrieving comments from
+    # @return [Array<(OperationsCaseCommentsV1Response, Integer, Hash)>] OperationsCaseCommentsV1Response data, response status code and response headers
+    def combined_case_comments_get_v1_with_http_info(case_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Cases.combined_case_comments_get_v1 ...'
+      end
+      # verify the required parameter 'case_id' is set
+      if @api_client.config.client_side_validation && case_id.nil?
+        fail ArgumentError, "Missing the required parameter 'case_id' when calling Cases.combined_case_comments_get_v1"
+      end
+      # resource path
+      local_var_path = '/cases/combined/case-comments/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'case_id'] = case_id
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'offset'] = opts[:'offset'] if !opts[:'offset'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'OperationsCaseCommentsV1Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"Cases.combined_case_comments_get_v1",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Cases#combined_case_comments_get_v1\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Retrieves the entities on a case's graph; their IDs can be used as a comment's entity_id.
+    # @param case_id [String] The ID of the case to retrieve entities for
+    # @param [Hash] opts the optional parameters
+    # @return [OperationsCaseEntitiesV1Response]
+    def combined_case_entities_get_v1(case_id, opts = {})
+      data, _status_code, _headers = combined_case_entities_get_v1_with_http_info(case_id, opts)
+      data
+    end
+
+    # Retrieves the entities on a case&#39;s graph; their IDs can be used as a comment&#39;s entity_id.
+    # @param case_id [String] The ID of the case to retrieve entities for
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(OperationsCaseEntitiesV1Response, Integer, Hash)>] OperationsCaseEntitiesV1Response data, response status code and response headers
+    def combined_case_entities_get_v1_with_http_info(case_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Cases.combined_case_entities_get_v1 ...'
+      end
+      # verify the required parameter 'case_id' is set
+      if @api_client.config.client_side_validation && case_id.nil?
+        fail ArgumentError, "Missing the required parameter 'case_id' when calling Cases.combined_case_entities_get_v1"
+      end
+      # resource path
+      local_var_path = '/cases/combined/case-entities/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'case_id'] = case_id
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'OperationsCaseEntitiesV1Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"Cases.combined_case_entities_get_v1",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Cases#combined_case_entities_get_v1\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Adds the given list of alert evidence to the specified case.
     # @param body [OperationsAddAlertsToCaseRequest]
     # @param [Hash] opts the optional parameters
@@ -294,6 +424,265 @@ module Falcon
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: Cases#entities_case_access_tags_post_v1\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Deletes the specified case comments. Comments may only be deleted by their author; deleting a top-level comment also deletes its replies.
+    # @param ids [Array<String>] The IDs of the case comments to delete
+    # @param [Hash] opts the optional parameters
+    # @return [OperationsCaseCommentsV1Response]
+    def entities_case_comments_delete_v1(ids, opts = {})
+      data, _status_code, _headers = entities_case_comments_delete_v1_with_http_info(ids, opts)
+      data
+    end
+
+    # Deletes the specified case comments. Comments may only be deleted by their author; deleting a top-level comment also deletes its replies.
+    # @param ids [Array<String>] The IDs of the case comments to delete
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(OperationsCaseCommentsV1Response, Integer, Hash)>] OperationsCaseCommentsV1Response data, response status code and response headers
+    def entities_case_comments_delete_v1_with_http_info(ids, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Cases.entities_case_comments_delete_v1 ...'
+      end
+      # verify the required parameter 'ids' is set
+      if @api_client.config.client_side_validation && ids.nil?
+        fail ArgumentError, "Missing the required parameter 'ids' when calling Cases.entities_case_comments_delete_v1"
+      end
+      # resource path
+      local_var_path = '/cases/entities/case-comments/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'ids'] = @api_client.build_collection_param(ids, :multi)
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'OperationsCaseCommentsV1Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"Cases.entities_case_comments_delete_v1",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Cases#entities_case_comments_delete_v1\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Retrieves case comments given their IDs.
+    # @param ids [Array<String>] The IDs of the case comments to retrieve
+    # @param [Hash] opts the optional parameters
+    # @return [OperationsCaseCommentsV1Response]
+    def entities_case_comments_get_v1(ids, opts = {})
+      data, _status_code, _headers = entities_case_comments_get_v1_with_http_info(ids, opts)
+      data
+    end
+
+    # Retrieves case comments given their IDs.
+    # @param ids [Array<String>] The IDs of the case comments to retrieve
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(OperationsCaseCommentsV1Response, Integer, Hash)>] OperationsCaseCommentsV1Response data, response status code and response headers
+    def entities_case_comments_get_v1_with_http_info(ids, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Cases.entities_case_comments_get_v1 ...'
+      end
+      # verify the required parameter 'ids' is set
+      if @api_client.config.client_side_validation && ids.nil?
+        fail ArgumentError, "Missing the required parameter 'ids' when calling Cases.entities_case_comments_get_v1"
+      end
+      # resource path
+      local_var_path = '/cases/entities/case-comments/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'ids'] = @api_client.build_collection_param(ids, :multi)
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'OperationsCaseCommentsV1Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"Cases.entities_case_comments_get_v1",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Cases#entities_case_comments_get_v1\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Updates fields on the specified case comment. Text and tagged_users may only be changed by the comment's author.
+    # @param body [OperationsPatchEntitiesCaseCommentsV1Request]
+    # @param [Hash] opts the optional parameters
+    # @return [OperationsCaseCommentsV1Response]
+    def entities_case_comments_patch_v1(body, opts = {})
+      data, _status_code, _headers = entities_case_comments_patch_v1_with_http_info(body, opts)
+      data
+    end
+
+    # Updates fields on the specified case comment. Text and tagged_users may only be changed by the comment&#39;s author.
+    # @param body [OperationsPatchEntitiesCaseCommentsV1Request]
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(OperationsCaseCommentsV1Response, Integer, Hash)>] OperationsCaseCommentsV1Response data, response status code and response headers
+    def entities_case_comments_patch_v1_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Cases.entities_case_comments_patch_v1 ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling Cases.entities_case_comments_patch_v1"
+      end
+      # resource path
+      local_var_path = '/cases/entities/case-comments/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+        header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'OperationsCaseCommentsV1Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"Cases.entities_case_comments_patch_v1",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Cases#entities_case_comments_patch_v1\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Creates a comment on the specified case. Returns 409 when the case has reached the maximum number of comments; deleted comments do not count toward the limit.
+    # @param body [OperationsPostEntitiesCaseCommentsV1Request]
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key Optional key making the create idempotent: retries with the same key return the already-created comment; reusing a key with a different payload returns 422
+    # @return [OperationsCaseCommentsV1Response]
+    def entities_case_comments_post_v1(body, opts = {})
+      data, _status_code, _headers = entities_case_comments_post_v1_with_http_info(body, opts)
+      data
+    end
+
+    # Creates a comment on the specified case. Returns 409 when the case has reached the maximum number of comments; deleted comments do not count toward the limit.
+    # @param body [OperationsPostEntitiesCaseCommentsV1Request]
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :idempotency_key Optional key making the create idempotent: retries with the same key return the already-created comment; reusing a key with a different payload returns 422
+    # @return [Array<(OperationsCaseCommentsV1Response, Integer, Hash)>] OperationsCaseCommentsV1Response data, response status code and response headers
+    def entities_case_comments_post_v1_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Cases.entities_case_comments_post_v1 ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling Cases.entities_case_comments_post_v1"
+      end
+      # resource path
+      local_var_path = '/cases/entities/case-comments/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+        header_params['Content-Type'] = content_type
+      end
+      header_params[:'Idempotency-Key'] = opts[:'idempotency_key'] if !opts[:'idempotency_key'].nil?
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'OperationsCaseCommentsV1Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"Cases.entities_case_comments_post_v1",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Cases#entities_case_comments_post_v1\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -825,6 +1214,74 @@ module Falcon
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: Cases#entities_user_evidence_post_v1\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Retrieves the IDs of case comments matching a given query. The filter must include a case_id term scoping the query to one or more cases.
+    # @param filter [String] FQL filter; must include a case_id term — a single value (case_id:&#39;X&#39;) or a list of up to 150 values (case_id:[&#39;X&#39;,&#39;Y&#39;]). With multiple cases, results are sorted by created_timestamp descending across all listed cases, and inaccessible or unknown case ids are ignored. Additional filterable properties: entity_id, thread_id, hidden, pinned, markers, created_timestamp, last_updated_timestamp
+    # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :limit The maximum number of comment IDs to return
+    # @option opts [Integer] :offset The offset to start retrieving comment IDs from
+    # @return [OperationsGetQueriesCaseCommentsV1Response]
+    def queries_case_comments_get_v1(filter, opts = {})
+      data, _status_code, _headers = queries_case_comments_get_v1_with_http_info(filter, opts)
+      data
+    end
+
+    # Retrieves the IDs of case comments matching a given query. The filter must include a case_id term scoping the query to one or more cases.
+    # @param filter [String] FQL filter; must include a case_id term — a single value (case_id:&#39;X&#39;) or a list of up to 150 values (case_id:[&#39;X&#39;,&#39;Y&#39;]). With multiple cases, results are sorted by created_timestamp descending across all listed cases, and inaccessible or unknown case ids are ignored. Additional filterable properties: entity_id, thread_id, hidden, pinned, markers, created_timestamp, last_updated_timestamp
+    # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :limit The maximum number of comment IDs to return
+    # @option opts [Integer] :offset The offset to start retrieving comment IDs from
+    # @return [Array<(OperationsGetQueriesCaseCommentsV1Response, Integer, Hash)>] OperationsGetQueriesCaseCommentsV1Response data, response status code and response headers
+    def queries_case_comments_get_v1_with_http_info(filter, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Cases.queries_case_comments_get_v1 ...'
+      end
+      # verify the required parameter 'filter' is set
+      if @api_client.config.client_side_validation && filter.nil?
+        fail ArgumentError, "Missing the required parameter 'filter' when calling Cases.queries_case_comments_get_v1"
+      end
+      # resource path
+      local_var_path = '/cases/queries/case-comments/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'filter'] = filter
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'offset'] = opts[:'offset'] if !opts[:'offset'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'OperationsGetQueriesCaseCommentsV1Response'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"Cases.queries_case_comments_get_v1",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Cases#queries_case_comments_get_v1\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

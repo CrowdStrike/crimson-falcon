@@ -727,7 +727,7 @@ module Falcon
 
       # query parameters
       query_params = opts[:query_params] || {}
-      query_params[:'filename'] = @api_client.build_collection_param(filename, :csv)
+      query_params[:'filename'] = @api_client.build_collection_param(filename, :multi)
       query_params[:'search_domain'] = opts[:'search_domain'] if !opts[:'search_domain'].nil?
 
       # header parameters
@@ -1629,6 +1629,74 @@ module Falcon
       return data, status_code, headers
     end
 
+    # Create enrollment token
+    # Request body fields: • name (string, REQUIRED): Token name, must be unique • config_id (string, OPTIONAL): Configuration ID to assign • expires_at (string, OPTIONAL): Expiration timestamp in RFC 3339 format (UTC)
+    # @param body [ApiCreateEnrollmentTokenRequestV1]
+    # @param [Hash] opts the optional parameters
+    # @return [ApiEnrollmentTokensResponseV1]
+    def create_enrollment_token(body, opts = {})
+      data, _status_code, _headers = create_enrollment_token_with_http_info(body, opts)
+      data
+    end
+
+    # Create enrollment token
+    # Request body fields: • name (string, REQUIRED): Token name, must be unique • config_id (string, OPTIONAL): Configuration ID to assign • expires_at (string, OPTIONAL): Expiration timestamp in RFC 3339 format (UTC)
+    # @param body [ApiCreateEnrollmentTokenRequestV1]
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ApiEnrollmentTokensResponseV1, Integer, Hash)>] ApiEnrollmentTokensResponseV1 data, response status code and response headers
+    def create_enrollment_token_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Ngsiem.create_enrollment_token ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling Ngsiem.create_enrollment_token"
+      end
+      # resource path
+      local_var_path = '/ngsiem-fleet-management/entities/enrollment-tokens/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+        header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ApiEnrollmentTokensResponseV1'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"Ngsiem.create_enrollment_token",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Ngsiem#create_enrollment_token\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Create Lookup File in NGSIEM
     # @param [Hash] opts the optional parameters
     # @option opts [String] :search_domain name of search domain (view or repo)
@@ -2134,7 +2202,7 @@ module Falcon
 
       # query parameters
       query_params = opts[:query_params] || {}
-      query_params[:'ids'] = @api_client.build_collection_param(opts[:'ids'], :csv) if !opts[:'ids'].nil?
+      query_params[:'ids'] = @api_client.build_collection_param(opts[:'ids'], :multi) if !opts[:'ids'].nil?
       query_params[:'search_domain'] = opts[:'search_domain'] if !opts[:'search_domain'].nil?
 
       # header parameters
@@ -2171,6 +2239,68 @@ module Falcon
       return data, status_code, headers
     end
 
+    # Delete one or more enrollment tokens by ID
+    # @param ids [Array<String>] enrollment token ID value(s) to delete. Supports single or multiple IDs for bulk delete, up to 100 per request.
+    # @param [Hash] opts the optional parameters
+    # @return [ApiDeleteEnrollmentTokensResponseV1]
+    def delete_enrollment_tokens(ids, opts = {})
+      data, _status_code, _headers = delete_enrollment_tokens_with_http_info(ids, opts)
+      data
+    end
+
+    # Delete one or more enrollment tokens by ID
+    # @param ids [Array<String>] enrollment token ID value(s) to delete. Supports single or multiple IDs for bulk delete, up to 100 per request.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ApiDeleteEnrollmentTokensResponseV1, Integer, Hash)>] ApiDeleteEnrollmentTokensResponseV1 data, response status code and response headers
+    def delete_enrollment_tokens_with_http_info(ids, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Ngsiem.delete_enrollment_tokens ...'
+      end
+      # verify the required parameter 'ids' is set
+      if @api_client.config.client_side_validation && ids.nil?
+        fail ArgumentError, "Missing the required parameter 'ids' when calling Ngsiem.delete_enrollment_tokens"
+      end
+      # resource path
+      local_var_path = '/ngsiem-fleet-management/entities/enrollment-tokens/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'ids'] = @api_client.build_collection_param(ids, :multi)
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ApiDeleteEnrollmentTokensResponseV1'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"Ngsiem.delete_enrollment_tokens",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Ngsiem#delete_enrollment_tokens\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Delete Lookup File in NGSIEM
     # @param [Hash] opts the optional parameters
     # @option opts [Array<String>] :filename lookup file filename(s). Supports single or multiple filenames for bulk delete.
@@ -2199,7 +2329,7 @@ module Falcon
 
       # query parameters
       query_params = opts[:query_params] || {}
-      query_params[:'filename'] = @api_client.build_collection_param(opts[:'filename'], :csv) if !opts[:'filename'].nil?
+      query_params[:'filename'] = @api_client.build_collection_param(opts[:'filename'], :multi) if !opts[:'filename'].nil?
       query_params[:'search_domain'] = opts[:'search_domain'] if !opts[:'search_domain'].nil?
 
       # header parameters
@@ -2333,7 +2463,7 @@ module Falcon
 
       # query parameters
       query_params = opts[:query_params] || {}
-      query_params[:'ids'] = @api_client.build_collection_param(ids, :csv)
+      query_params[:'ids'] = @api_client.build_collection_param(ids, :multi)
       query_params[:'search_domain'] = search_domain
 
       # header parameters
@@ -2398,7 +2528,7 @@ module Falcon
 
       # query parameters
       query_params = opts[:query_params] || {}
-      query_params[:'ids'] = @api_client.build_collection_param(opts[:'ids'], :csv) if !opts[:'ids'].nil?
+      query_params[:'ids'] = @api_client.build_collection_param(opts[:'ids'], :multi) if !opts[:'ids'].nil?
       query_params[:'search_domain'] = opts[:'search_domain'] if !opts[:'search_domain'].nil?
 
       # header parameters
@@ -2459,7 +2589,7 @@ module Falcon
 
       # query parameters
       query_params = opts[:query_params] || {}
-      query_params[:'ids'] = @api_client.build_collection_param(opts[:'ids'], :csv) if !opts[:'ids'].nil?
+      query_params[:'ids'] = @api_client.build_collection_param(opts[:'ids'], :multi) if !opts[:'ids'].nil?
       query_params[:'search_domain'] = opts[:'search_domain'] if !opts[:'search_domain'].nil?
 
       # header parameters
@@ -3454,7 +3584,7 @@ module Falcon
 
       # query parameters
       query_params = opts[:query_params] || {}
-      query_params[:'ids'] = @api_client.build_collection_param(opts[:'ids'], :csv) if !opts[:'ids'].nil?
+      query_params[:'ids'] = @api_client.build_collection_param(opts[:'ids'], :multi) if !opts[:'ids'].nil?
       query_params[:'search_domain'] = opts[:'search_domain'] if !opts[:'search_domain'].nil?
 
       # header parameters
@@ -3487,6 +3617,272 @@ module Falcon
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: Ngsiem#get_dashboard_template\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get enrollment token(s) by ID (entities endpoint)
+    # @param ids [Array<String>] enrollment token ID value(s).
+    # @param [Hash] opts the optional parameters
+    # @return [ApiEnrollmentTokensResponseV1]
+    def get_enrollment_token_entities(ids, opts = {})
+      data, _status_code, _headers = get_enrollment_token_entities_with_http_info(ids, opts)
+      data
+    end
+
+    # Get enrollment token(s) by ID (entities endpoint)
+    # @param ids [Array<String>] enrollment token ID value(s).
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ApiEnrollmentTokensResponseV1, Integer, Hash)>] ApiEnrollmentTokensResponseV1 data, response status code and response headers
+    def get_enrollment_token_entities_with_http_info(ids, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Ngsiem.get_enrollment_token_entities ...'
+      end
+      # verify the required parameter 'ids' is set
+      if @api_client.config.client_side_validation && ids.nil?
+        fail ArgumentError, "Missing the required parameter 'ids' when calling Ngsiem.get_enrollment_token_entities"
+      end
+      # resource path
+      local_var_path = '/ngsiem-fleet-management/entities/enrollment-tokens/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'ids'] = @api_client.build_collection_param(ids, :multi)
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ApiEnrollmentTokensResponseV1'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"Ngsiem.get_enrollment_token_entities",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Ngsiem#get_enrollment_token_entities\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get enrollment token IDs only (queries endpoint for pagination)
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :limit maximum number of results to return (default to '50')
+    # @option opts [String] :offset number of results to offset the returned results by (default to '0')
+    # @return [ApiEnrollmentTokenIDsResponseV1]
+    def get_enrollment_token_ids(opts = {})
+      data, _status_code, _headers = get_enrollment_token_ids_with_http_info(opts)
+      data
+    end
+
+    # Get enrollment token IDs only (queries endpoint for pagination)
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :limit maximum number of results to return (default to '50')
+    # @option opts [String] :offset number of results to offset the returned results by (default to '0')
+    # @return [Array<(ApiEnrollmentTokenIDsResponseV1, Integer, Hash)>] ApiEnrollmentTokenIDsResponseV1 data, response status code and response headers
+    def get_enrollment_token_ids_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Ngsiem.get_enrollment_token_ids ...'
+      end
+      pattern = Regexp.new(/^\d{1,4}$/)
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] !~ pattern
+        fail ArgumentError, "invalid value for 'opts[:\"limit\"]' when calling Ngsiem.get_enrollment_token_ids, must conform to the pattern #{pattern}."
+      end
+
+      pattern = Regexp.new(/^\d{1,4}$/)
+      if @api_client.config.client_side_validation && !opts[:'offset'].nil? && opts[:'offset'] !~ pattern
+        fail ArgumentError, "invalid value for 'opts[:\"offset\"]' when calling Ngsiem.get_enrollment_token_ids, must conform to the pattern #{pattern}."
+      end
+
+      # resource path
+      local_var_path = '/ngsiem-fleet-management/queries/enrollment-tokens/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'offset'] = opts[:'offset'] if !opts[:'offset'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ApiEnrollmentTokenIDsResponseV1'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"Ngsiem.get_enrollment_token_ids",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Ngsiem#get_enrollment_token_ids\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get fleet configuration(s) by ID
+    # @param ids [Array<String>] fleet configuration ID value(s). Supports single or multiple IDs, up to 100 per request.
+    # @param [Hash] opts the optional parameters
+    # @return [ApiFleetConfigurationsResponseV1]
+    def get_fleet_configuration_entities(ids, opts = {})
+      data, _status_code, _headers = get_fleet_configuration_entities_with_http_info(ids, opts)
+      data
+    end
+
+    # Get fleet configuration(s) by ID
+    # @param ids [Array<String>] fleet configuration ID value(s). Supports single or multiple IDs, up to 100 per request.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ApiFleetConfigurationsResponseV1, Integer, Hash)>] ApiFleetConfigurationsResponseV1 data, response status code and response headers
+    def get_fleet_configuration_entities_with_http_info(ids, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Ngsiem.get_fleet_configuration_entities ...'
+      end
+      # verify the required parameter 'ids' is set
+      if @api_client.config.client_side_validation && ids.nil?
+        fail ArgumentError, "Missing the required parameter 'ids' when calling Ngsiem.get_fleet_configuration_entities"
+      end
+      # resource path
+      local_var_path = '/ngsiem-fleet-management/entities/configurations/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'ids'] = @api_client.build_collection_param(ids, :multi)
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ApiFleetConfigurationsResponseV1'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"Ngsiem.get_fleet_configuration_entities",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Ngsiem#get_fleet_configuration_entities\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get fleet configuration IDs only (queries endpoint for pagination)
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :limit maximum number of results to return (default to '50')
+    # @option opts [String] :offset number of results to offset the returned results by (default to '0')
+    # @return [ApiFleetConfigurationIDsResponseV1]
+    def get_fleet_configuration_ids(opts = {})
+      data, _status_code, _headers = get_fleet_configuration_ids_with_http_info(opts)
+      data
+    end
+
+    # Get fleet configuration IDs only (queries endpoint for pagination)
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :limit maximum number of results to return (default to '50')
+    # @option opts [String] :offset number of results to offset the returned results by (default to '0')
+    # @return [Array<(ApiFleetConfigurationIDsResponseV1, Integer, Hash)>] ApiFleetConfigurationIDsResponseV1 data, response status code and response headers
+    def get_fleet_configuration_ids_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Ngsiem.get_fleet_configuration_ids ...'
+      end
+      pattern = Regexp.new(/^\d{1,4}$/)
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] !~ pattern
+        fail ArgumentError, "invalid value for 'opts[:\"limit\"]' when calling Ngsiem.get_fleet_configuration_ids, must conform to the pattern #{pattern}."
+      end
+
+      pattern = Regexp.new(/^\d{1,4}$/)
+      if @api_client.config.client_side_validation && !opts[:'offset'].nil? && opts[:'offset'] !~ pattern
+        fail ArgumentError, "invalid value for 'opts[:\"offset\"]' when calling Ngsiem.get_fleet_configuration_ids, must conform to the pattern #{pattern}."
+      end
+
+      # resource path
+      local_var_path = '/ngsiem-fleet-management/queries/configurations/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'offset'] = opts[:'offset'] if !opts[:'offset'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ApiFleetConfigurationIDsResponseV1'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"Ngsiem.get_fleet_configuration_ids",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Ngsiem#get_fleet_configuration_ids\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -3557,7 +3953,7 @@ module Falcon
     end
 
     # Download lookup file in package from NGSIEM
-    # @param repository [String] name of repository
+    # @param repository [String] Name of the view or repository (search domain) that holds the lookup file.  Common views for lookup files, with their name in Advanced Event Search in parentheses:  - search-all (All) - investigate_view (Falcon) - third-party (Third Party) - falcon_for_it_view (IT Automation) - audit_view (Query Audit)  The event_search_all view is deprecated and should not be used, use search-all instead. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
     # @param package [String] name of package
     # @param filename [String] name of lookup file
     # @param [Hash] opts the optional parameters
@@ -3568,7 +3964,7 @@ module Falcon
     end
 
     # Download lookup file in package from NGSIEM
-    # @param repository [String] name of repository
+    # @param repository [String] Name of the view or repository (search domain) that holds the lookup file.  Common views for lookup files, with their name in Advanced Event Search in parentheses:  - search-all (All) - investigate_view (Falcon) - third-party (Third Party) - falcon_for_it_view (IT Automation) - audit_view (Query Audit)  The event_search_all view is deprecated and should not be used, use search-all instead. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
     # @param package [String] name of package
     # @param filename [String] name of lookup file
     # @param [Hash] opts the optional parameters
@@ -3630,7 +4026,7 @@ module Falcon
     end
 
     # Download lookup file in namespaced package from NGSIEM
-    # @param repository [String] name of repository
+    # @param repository [String] Name of the view or repository (search domain) that holds the lookup file.  Common views for lookup files, with their name in Advanced Event Search in parentheses:  - search-all (All) - investigate_view (Falcon) - third-party (Third Party) - falcon_for_it_view (IT Automation) - audit_view (Query Audit)  The event_search_all view is deprecated and should not be used, use search-all instead. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
     # @param namespace [String] name of namespace
     # @param package [String] name of package
     # @param filename [String] name of lookup file
@@ -3642,7 +4038,7 @@ module Falcon
     end
 
     # Download lookup file in namespaced package from NGSIEM
-    # @param repository [String] name of repository
+    # @param repository [String] Name of the view or repository (search domain) that holds the lookup file.  Common views for lookup files, with their name in Advanced Event Search in parentheses:  - search-all (All) - investigate_view (Falcon) - third-party (Third Party) - falcon_for_it_view (IT Automation) - audit_view (Query Audit)  The event_search_all view is deprecated and should not be used, use search-all instead. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
     # @param namespace [String] name of namespace
     # @param package [String] name of package
     # @param filename [String] name of lookup file
@@ -3709,7 +4105,7 @@ module Falcon
     end
 
     # Download lookup file from NGSIEM
-    # @param repository [String] name of repository
+    # @param repository [String] Name of the view or repository (search domain) that holds the lookup file.  Common views for lookup files, with their name in Advanced Event Search in parentheses:  - search-all (All) - investigate_view (Falcon) - third-party (Third Party) - falcon_for_it_view (IT Automation) - audit_view (Query Audit)  The event_search_all view is deprecated and should not be used, use search-all instead. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
     # @param filename [String] name of lookup file
     # @param [Hash] opts the optional parameters
     # @return [nil]
@@ -3719,7 +4115,7 @@ module Falcon
     end
 
     # Download lookup file from NGSIEM
-    # @param repository [String] name of repository
+    # @param repository [String] Name of the view or repository (search domain) that holds the lookup file.  Common views for lookup files, with their name in Advanced Event Search in parentheses:  - search-all (All) - investigate_view (Falcon) - third-party (Third Party) - falcon_for_it_view (IT Automation) - audit_view (Query Audit)  The event_search_all view is deprecated and should not be used, use search-all instead. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
     # @param filename [String] name of lookup file
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
@@ -3836,6 +4232,67 @@ module Falcon
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: Ngsiem#get_parser\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Show which active correlation rules read the fields and tag values of one parser. Use it as a post-change check: run it after a parser change to find the rules that the change can break. The caller MUST give exactly one of the query parameters ids and name. An unmatched field means \"not observed in the time window\", not \"the parser does not emit it\". The analysis can take up to 60 seconds.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :ids ID of the parser. Provide ids or name, not both
+    # @option opts [String] :name Name of the parser, as in the LogScale #type field. Provide ids or name, not both
+    # @return [ApiGetParserDependenciesResponseV1]
+    def get_parser_dependencies(opts = {})
+      data, _status_code, _headers = get_parser_dependencies_with_http_info(opts)
+      data
+    end
+
+    # Show which active correlation rules read the fields and tag values of one parser. Use it as a post-change check: run it after a parser change to find the rules that the change can break. The caller MUST give exactly one of the query parameters ids and name. An unmatched field means \&quot;not observed in the time window\&quot;, not \&quot;the parser does not emit it\&quot;. The analysis can take up to 60 seconds.
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :ids ID of the parser. Provide ids or name, not both
+    # @option opts [String] :name Name of the parser, as in the LogScale #type field. Provide ids or name, not both
+    # @return [Array<(ApiGetParserDependenciesResponseV1, Integer, Hash)>] ApiGetParserDependenciesResponseV1 data, response status code and response headers
+    def get_parser_dependencies_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Ngsiem.get_parser_dependencies ...'
+      end
+      # resource path
+      local_var_path = '/ngsiem-content/combined/parsers-dependencies/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'ids'] = opts[:'ids'] if !opts[:'ids'].nil?
+      query_params[:'name'] = opts[:'name'] if !opts[:'name'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ApiGetParserDependenciesResponseV1'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"Ngsiem.get_parser_dependencies",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Ngsiem#get_parser_dependencies\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -4064,7 +4521,7 @@ module Falcon
 
       # query parameters
       query_params = opts[:query_params] || {}
-      query_params[:'ids'] = @api_client.build_collection_param(opts[:'ids'], :csv) if !opts[:'ids'].nil?
+      query_params[:'ids'] = @api_client.build_collection_param(opts[:'ids'], :multi) if !opts[:'ids'].nil?
       query_params[:'search_domain'] = opts[:'search_domain'] if !opts[:'search_domain'].nil?
 
       # header parameters
@@ -4125,7 +4582,7 @@ module Falcon
 
       # query parameters
       query_params = opts[:query_params] || {}
-      query_params[:'ids'] = @api_client.build_collection_param(opts[:'ids'], :csv) if !opts[:'ids'].nil?
+      query_params[:'ids'] = @api_client.build_collection_param(opts[:'ids'], :multi) if !opts[:'ids'].nil?
       query_params[:'search_domain'] = opts[:'search_domain'] if !opts[:'search_domain'].nil?
 
       # header parameters
@@ -4163,7 +4620,7 @@ module Falcon
     end
 
     # Get status of search
-    # @param repository [String] name of repository
+    # @param repository [String] Name of the view or repository (search domain) to use.  Common views, with their name in Advanced Event Search in parentheses:  - search-all (All) - investigate_view (Falcon) - third-party (Third Party) - falcon_for_it_view (IT Automation)  Additional views:  - forensics_view (Forensics) - saas_security_view (SaaS Security) - audit_view (Query Audit) - risks_view (Risks) - aidr_view (AIDR Prompts) - aidr_metadata_view (AIDR Metadata) - rtr_responses_view (RTR Sensor Responses) - fcs_cloud_logs (FCS Cloud Logs) - falcon_idp_view (Identity Protection) - ai_gateway_view (AI Gateway)  The event_search_all view is deprecated and should not be queried, use search-all instead. Not every value of the #repo field shown in results can be used here. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
     # @param id [String] id of query
     # @param [Hash] opts the optional parameters
     # @return [ApiQueryJobsResults]
@@ -4173,7 +4630,7 @@ module Falcon
     end
 
     # Get status of search
-    # @param repository [String] name of repository
+    # @param repository [String] Name of the view or repository (search domain) to use.  Common views, with their name in Advanced Event Search in parentheses:  - search-all (All) - investigate_view (Falcon) - third-party (Third Party) - falcon_for_it_view (IT Automation)  Additional views:  - forensics_view (Forensics) - saas_security_view (SaaS Security) - audit_view (Query Audit) - risks_view (Risks) - aidr_view (AIDR Prompts) - aidr_metadata_view (AIDR Metadata) - rtr_responses_view (RTR Sensor Responses) - fcs_cloud_logs (FCS Cloud Logs) - falcon_idp_view (Identity Protection) - ai_gateway_view (AI Gateway)  The event_search_all view is deprecated and should not be queried, use search-all instead. Not every value of the #repo field shown in results can be used here. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
     # @param id [String] id of query
     # @param [Hash] opts the optional parameters
     # @return [Array<(ApiQueryJobsResults, Integer, Hash)>] ApiQueryJobsResults data, response status code and response headers
@@ -4372,6 +4829,148 @@ module Falcon
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: Ngsiem#list_dashboards\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List enrollment tokens with offset/limit pagination
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :limit maximum number of results to return (default to '50')
+    # @option opts [String] :offset number of results to offset the returned results by (default to '0')
+    # @return [ApiEnrollmentTokensResponseV1]
+    def list_enrollment_tokens(opts = {})
+      data, _status_code, _headers = list_enrollment_tokens_with_http_info(opts)
+      data
+    end
+
+    # List enrollment tokens with offset/limit pagination
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :limit maximum number of results to return (default to '50')
+    # @option opts [String] :offset number of results to offset the returned results by (default to '0')
+    # @return [Array<(ApiEnrollmentTokensResponseV1, Integer, Hash)>] ApiEnrollmentTokensResponseV1 data, response status code and response headers
+    def list_enrollment_tokens_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Ngsiem.list_enrollment_tokens ...'
+      end
+      pattern = Regexp.new(/^\d{1,4}$/)
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] !~ pattern
+        fail ArgumentError, "invalid value for 'opts[:\"limit\"]' when calling Ngsiem.list_enrollment_tokens, must conform to the pattern #{pattern}."
+      end
+
+      pattern = Regexp.new(/^\d{1,4}$/)
+      if @api_client.config.client_side_validation && !opts[:'offset'].nil? && opts[:'offset'] !~ pattern
+        fail ArgumentError, "invalid value for 'opts[:\"offset\"]' when calling Ngsiem.list_enrollment_tokens, must conform to the pattern #{pattern}."
+      end
+
+      # resource path
+      local_var_path = '/ngsiem-fleet-management/combined/enrollment-tokens/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'offset'] = opts[:'offset'] if !opts[:'offset'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ApiEnrollmentTokensResponseV1'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"Ngsiem.list_enrollment_tokens",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Ngsiem#list_enrollment_tokens\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List fleet configurations with offset/limit pagination
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :limit maximum number of results to return (default to '50')
+    # @option opts [String] :offset number of results to offset the returned results by (default to '0')
+    # @return [ApiFleetConfigurationsResponseV1]
+    def list_fleet_configurations(opts = {})
+      data, _status_code, _headers = list_fleet_configurations_with_http_info(opts)
+      data
+    end
+
+    # List fleet configurations with offset/limit pagination
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :limit maximum number of results to return (default to '50')
+    # @option opts [String] :offset number of results to offset the returned results by (default to '0')
+    # @return [Array<(ApiFleetConfigurationsResponseV1, Integer, Hash)>] ApiFleetConfigurationsResponseV1 data, response status code and response headers
+    def list_fleet_configurations_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Ngsiem.list_fleet_configurations ...'
+      end
+      pattern = Regexp.new(/^\d{1,4}$/)
+      if @api_client.config.client_side_validation && !opts[:'limit'].nil? && opts[:'limit'] !~ pattern
+        fail ArgumentError, "invalid value for 'opts[:\"limit\"]' when calling Ngsiem.list_fleet_configurations, must conform to the pattern #{pattern}."
+      end
+
+      pattern = Regexp.new(/^\d{1,4}$/)
+      if @api_client.config.client_side_validation && !opts[:'offset'].nil? && opts[:'offset'] !~ pattern
+        fail ArgumentError, "invalid value for 'opts[:\"offset\"]' when calling Ngsiem.list_fleet_configurations, must conform to the pattern #{pattern}."
+      end
+
+      # resource path
+      local_var_path = '/ngsiem-fleet-management/combined/configurations/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'offset'] = opts[:'offset'] if !opts[:'offset'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ApiFleetConfigurationsResponseV1'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"Ngsiem.list_fleet_configurations",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Ngsiem#list_fleet_configurations\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -5056,7 +5655,7 @@ module Falcon
     end
 
     # Initiate search
-    # @param repository [String] name of repository
+    # @param repository [String] Name of the view or repository (search domain) to use.  Common views, with their name in Advanced Event Search in parentheses:  - search-all (All) - investigate_view (Falcon) - third-party (Third Party) - falcon_for_it_view (IT Automation)  Additional views:  - forensics_view (Forensics) - saas_security_view (SaaS Security) - audit_view (Query Audit) - risks_view (Risks) - aidr_view (AIDR Prompts) - aidr_metadata_view (AIDR Metadata) - rtr_responses_view (RTR Sensor Responses) - fcs_cloud_logs (FCS Cloud Logs) - falcon_idp_view (Identity Protection) - ai_gateway_view (AI Gateway)  The event_search_all view is deprecated and should not be queried, use search-all instead. Not every value of the #repo field shown in results can be used here. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
     # @param body [ApiQueryJobInput] Query Job JSON request body
     # @param [Hash] opts the optional parameters
     # @return [ApiQueryJobResponse]
@@ -5066,7 +5665,7 @@ module Falcon
     end
 
     # Initiate search
-    # @param repository [String] name of repository
+    # @param repository [String] Name of the view or repository (search domain) to use.  Common views, with their name in Advanced Event Search in parentheses:  - search-all (All) - investigate_view (Falcon) - third-party (Third Party) - falcon_for_it_view (IT Automation)  Additional views:  - forensics_view (Forensics) - saas_security_view (SaaS Security) - audit_view (Query Audit) - risks_view (Risks) - aidr_view (AIDR Prompts) - aidr_metadata_view (AIDR Metadata) - rtr_responses_view (RTR Sensor Responses) - fcs_cloud_logs (FCS Cloud Logs) - falcon_idp_view (Identity Protection) - ai_gateway_view (AI Gateway)  The event_search_all view is deprecated and should not be queried, use search-all instead. Not every value of the #repo field shown in results can be used here. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
     # @param body [ApiQueryJobInput] Query Job JSON request body
     # @param [Hash] opts the optional parameters
     # @return [Array<(ApiQueryJobResponse, Integer, Hash)>] ApiQueryJobResponse data, response status code and response headers
@@ -5128,7 +5727,7 @@ module Falcon
     end
 
     # Stop search
-    # @param repository [String] name of repository
+    # @param repository [String] Name of the view or repository (search domain) to use.  Common views, with their name in Advanced Event Search in parentheses:  - search-all (All) - investigate_view (Falcon) - third-party (Third Party) - falcon_for_it_view (IT Automation)  Additional views:  - forensics_view (Forensics) - saas_security_view (SaaS Security) - audit_view (Query Audit) - risks_view (Risks) - aidr_view (AIDR Prompts) - aidr_metadata_view (AIDR Metadata) - rtr_responses_view (RTR Sensor Responses) - fcs_cloud_logs (FCS Cloud Logs) - falcon_idp_view (Identity Protection) - ai_gateway_view (AI Gateway)  The event_search_all view is deprecated and should not be queried, use search-all instead. Not every value of the #repo field shown in results can be used here. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
     # @param id [String] id of query
     # @param [Hash] opts the optional parameters
     # @return [nil]
@@ -5138,7 +5737,7 @@ module Falcon
     end
 
     # Stop search
-    # @param repository [String] name of repository
+    # @param repository [String] Name of the view or repository (search domain) to use.  Common views, with their name in Advanced Event Search in parentheses:  - search-all (All) - investigate_view (Falcon) - third-party (Third Party) - falcon_for_it_view (IT Automation)  Additional views:  - forensics_view (Forensics) - saas_security_view (SaaS Security) - audit_view (Query Audit) - risks_view (Risks) - aidr_view (AIDR Prompts) - aidr_metadata_view (AIDR Metadata) - rtr_responses_view (RTR Sensor Responses) - fcs_cloud_logs (FCS Cloud Logs) - falcon_idp_view (Identity Protection) - ai_gateway_view (AI Gateway)  The event_search_all view is deprecated and should not be queried, use search-all instead. Not every value of the #repo field shown in results can be used here. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
     # @param id [String] id of query
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
@@ -5395,6 +5994,81 @@ module Falcon
       data, status_code, headers = @api_client.call_api(:PUT, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: Ngsiem#update_dashboard_labels\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update the configuration assignment of one or more enrollment tokens by ID
+    # Request body fields:  • config_id (string, OPTIONAL): Configuration ID to assign. Omit field or set to null to unassign current configuration
+    # @param ids [Array<String>] enrollment token ID value(s) to update. Supports single or multiple IDs, up to 100 per request; every ID receives the same configuration assignment.
+    # @param body [ApiUpdateEnrollmentTokenRequestV1]
+    # @param [Hash] opts the optional parameters
+    # @return [ApiEnrollmentTokensResponseV1]
+    def update_enrollment_tokens(ids, body, opts = {})
+      data, _status_code, _headers = update_enrollment_tokens_with_http_info(ids, body, opts)
+      data
+    end
+
+    # Update the configuration assignment of one or more enrollment tokens by ID
+    # Request body fields:  • config_id (string, OPTIONAL): Configuration ID to assign. Omit field or set to null to unassign current configuration
+    # @param ids [Array<String>] enrollment token ID value(s) to update. Supports single or multiple IDs, up to 100 per request; every ID receives the same configuration assignment.
+    # @param body [ApiUpdateEnrollmentTokenRequestV1]
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ApiEnrollmentTokensResponseV1, Integer, Hash)>] ApiEnrollmentTokensResponseV1 data, response status code and response headers
+    def update_enrollment_tokens_with_http_info(ids, body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: Ngsiem.update_enrollment_tokens ...'
+      end
+      # verify the required parameter 'ids' is set
+      if @api_client.config.client_side_validation && ids.nil?
+        fail ArgumentError, "Missing the required parameter 'ids' when calling Ngsiem.update_enrollment_tokens"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling Ngsiem.update_enrollment_tokens"
+      end
+      # resource path
+      local_var_path = '/ngsiem-fleet-management/entities/enrollment-tokens/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'ids'] = @api_client.build_collection_param(ids, :multi)
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+        header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ApiEnrollmentTokensResponseV1'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"Ngsiem.update_enrollment_tokens",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: Ngsiem#update_enrollment_tokens\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -6171,7 +6845,7 @@ module Falcon
     end
 
     # Upload file to NGSIEM
-    # @param repository [String] name of repository
+    # @param repository [String] Name of the view or repository (search domain) that holds the lookup file.  Common views for lookup files, with their name in Advanced Event Search in parentheses:  - search-all (All) - investigate_view (Falcon) - third-party (Third Party) - falcon_for_it_view (IT Automation) - audit_view (Query Audit)  The event_search_all view is deprecated and should not be used, use search-all instead. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
     # @param file [File] file to upload
     # @param [Hash] opts the optional parameters
     # @return [nil]
@@ -6181,7 +6855,7 @@ module Falcon
     end
 
     # Upload file to NGSIEM
-    # @param repository [String] name of repository
+    # @param repository [String] Name of the view or repository (search domain) that holds the lookup file.  Common views for lookup files, with their name in Advanced Event Search in parentheses:  - search-all (All) - investigate_view (Falcon) - third-party (Third Party) - falcon_for_it_view (IT Automation) - audit_view (Query Audit)  The event_search_all view is deprecated and should not be used, use search-all instead. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
     # @param file [File] file to upload
     # @param [Hash] opts the optional parameters
     # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers

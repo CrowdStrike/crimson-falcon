@@ -37,11 +37,14 @@ module Falcon
     ServiceNameAwsRedshift = "Redshift".freeze
     ServiceNameAwsEC2 = "EC2".freeze
     ServiceNameAzureBlobStorage = "Blob Storage".freeze
+    ServiceNameAzureTableStorage = "Azure Table Storage".freeze
+    ServiceNameAzureFileShare = "Azure Files".freeze
     ServiceNameAzureVM = "Azure Virtual Machine".freeze
     ServiceNameGcpCloudStorageBucket = "GCS Bucket".freeze
+    ServiceNameGcpVM = "GCP Compute Instance".freeze
 
     def self.all_vars
-      @all_vars ||= [ServiceNameAwsS3, ServiceNameAwsRDS, ServiceNameAwsDynamoDB, ServiceNameAwsRedshift, ServiceNameAwsEC2, ServiceNameAzureBlobStorage, ServiceNameAzureVM, ServiceNameGcpCloudStorageBucket].freeze
+      @all_vars ||= [ServiceNameAwsS3, ServiceNameAwsRDS, ServiceNameAwsDynamoDB, ServiceNameAwsRedshift, ServiceNameAwsEC2, ServiceNameAzureBlobStorage, ServiceNameAzureTableStorage, ServiceNameAzureFileShare, ServiceNameAzureVM, ServiceNameGcpCloudStorageBucket, ServiceNameGcpVM].freeze
     end
 
     # Builds the enum from string

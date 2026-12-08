@@ -61,6 +61,8 @@ module Falcon
 
     attr_accessor :fem_browser_extension_control
 
+    attr_accessor :file_indexing
+
     attr_accessor :fim
 
     attr_accessor :firewall
@@ -95,6 +97,8 @@ module Falcon
 
     attr_accessor :sensor_update
 
+    attr_accessor :seraphic_browser
+
     attr_accessor :system_tray
 
     attr_accessor :vulnerability_management
@@ -119,6 +123,7 @@ module Falcon
         :'device_control' => :'device_control',
         :'exposure_management' => :'exposure-management',
         :'fem_browser_extension_control' => :'fem-browser-extension-control',
+        :'file_indexing' => :'file-indexing',
         :'fim' => :'fim',
         :'firewall' => :'firewall',
         :'global_config' => :'global_config',
@@ -136,6 +141,7 @@ module Falcon
         :'remote_response' => :'remote_response',
         :'sca' => :'sca',
         :'sensor_update' => :'sensor_update',
+        :'seraphic_browser' => :'seraphic-browser',
         :'system_tray' => :'system-tray',
         :'vulnerability_management' => :'vulnerability-management',
         :'ztl' => :'ztl'
@@ -165,6 +171,7 @@ module Falcon
         :'device_control' => :'DeviceapiDevicePolicySwagger',
         :'exposure_management' => :'DeviceapiDevicePolicySwagger',
         :'fem_browser_extension_control' => :'DeviceapiDevicePolicySwagger',
+        :'file_indexing' => :'DeviceapiDevicePolicySwagger',
         :'fim' => :'DeviceapiDevicePolicySwagger',
         :'firewall' => :'DeviceapiDevicePolicySwagger',
         :'global_config' => :'DeviceapiDevicePolicySwagger',
@@ -182,6 +189,7 @@ module Falcon
         :'remote_response' => :'DeviceapiDevicePolicySwagger',
         :'sca' => :'DeviceapiDevicePolicySwagger',
         :'sensor_update' => :'DeviceapiDevicePolicySwagger',
+        :'seraphic_browser' => :'DeviceapiDevicePolicySwagger',
         :'system_tray' => :'DeviceapiDevicePolicySwagger',
         :'vulnerability_management' => :'DeviceapiDevicePolicySwagger',
         :'ztl' => :'DeviceapiDevicePolicySwagger'
@@ -269,6 +277,10 @@ module Falcon
         self.fem_browser_extension_control = attributes[:'fem_browser_extension_control']
       end
 
+      if attributes.key?(:'file_indexing')
+        self.file_indexing = attributes[:'file_indexing']
+      end
+
       if attributes.key?(:'fim')
         self.fim = attributes[:'fim']
       end
@@ -337,6 +349,10 @@ module Falcon
         self.sensor_update = attributes[:'sensor_update']
       end
 
+      if attributes.key?(:'seraphic_browser')
+        self.seraphic_browser = attributes[:'seraphic_browser']
+      end
+
       if attributes.key?(:'system_tray')
         self.system_tray = attributes[:'system_tray']
       end
@@ -383,6 +399,7 @@ module Falcon
           device_control == o.device_control &&
           exposure_management == o.exposure_management &&
           fem_browser_extension_control == o.fem_browser_extension_control &&
+          file_indexing == o.file_indexing &&
           fim == o.fim &&
           firewall == o.firewall &&
           global_config == o.global_config &&
@@ -400,6 +417,7 @@ module Falcon
           remote_response == o.remote_response &&
           sca == o.sca &&
           sensor_update == o.sensor_update &&
+          seraphic_browser == o.seraphic_browser &&
           system_tray == o.system_tray &&
           vulnerability_management == o.vulnerability_management &&
           ztl == o.ztl
@@ -414,7 +432,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [aidr, airlock, application_abuse_prevention, automox, aws_verified_access, browser_extension, cloud_container_workload, cloud_ml, content_update, customer_entitlements, data_protection, data_protection_cloud, device_control, exposure_management, fem_browser_extension_control, fim, firewall, global_config, host_retention, identity_endpoint, identity_protection, it_automation, jumpcloud, kubernetes_admission_control, logscale_collector, mobile, netskope, network_scan_content, prevention, remote_response, sca, sensor_update, system_tray, vulnerability_management, ztl].hash
+      [aidr, airlock, application_abuse_prevention, automox, aws_verified_access, browser_extension, cloud_container_workload, cloud_ml, content_update, customer_entitlements, data_protection, data_protection_cloud, device_control, exposure_management, fem_browser_extension_control, file_indexing, fim, firewall, global_config, host_retention, identity_endpoint, identity_protection, it_automation, jumpcloud, kubernetes_admission_control, logscale_collector, mobile, netskope, network_scan_content, prevention, remote_response, sca, sensor_update, seraphic_browser, system_tray, vulnerability_management, ztl].hash
     end
 
     # Builds the object from hash

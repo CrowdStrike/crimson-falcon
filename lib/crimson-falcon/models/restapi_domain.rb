@@ -37,8 +37,14 @@ module Falcon
     # The domain name
     attr_accessor :domain
 
+    # How the domain is used, one or more of the CKB DomainProperties values (e.g. `AdversaryControlled`, `DGA`, `Sinkholed`, `DynamicDNS`, `CDN`, `Legitimate`, `LegitimateCompromised`, `StrategicWebCompromise`, `URLShortener`, `FreeDomainProvider`, `HostingProvider`)
+    attr_accessor :domain_properties
+
     # Date the domain record was last updated by the source
     attr_accessor :domain_updated_date
+
+    # Dynamic DNS provider that owns the domain
+    attr_accessor :dynamic_dns_provider
 
     # Email addresses associated with the domain, by contact role
     attr_accessor :email_addresses
@@ -82,8 +88,8 @@ module Falcon
     # EPP status codes reported by the registrar
     attr_accessor :registrar_status
 
-    # Categorical domain risk: NO_THREAT_LIKELY, LOW, MEDIUM, HIGH or CONFIRMED_THREAT
-    attr_accessor :risk_score
+    # Entity operating the sinkhole for a sinkholed domain
+    attr_accessor :sinkhole_owner
 
     # Top-level domain
     attr_accessor :tld
@@ -95,7 +101,9 @@ module Falcon
       {
         :'creation_date' => :'CreationDate',
         :'domain' => :'Domain',
+        :'domain_properties' => :'DomainProperties',
         :'domain_updated_date' => :'DomainUpdatedDate',
+        :'dynamic_dns_provider' => :'DynamicDNSProvider',
         :'email_addresses' => :'EmailAddresses',
         :'expiration_date' => :'ExpirationDate',
         :'http_status' => :'HTTPStatus',
@@ -110,7 +118,7 @@ module Falcon
         :'redirect_target' => :'RedirectTarget',
         :'registrar' => :'Registrar',
         :'registrar_status' => :'RegistrarStatus',
-        :'risk_score' => :'RiskScore',
+        :'sinkhole_owner' => :'SinkholeOwner',
         :'tld' => :'TLD',
         :'who_is' => :'WhoIS'
       }
@@ -126,7 +134,9 @@ module Falcon
       {
         :'creation_date' => :'String',
         :'domain' => :'String',
+        :'domain_properties' => :'Array<String>',
         :'domain_updated_date' => :'String',
+        :'dynamic_dns_provider' => :'String',
         :'email_addresses' => :'Array<RestapiEmailAddress>',
         :'expiration_date' => :'String',
         :'http_status' => :'Integer',
@@ -141,7 +151,7 @@ module Falcon
         :'redirect_target' => :'String',
         :'registrar' => :'String',
         :'registrar_status' => :'Array<String>',
-        :'risk_score' => :'String',
+        :'sinkhole_owner' => :'String',
         :'tld' => :'String',
         :'who_is' => :'RestapiWhoIS'
       }
@@ -176,8 +186,18 @@ module Falcon
         self.domain = attributes[:'domain']
       end
 
+      if attributes.key?(:'domain_properties')
+        if (value = attributes[:'domain_properties']).is_a?(Array)
+          self.domain_properties = value
+        end
+      end
+
       if attributes.key?(:'domain_updated_date')
         self.domain_updated_date = attributes[:'domain_updated_date']
+      end
+
+      if attributes.key?(:'dynamic_dns_provider')
+        self.dynamic_dns_provider = attributes[:'dynamic_dns_provider']
       end
 
       if attributes.key?(:'email_addresses')
@@ -250,8 +270,8 @@ module Falcon
         end
       end
 
-      if attributes.key?(:'risk_score')
-        self.risk_score = attributes[:'risk_score']
+      if attributes.key?(:'sinkhole_owner')
+        self.sinkhole_owner = attributes[:'sinkhole_owner']
       end
 
       if attributes.key?(:'tld')
@@ -283,7 +303,9 @@ module Falcon
       self.class == o.class &&
           creation_date == o.creation_date &&
           domain == o.domain &&
+          domain_properties == o.domain_properties &&
           domain_updated_date == o.domain_updated_date &&
+          dynamic_dns_provider == o.dynamic_dns_provider &&
           email_addresses == o.email_addresses &&
           expiration_date == o.expiration_date &&
           http_status == o.http_status &&
@@ -298,7 +320,7 @@ module Falcon
           redirect_target == o.redirect_target &&
           registrar == o.registrar &&
           registrar_status == o.registrar_status &&
-          risk_score == o.risk_score &&
+          sinkhole_owner == o.sinkhole_owner &&
           tld == o.tld &&
           who_is == o.who_is
     end
@@ -312,7 +334,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [creation_date, domain, domain_updated_date, email_addresses, expiration_date, http_status, hosting_provider, ipv4_addresses, ipv6_addresses, mx_records, name_servers, page_title, popularity_rank, redirect_domain, redirect_target, registrar, registrar_status, risk_score, tld, who_is].hash
+      [creation_date, domain, domain_properties, domain_updated_date, dynamic_dns_provider, email_addresses, expiration_date, http_status, hosting_provider, ipv4_addresses, ipv6_addresses, mx_records, name_servers, page_title, popularity_rank, redirect_domain, redirect_target, registrar, registrar_status, sinkhole_owner, tld, who_is].hash
     end
 
     # Builds the object from hash

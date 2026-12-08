@@ -75,11 +75,25 @@ describe 'CodeSecurityScmInventory' do
   # List discovered SCM repositories for a customer
   # @param [Hash] opts the optional parameters
   # @option opts [String] :filter FQL filter expression
-  # @option opts [String] :sort Sort field and direction in field.direction format (e.g. name.asc, created_date.desc)
+  # @option opts [String] :sort Sort field in field|direction format (e.g. created_date|desc)
   # @option opts [Integer] :limit Maximum records to return (default 100, max 500)
   # @option opts [Integer] :offset Starting offset for pagination
   # @return [ApiResponse]
   describe 'list_scm_repositories test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for list_scm_repositories_legacy
+  # List discovered SCM repositories for a customer
+  # @param [Hash] opts the optional parameters
+  # @option opts [String] :filter FQL filter expression
+  # @option opts [String] :sort Sort field in field|direction format (e.g. created_date|desc)
+  # @option opts [Integer] :limit Maximum records to return (default 100, max 500)
+  # @option opts [Integer] :offset Starting offset for pagination
+  # @return [ApiResponse]
+  describe 'list_scm_repositories_legacy test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end

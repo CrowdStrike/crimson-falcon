@@ -128,7 +128,6 @@ module Falcon
     # @param ids [Array<String>] IDs of audit events to retrieve.
     # @param [Hash] opts the optional parameters
     # @option opts [Boolean] :include_deleted Include audit events for deleted knowledge bases. Defaults to false. (default to false)
-    # @option opts [String] :project_id Scope the operation to a project.
     # @return [DomainReplyEntitiesKnowledgeBaseAuditEventsResponse]
     def entities_knowledge_base_audit_events_v1(knowledge_base_id, ids, opts = {})
       data, _status_code, _headers = entities_knowledge_base_audit_events_v1_with_http_info(knowledge_base_id, ids, opts)
@@ -140,7 +139,6 @@ module Falcon
     # @param ids [Array<String>] IDs of audit events to retrieve.
     # @param [Hash] opts the optional parameters
     # @option opts [Boolean] :include_deleted Include audit events for deleted knowledge bases. Defaults to false. (default to false)
-    # @option opts [String] :project_id Scope the operation to a project.
     # @return [Array<(DomainReplyEntitiesKnowledgeBaseAuditEventsResponse, Integer, Hash)>] DomainReplyEntitiesKnowledgeBaseAuditEventsResponse data, response status code and response headers
     def entities_knowledge_base_audit_events_v1_with_http_info(knowledge_base_id, ids, opts = {})
       if @api_client.config.debugging
@@ -162,7 +160,6 @@ module Falcon
       query_params[:'knowledge_base_id'] = knowledge_base_id
       query_params[:'ids'] = @api_client.build_collection_param(ids, :multi)
       query_params[:'include_deleted'] = opts[:'include_deleted'] if !opts[:'include_deleted'].nil?
-      query_params[:'project_id'] = opts[:'project_id'] if !opts[:'project_id'].nil?
 
       # header parameters
       header_params = opts[:header_params] || {}

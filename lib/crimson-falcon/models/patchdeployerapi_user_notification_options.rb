@@ -37,10 +37,10 @@ module Falcon
     # Whether hosts should display a user notification
     attr_accessor :user_notification
 
-    # Message for user notification
+    # Message for user notification (max 200 characters)
     attr_accessor :user_notification_message
 
-    # Title for user notification
+    # Title for user notification (max 40 characters)
     attr_accessor :user_notification_title
 
     # Attribute mapping from ruby-style variable name to JSON key.

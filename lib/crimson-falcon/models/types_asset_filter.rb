@@ -41,8 +41,6 @@ module Falcon
 
     attr_accessor :provider_type
 
-    attr_accessor :scan_product
-
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -72,8 +70,7 @@ module Falcon
         :'azure' => :'azure',
         :'cloud_groups' => :'cloud_groups',
         :'gcp' => :'gcp',
-        :'provider_type' => :'provider_type',
-        :'scan_product' => :'scan_product'
+        :'provider_type' => :'provider_type'
       }
     end
 
@@ -89,8 +86,7 @@ module Falcon
         :'azure' => :'TypesAzureAssetFilter',
         :'cloud_groups' => :'TypesCloudGroupsAssetFilter',
         :'gcp' => :'TypesGCPAssetFilter',
-        :'provider_type' => :'TypesProviderType',
-        :'scan_product' => :'ScanProductsScanProduct'
+        :'provider_type' => :'TypesProviderType'
       }
     end
 
@@ -134,10 +130,6 @@ module Falcon
       if attributes.key?(:'provider_type')
         self.provider_type = attributes[:'provider_type']
       end
-
-      if attributes.key?(:'scan_product')
-        self.scan_product = attributes[:'scan_product']
-      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -162,8 +154,7 @@ module Falcon
           azure == o.azure &&
           cloud_groups == o.cloud_groups &&
           gcp == o.gcp &&
-          provider_type == o.provider_type &&
-          scan_product == o.scan_product
+          provider_type == o.provider_type
     end
 
     # @see the `==` method
@@ -175,7 +166,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [aws, azure, cloud_groups, gcp, provider_type, scan_product].hash
+      [aws, azure, cloud_groups, gcp, provider_type].hash
     end
 
     # Builds the object from hash

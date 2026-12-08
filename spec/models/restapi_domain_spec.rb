@@ -53,7 +53,19 @@ describe Falcon::RestapiDomain do
     end
   end
 
+  describe 'test attribute "domain_properties"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   describe 'test attribute "domain_updated_date"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  describe 'test attribute "dynamic_dns_provider"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end
@@ -143,7 +155,7 @@ describe Falcon::RestapiDomain do
     end
   end
 
-  describe 'test attribute "risk_score"' do
+  describe 'test attribute "sinkhole_owner"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end

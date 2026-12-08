@@ -41,6 +41,8 @@ module Falcon
 
     attr_accessor :patch_id
 
+    attr_accessor :selected_patch_id
+
     attr_accessor :severity
 
     attr_accessor :status
@@ -77,6 +79,7 @@ module Falcon
         :'id' => :'id',
         :'name' => :'name',
         :'patch_id' => :'patch_id',
+        :'selected_patch_id' => :'selected_patch_id',
         :'severity' => :'severity',
         :'status' => :'status',
         :'version' => :'version'
@@ -96,6 +99,7 @@ module Falcon
         :'id' => :'String',
         :'name' => :'String',
         :'patch_id' => :'String',
+        :'selected_patch_id' => :'String',
         :'severity' => :'String',
         :'status' => :'String',
         :'version' => :'String'
@@ -141,6 +145,10 @@ module Falcon
 
       if attributes.key?(:'patch_id')
         self.patch_id = attributes[:'patch_id']
+      end
+
+      if attributes.key?(:'selected_patch_id')
+        self.selected_patch_id = attributes[:'selected_patch_id']
       end
 
       if attributes.key?(:'severity')
@@ -231,6 +239,7 @@ module Falcon
           id == o.id &&
           name == o.name &&
           patch_id == o.patch_id &&
+          selected_patch_id == o.selected_patch_id &&
           severity == o.severity &&
           status == o.status &&
           version == o.version
@@ -245,7 +254,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [error_msg, host_deployment_id, id, name, patch_id, severity, status, version].hash
+      [error_msg, host_deployment_id, id, name, patch_id, selected_patch_id, severity, status, version].hash
     end
 
     # Builds the object from hash

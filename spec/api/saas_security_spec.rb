@@ -137,7 +137,7 @@ describe 'SaasSecurity' do
 
   # unit tests for dismiss_security_check_v3
   # POST Dismiss Security Check by ID
-  # Perform dismiss to a security check
+  # Dismiss a security check in any status (Failed, Passed or already Dismissed), as the console&#39;s Dismiss does. Dismissing an already-dismissed check replaces its reason and snooze duration
   # @param id Security Check ID
   # @param body
   # @param [Hash] opts the optional parameters

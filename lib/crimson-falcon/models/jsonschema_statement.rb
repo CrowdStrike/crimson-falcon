@@ -106,10 +106,6 @@ module Falcon
         invalid_properties.push('invalid value for "severity", severity cannot be nil.')
       end
 
-      if @title.nil?
-        invalid_properties.push('invalid value for "title", title cannot be nil.')
-      end
-
       invalid_properties
     end
 
@@ -118,7 +114,6 @@ module Falcon
     def valid?
       return false if @description.nil?
       return false if @severity.nil?
-      return false if @title.nil?
       true
     end
 

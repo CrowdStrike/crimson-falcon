@@ -247,6 +247,8 @@ module Falcon
 
     # Retrieves a list of ecosystem subsidiaries with their detailed information.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :cid Customer ID.
+    # @option opts [String] :id ID.
     # @option opts [Integer] :offset Starting index of result set from which to return subsidiaries (default to 0)
     # @option opts [Integer] :limit The maximum number of subsidiaries to return in the response. (default to 100)
     # @option opts [String] :filter Filter ecosystem subsidiaries
@@ -260,6 +262,8 @@ module Falcon
 
     # Retrieves a list of ecosystem subsidiaries with their detailed information.
     # @param [Hash] opts the optional parameters
+    # @option opts [String] :cid Customer ID.
+    # @option opts [String] :id ID.
     # @option opts [Integer] :offset Starting index of result set from which to return subsidiaries (default to 0)
     # @option opts [Integer] :limit The maximum number of subsidiaries to return in the response. (default to 100)
     # @option opts [String] :filter Filter ecosystem subsidiaries
@@ -275,6 +279,8 @@ module Falcon
 
       # query parameters
       query_params = opts[:query_params] || {}
+      query_params[:'cid'] = opts[:'cid'] if !opts[:'cid'].nil?
+      query_params[:'id'] = opts[:'id'] if !opts[:'id'].nil?
       query_params[:'offset'] = opts[:'offset'] if !opts[:'offset'].nil?
       query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
       query_params[:'filter'] = opts[:'filter'] if !opts[:'filter'].nil?

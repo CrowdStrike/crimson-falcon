@@ -57,7 +57,7 @@ module Falcon
       {
         :'errors' => :'Array<APIError>',
         :'meta' => :'Meta',
-        :'resources' => :'Array<SensitiveDataProfileRecord>'
+        :'resources' => :'Array<String>'
       }
     end
 

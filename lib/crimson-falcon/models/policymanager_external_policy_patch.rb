@@ -75,6 +75,9 @@ module Falcon
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'description',
+        :'host_groups',
+        :'is_enabled',
       ])
     end
 
@@ -128,10 +131,6 @@ module Falcon
         invalid_properties.push('invalid value for "id", id cannot be nil.')
       end
 
-      if @is_enabled.nil?
-        invalid_properties.push('invalid value for "is_enabled", is_enabled cannot be nil.')
-      end
-
       if @policy_properties.nil?
         invalid_properties.push('invalid value for "policy_properties", policy_properties cannot be nil.')
       end
@@ -143,7 +142,6 @@ module Falcon
     # @return true if the model is valid
     def valid?
       return false if @id.nil?
-      return false if @is_enabled.nil?
       return false if @policy_properties.nil?
       true
     end

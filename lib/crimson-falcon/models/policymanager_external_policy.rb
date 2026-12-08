@@ -134,6 +134,11 @@ module Falcon
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'description',
+        :'is_enabled',
+        :'modified_at',
+        :'modified_by',
+        :'precedence'
       ])
     end
 
@@ -231,10 +236,6 @@ module Falcon
         invalid_properties.push('invalid value for "created_by", created_by cannot be nil.')
       end
 
-      if @description.nil?
-        invalid_properties.push('invalid value for "description", description cannot be nil.')
-      end
-
       if @host_groups.nil?
         invalid_properties.push('invalid value for "host_groups", host_groups cannot be nil.')
       end
@@ -245,18 +246,6 @@ module Falcon
 
       if @is_default.nil?
         invalid_properties.push('invalid value for "is_default", is_default cannot be nil.')
-      end
-
-      if @is_enabled.nil?
-        invalid_properties.push('invalid value for "is_enabled", is_enabled cannot be nil.')
-      end
-
-      if @modified_at.nil?
-        invalid_properties.push('invalid value for "modified_at", modified_at cannot be nil.')
-      end
-
-      if @modified_by.nil?
-        invalid_properties.push('invalid value for "modified_by", modified_by cannot be nil.')
       end
 
       if @name.nil?
@@ -275,10 +264,6 @@ module Falcon
         invalid_properties.push('invalid value for "policy_type", policy_type cannot be nil.')
       end
 
-      if @precedence.nil?
-        invalid_properties.push('invalid value for "precedence", precedence cannot be nil.')
-      end
-
       invalid_properties
     end
 
@@ -288,20 +273,15 @@ module Falcon
       return false if @cid.nil?
       return false if @created_at.nil?
       return false if @created_by.nil?
-      return false if @description.nil?
       return false if @host_groups.nil?
       return false if @id.nil?
       return false if @is_default.nil?
-      return false if @is_enabled.nil?
-      return false if @modified_at.nil?
-      return false if @modified_by.nil?
       return false if @name.nil?
       return false if @platform_name.nil?
       platform_name_validator = EnumAttributeValidator.new('String', ["win", "mac"])
       return false unless platform_name_validator.valid?(@platform_name)
       return false if @policy_properties.nil?
       return false if @policy_type.nil?
-      return false if @precedence.nil?
       true
     end
 

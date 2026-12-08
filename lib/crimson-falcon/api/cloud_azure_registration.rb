@@ -361,6 +361,68 @@ module Falcon
       return data, status_code, headers
     end
 
+    # Download the public certificate for an Azure service principal.
+    # @param tenant_id [Array<String>] Tenant ID(s)
+    # @param [Hash] opts the optional parameters
+    # @return [AzureDownloadCertificateResponseV1]
+    def cloud_registration_azure_download_certificate(tenant_id, opts = {})
+      data, _status_code, _headers = cloud_registration_azure_download_certificate_with_http_info(tenant_id, opts)
+      data
+    end
+
+    # Download the public certificate for an Azure service principal.
+    # @param tenant_id [Array<String>] Tenant ID(s)
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(AzureDownloadCertificateResponseV1, Integer, Hash)>] AzureDownloadCertificateResponseV1 data, response status code and response headers
+    def cloud_registration_azure_download_certificate_with_http_info(tenant_id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CloudAzureRegistration.cloud_registration_azure_download_certificate ...'
+      end
+      # verify the required parameter 'tenant_id' is set
+      if @api_client.config.client_side_validation && tenant_id.nil?
+        fail ArgumentError, "Missing the required parameter 'tenant_id' when calling CloudAzureRegistration.cloud_registration_azure_download_certificate"
+      end
+      # resource path
+      local_var_path = '/cloud-security-registration-azure/entities/download-certificate/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'tenant_id'] = @api_client.build_collection_param(tenant_id, :csv)
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json', 'application/octet-stream'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'AzureDownloadCertificateResponseV1'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"CloudAzureRegistration.cloud_registration_azure_download_certificate",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CloudAzureRegistration#cloud_registration_azure_download_certificate\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Retrieve script to create resources
     # @param body [AzureAzureDownloadScriptRequestV1]
     # @param [Hash] opts the optional parameters
@@ -963,6 +1025,72 @@ module Falcon
       return data, status_code, headers
     end
 
+    # Refresh a nonshared tenant certificate, or rotate a shared client key by client ID or permission set.
+    # @param body [AzureRefreshCertificateRequestV1]
+    # @param [Hash] opts the optional parameters
+    # @return [nil]
+    def cloud_registration_azure_refresh_certificate(body, opts = {})
+      cloud_registration_azure_refresh_certificate_with_http_info(body, opts)
+      nil
+    end
+
+    # Refresh a nonshared tenant certificate, or rotate a shared client key by client ID or permission set.
+    # @param body [AzureRefreshCertificateRequestV1]
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def cloud_registration_azure_refresh_certificate_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CloudAzureRegistration.cloud_registration_azure_refresh_certificate ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling CloudAzureRegistration.cloud_registration_azure_refresh_certificate"
+      end
+      # resource path
+      local_var_path = '/cloud-security-registration-azure/entities/refresh-certificate/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json', 'application/octet-stream'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+        header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"CloudAzureRegistration.cloud_registration_azure_refresh_certificate",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CloudAzureRegistration#cloud_registration_azure_refresh_certificate\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Trigger health check scan for Azure registrations
     # @param [Hash] opts the optional parameters
     # @option opts [Array<String>] :tenant_ids Azure tenant IDs
@@ -1153,7 +1281,7 @@ module Falcon
       return data, status_code, headers
     end
 
-    # Validate an Azure registration by checking service principal, role assignments and deployment stack (if the deployment method is Bicep)
+    # Validate an Azure registration by checking service principal, role assignments and deployment stack (if the deployment method is Bicep). For the api-ingestion deployment method only the admin consent and authentication are checked.
     # @param tenant_id [String] Azure tenant ID to be validated
     # @param [Hash] opts the optional parameters
     # @option opts [String] :stack_name Azure deployment stack name to be validated
@@ -1163,7 +1291,7 @@ module Falcon
       data
     end
 
-    # Validate an Azure registration by checking service principal, role assignments and deployment stack (if the deployment method is Bicep)
+    # Validate an Azure registration by checking service principal, role assignments and deployment stack (if the deployment method is Bicep). For the api-ingestion deployment method only the admin consent and authentication are checked.
     # @param tenant_id [String] Azure tenant ID to be validated
     # @param [Hash] opts the optional parameters
     # @option opts [String] :stack_name Azure deployment stack name to be validated

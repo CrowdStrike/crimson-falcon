@@ -31,6 +31,8 @@ require 'time'
 
 module Falcon
   class DtoWorkspaceAvailability
+    attr_accessor :connected_through_registration
+
     attr_accessor :customer_id
 
     attr_accessor :organization_id
@@ -44,6 +46,7 @@ module Falcon
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'connected_through_registration' => :'connected_through_registration',
         :'customer_id' => :'customer_id',
         :'organization_id' => :'organization_id',
         :'registered' => :'registered',
@@ -60,6 +63,7 @@ module Falcon
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'connected_through_registration' => :'DtoConnectedThroughRegistration',
         :'customer_id' => :'String',
         :'organization_id' => :'String',
         :'registered' => :'Boolean',
@@ -88,6 +92,10 @@ module Falcon
         end
         h[k.to_sym] = v
       }
+
+      if attributes.key?(:'connected_through_registration')
+        self.connected_through_registration = attributes[:'connected_through_registration']
+      end
 
       if attributes.key?(:'customer_id')
         self.customer_id = attributes[:'customer_id']
@@ -133,6 +141,7 @@ module Falcon
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          connected_through_registration == o.connected_through_registration &&
           customer_id == o.customer_id &&
           organization_id == o.organization_id &&
           registered == o.registered &&
@@ -149,7 +158,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [customer_id, organization_id, registered, registration_id, status].hash
+      [connected_through_registration, customer_id, organization_id, registered, registration_id, status].hash
     end
 
     # Builds the object from hash

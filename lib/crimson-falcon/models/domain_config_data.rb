@@ -238,6 +238,10 @@ module Falcon
         invalid_properties.push('invalid value for "enable_system_workflow", enable_system_workflow cannot be nil.')
       end
 
+      if @on_prem.nil?
+        invalid_properties.push('invalid value for "on_prem", on_prem cannot be nil.')
+      end
+
       invalid_properties
     end
 
@@ -245,6 +249,7 @@ module Falcon
     # @return true if the model is valid
     def valid?
       return false if @enable_system_workflow.nil?
+      return false if @on_prem.nil?
       true
     end
 

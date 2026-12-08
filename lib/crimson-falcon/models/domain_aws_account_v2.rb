@@ -49,6 +49,8 @@ module Falcon
 
     attr_accessor :active_regions
 
+    attr_accessor :agentless_use_resource_affixes
+
     # AWS CloudTrail bucket name to store logs.
     attr_accessor :aws_cloudtrail_bucket_name
 
@@ -174,6 +176,7 @@ module Falcon
         :'account_name' => :'account_name',
         :'account_type' => :'account_type',
         :'active_regions' => :'active_regions',
+        :'agentless_use_resource_affixes' => :'agentless_use_resource_affixes',
         :'aws_cloudtrail_bucket_name' => :'aws_cloudtrail_bucket_name',
         :'aws_cloudtrail_region' => :'aws_cloudtrail_region',
         :'aws_eventbus_arn' => :'aws_eventbus_arn',
@@ -245,6 +248,7 @@ module Falcon
         :'account_name' => :'String',
         :'account_type' => :'String',
         :'active_regions' => :'Array<String>',
+        :'agentless_use_resource_affixes' => :'Boolean',
         :'aws_cloudtrail_bucket_name' => :'String',
         :'aws_cloudtrail_region' => :'String',
         :'aws_eventbus_arn' => :'String',
@@ -353,6 +357,10 @@ module Falcon
         if (value = attributes[:'active_regions']).is_a?(Array)
           self.active_regions = value
         end
+      end
+
+      if attributes.key?(:'agentless_use_resource_affixes')
+        self.agentless_use_resource_affixes = attributes[:'agentless_use_resource_affixes']
       end
 
       if attributes.key?(:'aws_cloudtrail_bucket_name')
@@ -642,6 +650,7 @@ module Falcon
           account_name == o.account_name &&
           account_type == o.account_type &&
           active_regions == o.active_regions &&
+          agentless_use_resource_affixes == o.agentless_use_resource_affixes &&
           aws_cloudtrail_bucket_name == o.aws_cloudtrail_bucket_name &&
           aws_cloudtrail_region == o.aws_cloudtrail_region &&
           aws_eventbus_arn == o.aws_eventbus_arn &&
@@ -705,7 +714,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [created_at, deleted_at, id, updated_at, account_id, account_name, account_type, active_regions, aws_cloudtrail_bucket_name, aws_cloudtrail_region, aws_eventbus_arn, aws_permissions_status, behavior_assessment_enabled, cid, cloud_registration_enabled, cloud_scopes, cloudformation_root_stack_arn, cloudformation_update_url, cloudformation_url, conditions, cspm_enabled, d4c, d4c_migrated, dspm_enabled, dspm_host_account_id, dspm_role_arn, environment, eventbus_name, external_id, falcon_client_id, features, iam_role_arn, intermediate_role_arn, inventory_filter, is_cloud_registration, is_cspm_lite, is_custom_rolename, is_delegated_admin, is_master, ngsiem_enabled, organization_id, remediation_cloudformation_url, remediation_region, remediation_tou_accepted, resource_name_prefix, resource_name_suffix, root_account_id, root_iam_role, s3_url, secondary_role_arn, sensor_management_enabled, settings, status, target_ous, template_source_region, use_existing_cloudtrail, valid, vulnerability_scanning_enabled, vulnerability_scanning_host_account_id, vulnerability_scanning_role_arn].hash
+      [created_at, deleted_at, id, updated_at, account_id, account_name, account_type, active_regions, agentless_use_resource_affixes, aws_cloudtrail_bucket_name, aws_cloudtrail_region, aws_eventbus_arn, aws_permissions_status, behavior_assessment_enabled, cid, cloud_registration_enabled, cloud_scopes, cloudformation_root_stack_arn, cloudformation_update_url, cloudformation_url, conditions, cspm_enabled, d4c, d4c_migrated, dspm_enabled, dspm_host_account_id, dspm_role_arn, environment, eventbus_name, external_id, falcon_client_id, features, iam_role_arn, intermediate_role_arn, inventory_filter, is_cloud_registration, is_cspm_lite, is_custom_rolename, is_delegated_admin, is_master, ngsiem_enabled, organization_id, remediation_cloudformation_url, remediation_region, remediation_tou_accepted, resource_name_prefix, resource_name_suffix, root_account_id, root_iam_role, s3_url, secondary_role_arn, sensor_management_enabled, settings, status, target_ous, template_source_region, use_existing_cloudtrail, valid, vulnerability_scanning_enabled, vulnerability_scanning_host_account_id, vulnerability_scanning_role_arn].hash
     end
 
     # Builds the object from hash

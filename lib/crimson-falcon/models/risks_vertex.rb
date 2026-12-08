@@ -33,6 +33,8 @@ module Falcon
   class RisksVertex
     attr_accessor :properties
 
+    attr_accessor :signals
+
     attr_accessor :type
 
     attr_accessor :vertex_id
@@ -41,6 +43,7 @@ module Falcon
     def self.attribute_map
       {
         :'properties' => :'properties',
+        :'signals' => :'signals',
         :'type' => :'type',
         :'vertex_id' => :'vertex_id'
       }
@@ -55,6 +58,7 @@ module Falcon
     def self.openapi_types
       {
         :'properties' => :'Object',
+        :'signals' => :'Array<RisksNodeSignal>',
         :'type' => :'String',
         :'vertex_id' => :'String'
       }
@@ -83,6 +87,12 @@ module Falcon
 
       if attributes.key?(:'properties')
         self.properties = attributes[:'properties']
+      end
+
+      if attributes.key?(:'signals')
+        if (value = attributes[:'signals']).is_a?(Array)
+          self.signals = value
+        end
       end
 
       if attributes.key?(:'type')
@@ -128,6 +138,7 @@ module Falcon
       return true if self.equal?(o)
       self.class == o.class &&
           properties == o.properties &&
+          signals == o.signals &&
           type == o.type &&
           vertex_id == o.vertex_id
     end
@@ -141,7 +152,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [properties, type, vertex_id].hash
+      [properties, signals, type, vertex_id].hash
     end
 
     # Builds the object from hash

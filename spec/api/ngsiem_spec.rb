@@ -315,6 +315,18 @@ describe 'Ngsiem' do
     end
   end
 
+  # unit tests for create_enrollment_token
+  # Create enrollment token
+  # Request body fields: • name (string, REQUIRED): Token name, must be unique • config_id (string, OPTIONAL): Configuration ID to assign • expires_at (string, OPTIONAL): Expiration timestamp in RFC 3339 format (UTC)
+  # @param body
+  # @param [Hash] opts the optional parameters
+  # @return [ApiEnrollmentTokensResponseV1]
+  describe 'create_enrollment_token test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   # unit tests for create_lookup_file
   # Create Lookup File in NGSIEM
   # @param [Hash] opts the optional parameters
@@ -403,6 +415,17 @@ describe 'Ngsiem' do
   # @option opts [String] :search_domain name of search domain (view or repo)
   # @return [ApiDeleteDashboardResponseV1]
   describe 'delete_dashboard test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for delete_enrollment_tokens
+  # Delete one or more enrollment tokens by ID
+  # @param ids enrollment token ID value(s) to delete. Supports single or multiple IDs for bulk delete, up to 100 per request.
+  # @param [Hash] opts the optional parameters
+  # @return [ApiDeleteEnrollmentTokensResponseV1]
+  describe 'delete_enrollment_tokens test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end
@@ -644,6 +667,52 @@ describe 'Ngsiem' do
     end
   end
 
+  # unit tests for get_enrollment_token_entities
+  # Get enrollment token(s) by ID (entities endpoint)
+  # @param ids enrollment token ID value(s).
+  # @param [Hash] opts the optional parameters
+  # @return [ApiEnrollmentTokensResponseV1]
+  describe 'get_enrollment_token_entities test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for get_enrollment_token_ids
+  # Get enrollment token IDs only (queries endpoint for pagination)
+  # @param [Hash] opts the optional parameters
+  # @option opts [String] :limit maximum number of results to return
+  # @option opts [String] :offset number of results to offset the returned results by
+  # @return [ApiEnrollmentTokenIDsResponseV1]
+  describe 'get_enrollment_token_ids test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for get_fleet_configuration_entities
+  # Get fleet configuration(s) by ID
+  # @param ids fleet configuration ID value(s). Supports single or multiple IDs, up to 100 per request.
+  # @param [Hash] opts the optional parameters
+  # @return [ApiFleetConfigurationsResponseV1]
+  describe 'get_fleet_configuration_entities test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for get_fleet_configuration_ids
+  # Get fleet configuration IDs only (queries endpoint for pagination)
+  # @param [Hash] opts the optional parameters
+  # @option opts [String] :limit maximum number of results to return
+  # @option opts [String] :offset number of results to offset the returned results by
+  # @return [ApiFleetConfigurationIDsResponseV1]
+  describe 'get_fleet_configuration_ids test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   # unit tests for get_lookup_file
   # Retrieve Lookup File in NGSIEM
   # @param [Hash] opts the optional parameters
@@ -658,7 +727,7 @@ describe 'Ngsiem' do
 
   # unit tests for get_lookup_from_package_v1
   # Download lookup file in package from NGSIEM
-  # @param repository name of repository
+  # @param repository Name of the view or repository (search domain) that holds the lookup file.  Common views for lookup files, with their name in Advanced Event Search in parentheses:  - search-all (All) - investigate_view (Falcon) - third-party (Third Party) - falcon_for_it_view (IT Automation) - audit_view (Query Audit)  The event_search_all view is deprecated and should not be used, use search-all instead. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
   # @param package name of package
   # @param filename name of lookup file
   # @param [Hash] opts the optional parameters
@@ -671,7 +740,7 @@ describe 'Ngsiem' do
 
   # unit tests for get_lookup_from_package_with_namespace_v1
   # Download lookup file in namespaced package from NGSIEM
-  # @param repository name of repository
+  # @param repository Name of the view or repository (search domain) that holds the lookup file.  Common views for lookup files, with their name in Advanced Event Search in parentheses:  - search-all (All) - investigate_view (Falcon) - third-party (Third Party) - falcon_for_it_view (IT Automation) - audit_view (Query Audit)  The event_search_all view is deprecated and should not be used, use search-all instead. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
   # @param namespace name of namespace
   # @param package name of package
   # @param filename name of lookup file
@@ -685,7 +754,7 @@ describe 'Ngsiem' do
 
   # unit tests for get_lookup_v1
   # Download lookup file from NGSIEM
-  # @param repository name of repository
+  # @param repository Name of the view or repository (search domain) that holds the lookup file.  Common views for lookup files, with their name in Advanced Event Search in parentheses:  - search-all (All) - investigate_view (Falcon) - third-party (Third Party) - falcon_for_it_view (IT Automation) - audit_view (Query Audit)  The event_search_all view is deprecated and should not be used, use search-all instead. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
   # @param filename name of lookup file
   # @param [Hash] opts the optional parameters
   # @return [nil]
@@ -702,6 +771,18 @@ describe 'Ngsiem' do
   # @option opts [String] :repository name of repository
   # @return [ApiGetParserResponseV1]
   describe 'get_parser test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for get_parser_dependencies
+  # Show which active correlation rules read the fields and tag values of one parser. Use it as a post-change check: run it after a parser change to find the rules that the change can break. The caller MUST give exactly one of the query parameters ids and name. An unmatched field means \&quot;not observed in the time window\&quot;, not \&quot;the parser does not emit it\&quot;. The analysis can take up to 60 seconds.
+  # @param [Hash] opts the optional parameters
+  # @option opts [String] :ids ID of the parser. Provide ids or name, not both
+  # @option opts [String] :name Name of the parser, as in the LogScale #type field. Provide ids or name, not both
+  # @return [ApiGetParserDependenciesResponseV1]
+  describe 'get_parser_dependencies test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end
@@ -768,7 +849,7 @@ describe 'Ngsiem' do
 
   # unit tests for get_search_status_v1
   # Get status of search
-  # @param repository name of repository
+  # @param repository Name of the view or repository (search domain) to use.  Common views, with their name in Advanced Event Search in parentheses:  - search-all (All) - investigate_view (Falcon) - third-party (Third Party) - falcon_for_it_view (IT Automation)  Additional views:  - forensics_view (Forensics) - saas_security_view (SaaS Security) - audit_view (Query Audit) - risks_view (Risks) - aidr_view (AIDR Prompts) - aidr_metadata_view (AIDR Metadata) - rtr_responses_view (RTR Sensor Responses) - fcs_cloud_logs (FCS Cloud Logs) - falcon_idp_view (Identity Protection) - ai_gateway_view (AI Gateway)  The event_search_all view is deprecated and should not be queried, use search-all instead. Not every value of the #repo field shown in results can be used here. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
   # @param id id of query
   # @param [Hash] opts the optional parameters
   # @return [ApiQueryJobsResults]
@@ -798,6 +879,30 @@ describe 'Ngsiem' do
   # @option opts [String] :search_domain name of search domain (view or repo)
   # @return [ApiListDashboardsResponseV1]
   describe 'list_dashboards test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for list_enrollment_tokens
+  # List enrollment tokens with offset/limit pagination
+  # @param [Hash] opts the optional parameters
+  # @option opts [String] :limit maximum number of results to return
+  # @option opts [String] :offset number of results to offset the returned results by
+  # @return [ApiEnrollmentTokensResponseV1]
+  describe 'list_enrollment_tokens test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for list_fleet_configurations
+  # List fleet configurations with offset/limit pagination
+  # @param [Hash] opts the optional parameters
+  # @option opts [String] :limit maximum number of results to return
+  # @option opts [String] :offset number of results to offset the returned results by
+  # @return [ApiFleetConfigurationsResponseV1]
+  describe 'list_fleet_configurations test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end
@@ -921,7 +1026,7 @@ describe 'Ngsiem' do
 
   # unit tests for start_search_v1
   # Initiate search
-  # @param repository name of repository
+  # @param repository Name of the view or repository (search domain) to use.  Common views, with their name in Advanced Event Search in parentheses:  - search-all (All) - investigate_view (Falcon) - third-party (Third Party) - falcon_for_it_view (IT Automation)  Additional views:  - forensics_view (Forensics) - saas_security_view (SaaS Security) - audit_view (Query Audit) - risks_view (Risks) - aidr_view (AIDR Prompts) - aidr_metadata_view (AIDR Metadata) - rtr_responses_view (RTR Sensor Responses) - fcs_cloud_logs (FCS Cloud Logs) - falcon_idp_view (Identity Protection) - ai_gateway_view (AI Gateway)  The event_search_all view is deprecated and should not be queried, use search-all instead. Not every value of the #repo field shown in results can be used here. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
   # @param body Query Job JSON request body
   # @param [Hash] opts the optional parameters
   # @return [ApiQueryJobResponse]
@@ -933,7 +1038,7 @@ describe 'Ngsiem' do
 
   # unit tests for stop_search_v1
   # Stop search
-  # @param repository name of repository
+  # @param repository Name of the view or repository (search domain) to use.  Common views, with their name in Advanced Event Search in parentheses:  - search-all (All) - investigate_view (Falcon) - third-party (Third Party) - falcon_for_it_view (IT Automation)  Additional views:  - forensics_view (Forensics) - saas_security_view (SaaS Security) - audit_view (Query Audit) - risks_view (Risks) - aidr_view (AIDR Prompts) - aidr_metadata_view (AIDR Metadata) - rtr_responses_view (RTR Sensor Responses) - fcs_cloud_logs (FCS Cloud Logs) - falcon_idp_view (Identity Protection) - ai_gateway_view (AI Gateway)  The event_search_all view is deprecated and should not be queried, use search-all instead. Not every value of the #repo field shown in results can be used here. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
   # @param id id of query
   # @param [Hash] opts the optional parameters
   # @return [nil]
@@ -974,6 +1079,19 @@ describe 'Ngsiem' do
   # @param [Hash] opts the optional parameters
   # @return [ApiLabelResponseV1]
   describe 'update_dashboard_labels test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for update_enrollment_tokens
+  # Update the configuration assignment of one or more enrollment tokens by ID
+  # Request body fields:  • config_id (string, OPTIONAL): Configuration ID to assign. Omit field or set to null to unassign current configuration
+  # @param ids enrollment token ID value(s) to update. Supports single or multiple IDs, up to 100 per request; every ID receives the same configuration assignment.
+  # @param body
+  # @param [Hash] opts the optional parameters
+  # @return [ApiEnrollmentTokensResponseV1]
+  describe 'update_enrollment_tokens test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end
@@ -1113,7 +1231,7 @@ describe 'Ngsiem' do
 
   # unit tests for upload_lookup_v1
   # Upload file to NGSIEM
-  # @param repository name of repository
+  # @param repository Name of the view or repository (search domain) that holds the lookup file.  Common views for lookup files, with their name in Advanced Event Search in parentheses:  - search-all (All) - investigate_view (Falcon) - third-party (Third Party) - falcon_for_it_view (IT Automation) - audit_view (Query Audit)  The event_search_all view is deprecated and should not be used, use search-all instead. The views available depend on the subscriptions and permissions of the API client. Other repositories may also be available based on customer-specific configuration.
   # @param file file to upload
   # @param [Hash] opts the optional parameters
   # @return [nil]

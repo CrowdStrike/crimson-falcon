@@ -63,6 +63,9 @@ module Falcon
     # The priority for a given rule. Possible values: [`none`, `low`, `medium`, `high`, `critical`]
     attr_accessor :priority
 
+    # The status for a given rule. Allowed values: [active, inactive]
+    attr_accessor :status
+
     # Whether to monitor for substring matches. Only available for the `Typosquatting` topic.
     attr_accessor :substring_matching_enabled
 
@@ -83,6 +86,7 @@ module Falcon
         :'permissions' => :'permissions',
         :'pir_ids' => :'pir_ids',
         :'priority' => :'priority',
+        :'status' => :'status',
         :'substring_matching_enabled' => :'substring_matching_enabled',
         :'tsq_match_edit_distance' => :'tsq_match_edit_distance'
       }
@@ -107,6 +111,7 @@ module Falcon
         :'permissions' => :'String',
         :'pir_ids' => :'Array<String>',
         :'priority' => :'String',
+        :'status' => :'String',
         :'substring_matching_enabled' => :'Boolean',
         :'tsq_match_edit_distance' => :'String'
       }
@@ -179,6 +184,10 @@ module Falcon
 
       if attributes.key?(:'priority')
         self.priority = attributes[:'priority']
+      end
+
+      if attributes.key?(:'status')
+        self.status = attributes[:'status']
       end
 
       if attributes.key?(:'substring_matching_enabled')
@@ -269,6 +278,7 @@ module Falcon
           permissions == o.permissions &&
           pir_ids == o.pir_ids &&
           priority == o.priority &&
+          status == o.status &&
           substring_matching_enabled == o.substring_matching_enabled &&
           tsq_match_edit_distance == o.tsq_match_edit_distance
     end
@@ -282,7 +292,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [ai_summaries_risk_score_threshold, breach_monitor_only, breach_monitoring_enabled, exposed_data_match_type, filter, id, match_on_tsq_result_types, name, permissions, pir_ids, priority, substring_matching_enabled, tsq_match_edit_distance].hash
+      [ai_summaries_risk_score_threshold, breach_monitor_only, breach_monitoring_enabled, exposed_data_match_type, filter, id, match_on_tsq_result_types, name, permissions, pir_ids, priority, status, substring_matching_enabled, tsq_match_edit_distance].hash
     end
 
     # Builds the object from hash

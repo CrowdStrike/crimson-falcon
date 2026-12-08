@@ -35,6 +35,9 @@ module Falcon
 
     attr_accessor :detections
 
+    # Date the request should be completed by, as YYYY-MM-DD or RFC 3339. Only supported for request-for-information case types.
+    attr_accessor :due_date
+
     attr_accessor :incidents
 
     attr_accessor :malware_submission_id
@@ -52,6 +55,7 @@ module Falcon
       {
         :'body' => :'body',
         :'detections' => :'detections',
+        :'due_date' => :'due_date',
         :'incidents' => :'incidents',
         :'malware_submission_id' => :'malware_submission_id',
         :'recon_rule_type' => :'recon_rule_type',
@@ -71,6 +75,7 @@ module Falcon
       {
         :'body' => :'String',
         :'detections' => :'Array<MessagesAlert>',
+        :'due_date' => :'String',
         :'incidents' => :'Array<MessagesIncident>',
         :'malware_submission_id' => :'String',
         :'recon_rule_type' => :'String',
@@ -109,6 +114,10 @@ module Falcon
         if (value = attributes[:'detections']).is_a?(Array)
           self.detections = value
         end
+      end
+
+      if attributes.key?(:'due_date')
+        self.due_date = attributes[:'due_date']
       end
 
       if attributes.key?(:'incidents')
@@ -193,6 +202,7 @@ module Falcon
       self.class == o.class &&
           body == o.body &&
           detections == o.detections &&
+          due_date == o.due_date &&
           incidents == o.incidents &&
           malware_submission_id == o.malware_submission_id &&
           recon_rule_type == o.recon_rule_type &&
@@ -210,7 +220,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [body, detections, incidents, malware_submission_id, recon_rule_type, title, type, user_uuid].hash
+      [body, detections, due_date, incidents, malware_submission_id, recon_rule_type, title, type, user_uuid].hash
     end
 
     # Builds the object from hash
