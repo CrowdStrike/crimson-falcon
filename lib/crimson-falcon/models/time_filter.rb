@@ -31,10 +31,10 @@ require 'time'
 
 module Falcon
   class TimeFilter
-    # End of the window, RFC 3339.
+    # The end of the window, RFC 3339.
     attr_accessor :_end
 
-    # Start of the window, RFC 3339.
+    # The start of the window, RFC 3339.
     attr_accessor :start
 
     # Attribute mapping from ruby-style variable name to JSON key.

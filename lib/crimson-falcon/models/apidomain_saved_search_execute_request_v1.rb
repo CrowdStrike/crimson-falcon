@@ -41,6 +41,8 @@ module Falcon
 
     attr_accessor :name
 
+    attr_accessor :next_run_interval
+
     attr_accessor :start
 
     attr_accessor :version
@@ -61,6 +63,7 @@ module Falcon
         :'id' => :'id',
         :'mode' => :'mode',
         :'name' => :'name',
+        :'next_run_interval' => :'next_run_interval',
         :'start' => :'start',
         :'version' => :'version',
         :'with_in' => :'with_in',
@@ -83,6 +86,7 @@ module Falcon
         :'id' => :'String',
         :'mode' => :'String',
         :'name' => :'String',
+        :'next_run_interval' => :'ClientNextRunInterval',
         :'start' => :'String',
         :'version' => :'String',
         :'with_in' => :'ClientExtraIn',
@@ -135,6 +139,10 @@ module Falcon
         self.name = attributes[:'name']
       end
 
+      if attributes.key?(:'next_run_interval')
+        self.next_run_interval = attributes[:'next_run_interval']
+      end
+
       if attributes.key?(:'start')
         self.start = attributes[:'start']
       end
@@ -185,6 +193,7 @@ module Falcon
           id == o.id &&
           mode == o.mode &&
           name == o.name &&
+          next_run_interval == o.next_run_interval &&
           start == o.start &&
           version == o.version &&
           with_in == o.with_in &&
@@ -202,7 +211,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [_end, extra_log_fields, id, mode, name, start, version, with_in, with_limit, with_renames, with_sort].hash
+      [_end, extra_log_fields, id, mode, name, next_run_interval, start, version, with_in, with_limit, with_renames, with_sort].hash
     end
 
     # Builds the object from hash

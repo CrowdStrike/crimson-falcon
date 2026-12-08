@@ -41,6 +41,12 @@ describe Falcon::NvaapiTargetIP do
       expect(instance).to be_instance_of(Falcon::NvaapiTargetIP)
     end
   end
+  describe 'test attribute "fqdns"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   describe 'test attribute "ip_specs"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/

@@ -37,7 +37,7 @@ module Falcon
     # Third-party extension names to add to the rule.
     attr_accessor :add_extension_names
 
-    # Destination Groups to be added or removed from the specified rule.
+    # Destination groups to add to or remove from the rule.
     attr_accessor :destinations
 
     # Third-party extension IDs to remove from the rule.

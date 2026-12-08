@@ -65,6 +65,12 @@ describe Falcon::ReleasenotesReleaseNoteV1 do
     end
   end
 
+  describe 'test attribute "publish_errors"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   describe 'test attribute "timestamp"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/

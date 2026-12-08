@@ -81,7 +81,7 @@ describe 'AidrEvents' do
   # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50)
   # @option opts [Integer] :offset Pagination offset (0-1000)
   # @option opts [String] :time_range Lookback period (e.g., 7d, 24h). Max 90d
-  # @option opts [String] :agent_id Filter by agent ID (see endpoint notes: some use the 64-hex AIAgent.Id, detections use the 32-hex SensorId)
+  # @option opts [String] :agent_id Filter by the detection&#39;s agent host: the 32-hex SensorId (aid) from GET /aidr/queries/agents/v1 — NOT the agent &#x60;Id&#x60;
   # @option opts [String] :product Filter by AI product name (e.g., CLAUDE_CODE, CURSOR)
   # @return [MsahandlerAggregateDetectionsResponse]
   describe 'aggregate_detections_v1 test' do
@@ -184,7 +184,7 @@ describe 'AidrEvents' do
 
   # unit tests for entities_agents_v1
   # Get AI agent details by IDs
-  # @param ids One or more AIAgent IDs (repeatable: ids&#x3D;A&amp;ids&#x3D;B). This is the 64-hex content hash from the &#x60;Id&#x60; field of GET /aidr/queries/agents/v1 — NOT the 32-hex SensorId.
+  # @param ids One or more agent IDs (repeatable: ids&#x3D;A&amp;ids&#x3D;B). Use the &#x60;Id&#x60; value from GET /aidr/queries/agents/v1, an opaque record token — NOT the 32-hex SensorId.
   # @param [Hash] opts the optional parameters
   # @return [MsahandlerEntitiesAgentsResponse]
   describe 'entities_agents_v1 test' do
@@ -206,7 +206,7 @@ describe 'AidrEvents' do
 
   # unit tests for entities_executions_v1
   # Get AI agent execution detail by session ID
-  # @param id A session ID (&#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 or /aidr/queries/agent-sessions/v1). Returns the process invocation(s) for that session; add context_process_id to narrow to a single execution.
+  # @param id A session ID: &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1, or &#x60;Cim.AIAgentSession.sessionId&#x60; from GET /aidr/queries/agent-sessions/v1 (the same value). Pass it exactly as returned, including any &#x60;sess-&#x60; prefix. Returns the process invocation(s) for that session; add context_process_id to narrow to a single execution.
   # @param [Hash] opts the optional parameters
   # @option opts [String] :context_process_id Narrow an execution to a single process invocation (ContextProcessId from GET /aidr/queries/executions/v1)
   # @return [MsahandlerEntitiesExecutionsResponse]
@@ -218,7 +218,7 @@ describe 'AidrEvents' do
 
   # unit tests for entities_file_events_v1
   # Get file write activity from AI session processes
-  # @param id A session ID. Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID.
+  # @param id A session ID. Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID. An unknown session ID returns an empty result.
   # @param [Hash] opts the optional parameters
   # @return [MsahandlerFileEventsResponse]
   describe 'entities_file_events_v1 test' do
@@ -240,7 +240,7 @@ describe 'AidrEvents' do
 
   # unit tests for entities_network_events_v1
   # Get outbound network connections from AI session processes
-  # @param id A session ID. Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID.
+  # @param id A session ID. Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID. An unknown session ID returns an empty result.
   # @param [Hash] opts the optional parameters
   # @return [MsahandlerNetworkEventsResponse]
   describe 'entities_network_events_v1 test' do
@@ -251,7 +251,7 @@ describe 'AidrEvents' do
 
   # unit tests for entities_process_tree_v1
   # Get spawned process tree for an AI session
-  # @param id A session ID. Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID.
+  # @param id A session ID. Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID. An unknown session ID returns an empty result.
   # @param [Hash] opts the optional parameters
   # @option opts [Integer] :depth Process tree depth (1&#x3D;direct spawns, 2&#x3D;grandchildren, 3&#x3D;max). Default 2
   # @return [MsahandlerProcessTreeResponse]
@@ -263,7 +263,7 @@ describe 'AidrEvents' do
 
   # unit tests for entities_session_activity_v1
   # Get ThreatGraph session activity (tools, models, processes)
-  # @param ids One or more session IDs (repeatable). Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved to a graph vertex automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id} (aid &#x3D; the session&#39;s &#x60;aid&#x60;; the sess- prefix is stripped).
+  # @param ids One or more session IDs: repeat the parameter (ids&#x3D;a&amp;ids&#x3D;b), values are not comma-split. Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved to a graph vertex automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id} (aid &#x3D; the session&#39;s &#x60;aid&#x60;; the sess- prefix is stripped). Unknown IDs are omitted from the result.
   # @param [Hash] opts the optional parameters
   # @return [MsahandlerSessionActivityResponse]
   describe 'entities_session_activity_v1 test' do
@@ -361,7 +361,7 @@ describe 'AidrEvents' do
   # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50)
   # @option opts [Integer] :offset Pagination offset (0-1000)
   # @option opts [String] :time_range Lookback period (e.g., 7d, 24h). Max 90d
-  # @option opts [String] :agent_id Filter by agent ID (see endpoint notes: some use the 64-hex AIAgent.Id, detections use the 32-hex SensorId)
+  # @option opts [String] :agent_id Filter by the detection&#39;s agent host: the 32-hex SensorId (aid) from GET /aidr/queries/agents/v1 — NOT the agent &#x60;Id&#x60;
   # @option opts [String] :product Filter by AI product name (e.g., CLAUDE_CODE, CURSOR)
   # @return [MsahandlerQueryDetectionsResponse]
   describe 'query_detections_v1 test' do
@@ -373,8 +373,8 @@ describe 'AidrEvents' do
   # unit tests for query_executions_v1
   # List AI agent process executions
   # @param [Hash] opts the optional parameters
-  # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50)
-  # @option opts [Integer] :offset Pagination offset (0-1000)
+  # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50). A limit above 200 is narrowed to 200
+  # @option opts [Integer] :offset Pagination offset (0-400). Narrow time_range to page further
   # @option opts [String] :time_range Lookback period (e.g., 2h, 24h). Max 7d; defaults to 2h if omitted (LogScale-backed)
   # @option opts [String] :session_id Filter by AgenticSessionId
   # @option opts [String] :aid Filter by sensor ID (aid) — identifies a host, not a single agent
@@ -411,26 +411,11 @@ describe 'AidrEvents' do
     end
   end
 
-  # unit tests for query_prompts_v1
-  # List AI prompt records
-  # @param [Hash] opts the optional parameters
-  # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50)
-  # @option opts [Integer] :offset Pagination offset (0-1000)
-  # @option opts [String] :time_range Lookback period (e.g., 2h, 24h). Max 7d; defaults to 2h if omitted (LogScale-backed)
-  # @option opts [String] :session_id Filter by AgenticSessionId
-  # @option opts [String] :aid Filter by sensor ID (aid) — identifies a host, not a single agent
-  # @return [MsahandlerQueryPromptsResponse]
-  describe 'query_prompts_v1 test' do
-    it 'should work' do
-      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
-    end
-  end
-
   # unit tests for query_skill_usage_v1
   # List AI skill invocations (LogScale, session-scoped)
   # @param [Hash] opts the optional parameters
-  # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50)
-  # @option opts [Integer] :offset Pagination offset (0-1000)
+  # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50). A limit above 200 is narrowed to 200
+  # @option opts [Integer] :offset Pagination offset (0-400). Narrow time_range to page further
   # @option opts [String] :time_range Lookback period (e.g., 2h, 24h). Max 7d; defaults to 2h if omitted (LogScale-backed)
   # @option opts [String] :name Filter skill invocations by skill name (matches AgenticSkill exactly)
   # @option opts [String] :session_id Filter by AgenticSessionId
@@ -459,8 +444,8 @@ describe 'AidrEvents' do
   # unit tests for query_tool_usage_v1
   # List AI tool invocations (LogScale, session-scoped)
   # @param [Hash] opts the optional parameters
-  # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50)
-  # @option opts [Integer] :offset Pagination offset (0-1000)
+  # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50). A limit above 200 is narrowed to 200
+  # @option opts [Integer] :offset Pagination offset (0-400). Narrow time_range to page further
   # @option opts [String] :time_range Lookback period (e.g., 2h, 24h). Max 7d; defaults to 2h if omitted (LogScale-backed)
   # @option opts [String] :tool_name Filter tool invocations by tool name (e.g., Bash, Read, Write, Edit)
   # @option opts [String] :session_id Filter by AgenticSessionId

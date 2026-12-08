@@ -45,6 +45,8 @@ module Falcon
 
     attr_accessor :package_source
 
+    attr_accessor :package_url
+
     attr_accessor :product
 
     attr_accessor :software_architecture
@@ -63,6 +65,7 @@ module Falcon
         :'package_hash' => :'PackageHash',
         :'package_provider' => :'PackageProvider',
         :'package_source' => :'PackageSource',
+        :'package_url' => :'PackageURL',
         :'product' => :'Product',
         :'software_architecture' => :'SoftwareArchitecture',
         :'status' => :'Status',
@@ -85,6 +88,7 @@ module Falcon
         :'package_hash' => :'String',
         :'package_provider' => :'String',
         :'package_source' => :'String',
+        :'package_url' => :'String',
         :'product' => :'String',
         :'software_architecture' => :'String',
         :'status' => :'String',
@@ -141,6 +145,10 @@ module Falcon
         self.package_source = attributes[:'package_source']
       end
 
+      if attributes.key?(:'package_url')
+        self.package_url = attributes[:'package_url']
+      end
+
       if attributes.key?(:'product')
         self.product = attributes[:'product']
       end
@@ -188,6 +196,7 @@ module Falcon
           package_hash == o.package_hash &&
           package_provider == o.package_provider &&
           package_source == o.package_source &&
+          package_url == o.package_url &&
           product == o.product &&
           software_architecture == o.software_architecture &&
           status == o.status &&
@@ -203,7 +212,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [install_date, layer_hash, layer_index, major_version, package_hash, package_provider, package_source, product, software_architecture, status, vendor].hash
+      [install_date, layer_hash, layer_index, major_version, package_hash, package_provider, package_source, package_url, product, software_architecture, status, vendor].hash
     end
 
     # Builds the object from hash

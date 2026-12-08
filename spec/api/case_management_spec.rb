@@ -264,6 +264,7 @@ describe 'CaseManagement' do
   # @option opts [Array<String>] :ids Snapshot IDs
   # @option opts [Array<String>] :template_ids Retrieves the latest snapshot for all Template IDs
   # @option opts [Array<Integer>] :versions Retrieve a specific version of the template from the parallel array &#x60;template_ids&#x60;. A value of zero will return the latest snapshot.
+  # @option opts [String] :cid For Flight Control customers, improves performance by restricting snapshot lookup to a specific CID.
   # @return [ApiTemplateSnapshotV1Response]
   describe 'entities_template_snapshots_get_v1 test' do
     it 'should work' do

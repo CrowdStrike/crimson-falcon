@@ -67,6 +67,8 @@ module Falcon
 
     attr_accessor :groups
 
+    attr_accessor :has_cisa_kev
+
     attr_accessor :image_build_date
 
     attr_accessor :image_digest
@@ -122,6 +124,7 @@ module Falcon
         :'environment' => :'environment',
         :'first_seen' => :'first_seen',
         :'groups' => :'groups',
+        :'has_cisa_kev' => :'has_cisa_kev',
         :'image_build_date' => :'image_build_date',
         :'image_digest' => :'image_digest',
         :'image_id' => :'image_id',
@@ -168,6 +171,7 @@ module Falcon
         :'environment' => :'Array<String>',
         :'first_seen' => :'String',
         :'groups' => :'Array<String>',
+        :'has_cisa_kev' => :'Boolean',
         :'image_build_date' => :'String',
         :'image_digest' => :'String',
         :'image_id' => :'String',
@@ -291,6 +295,10 @@ module Falcon
         end
       end
 
+      if attributes.key?(:'has_cisa_kev')
+        self.has_cisa_kev = attributes[:'has_cisa_kev']
+      end
+
       if attributes.key?(:'image_build_date')
         self.image_build_date = attributes[:'image_build_date']
       end
@@ -404,6 +412,10 @@ module Falcon
         invalid_properties.push('invalid value for "first_seen", first_seen cannot be nil.')
       end
 
+      if @has_cisa_kev.nil?
+        invalid_properties.push('invalid value for "has_cisa_kev", has_cisa_kev cannot be nil.')
+      end
+
       if @image_digest.nil?
         invalid_properties.push('invalid value for "image_digest", image_digest cannot be nil.')
       end
@@ -480,6 +492,7 @@ module Falcon
       return false if @detection_severity.nil?
       return false if @detection_type.nil?
       return false if @first_seen.nil?
+      return false if @has_cisa_kev.nil?
       return false if @image_digest.nil?
       return false if @image_id.nil?
       return false if @index_digest.nil?
@@ -521,6 +534,7 @@ module Falcon
           environment == o.environment &&
           first_seen == o.first_seen &&
           groups == o.groups &&
+          has_cisa_kev == o.has_cisa_kev &&
           image_build_date == o.image_build_date &&
           image_digest == o.image_digest &&
           image_id == o.image_id &&
@@ -549,7 +563,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [ai_related, architecture, base_os, business_impact, business_unit, cid, cloud_groups_v2, cve_exploited_status, cve_first_seen, cve_id, cve_publication_date, cvss_score, detection_name, detection_severity, detection_type, environment, first_seen, groups, image_build_date, image_digest, image_id, index_digest, is_base_image, last_seen, package_name_version, packages_impacted, registry, repository, source, started_containers, stopped_containers, tag, vulnerability_cps_rating, vulnerability_description, vulnerability_severity].hash
+      [ai_related, architecture, base_os, business_impact, business_unit, cid, cloud_groups_v2, cve_exploited_status, cve_first_seen, cve_id, cve_publication_date, cvss_score, detection_name, detection_severity, detection_type, environment, first_seen, groups, has_cisa_kev, image_build_date, image_digest, image_id, index_digest, is_base_image, last_seen, package_name_version, packages_impacted, registry, repository, source, started_containers, stopped_containers, tag, vulnerability_cps_rating, vulnerability_description, vulnerability_severity].hash
     end
 
     # Builds the object from hash

@@ -886,7 +886,7 @@ module Falcon
     # @param x_cs_useruuid [String] Requester User UUID
     # @param id [String] IOA Aggregate Event ID
     # @param [Hash] opts the optional parameters
-    # @return [CdrioamanagerGetCloudEventIDsResponse]
+    # @return [CdrioamanagerDeprecatedGetCloudEventIDsResponse]
     def get_cloud_event_ids(x_cs_useruuid, id, opts = {})
       data, _status_code, _headers = get_cloud_event_ids_with_http_info(x_cs_useruuid, id, opts)
       data
@@ -896,7 +896,7 @@ module Falcon
     # @param x_cs_useruuid [String] Requester User UUID
     # @param id [String] IOA Aggregate Event ID
     # @param [Hash] opts the optional parameters
-    # @return [Array<(CdrioamanagerGetCloudEventIDsResponse, Integer, Hash)>] CdrioamanagerGetCloudEventIDsResponse data, response status code and response headers
+    # @return [Array<(CdrioamanagerDeprecatedGetCloudEventIDsResponse, Integer, Hash)>] CdrioamanagerDeprecatedGetCloudEventIDsResponse data, response status code and response headers
     def get_cloud_event_ids_with_http_info(x_cs_useruuid, id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: CspmRegistration.get_cloud_event_ids ...'
@@ -929,7 +929,7 @@ module Falcon
       post_body = opts[:debug_body]
 
       # return_type
-      return_type = opts[:debug_return_type] || 'CdrioamanagerGetCloudEventIDsResponse'
+      return_type = opts[:debug_return_type] || 'CdrioamanagerDeprecatedGetCloudEventIDsResponse'
 
       # auth_names
       auth_names = opts[:debug_auth_names] || ['oauth2']

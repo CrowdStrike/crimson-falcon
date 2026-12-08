@@ -39,6 +39,8 @@ module Falcon
 
     attr_accessor :notes
 
+    attr_accessor :publish_errors
+
     attr_accessor :timestamp
 
     attr_accessor :version
@@ -50,6 +52,7 @@ module Falcon
         :'early_access' => :'early_access',
         :'general_availability' => :'general_availability',
         :'notes' => :'notes',
+        :'publish_errors' => :'publish_errors',
         :'timestamp' => :'timestamp',
         :'version' => :'version'
       }
@@ -67,6 +70,7 @@ module Falcon
         :'early_access' => :'String',
         :'general_availability' => :'String',
         :'notes' => :'Array<ReleasenotesNoteDetail>',
+        :'publish_errors' => :'Array<String>',
         :'timestamp' => :'Time',
         :'version' => :'String'
       }
@@ -110,6 +114,12 @@ module Falcon
       if attributes.key?(:'notes')
         if (value = attributes[:'notes']).is_a?(Array)
           self.notes = value
+        end
+      end
+
+      if attributes.key?(:'publish_errors')
+        if (value = attributes[:'publish_errors']).is_a?(Array)
+          self.publish_errors = value
         end
       end
 
@@ -164,6 +174,7 @@ module Falcon
           early_access == o.early_access &&
           general_availability == o.general_availability &&
           notes == o.notes &&
+          publish_errors == o.publish_errors &&
           timestamp == o.timestamp &&
           version == o.version
     end
@@ -177,7 +188,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [categories, early_access, general_availability, notes, timestamp, version].hash
+      [categories, early_access, general_availability, notes, publish_errors, timestamp, version].hash
     end
 
     # Builds the object from hash

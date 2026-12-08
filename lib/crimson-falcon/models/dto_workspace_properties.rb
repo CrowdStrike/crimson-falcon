@@ -31,6 +31,10 @@ require 'time'
 
 module Falcon
   class DtoWorkspaceProperties
+    attr_accessor :conditions
+
+    attr_accessor :connected_through_registration
+
     attr_accessor :created
 
     attr_accessor :customer_id
@@ -43,7 +47,11 @@ module Falcon
 
     attr_accessor :infra_manager_properties
 
+    attr_accessor :last_scan_completed_at
+
     attr_accessor :organization_id
+
+    attr_accessor :primary_domain
 
     attr_accessor :registration_id
 
@@ -54,13 +62,17 @@ module Falcon
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'conditions' => :'conditions',
+        :'connected_through_registration' => :'connected_through_registration',
         :'created' => :'created',
         :'customer_id' => :'customer_id',
         :'deployment_method' => :'deployment_method',
         :'enabled' => :'enabled',
         :'federated_identity' => :'federated_identity',
         :'infra_manager_properties' => :'infra_manager_properties',
+        :'last_scan_completed_at' => :'last_scan_completed_at',
         :'organization_id' => :'organization_id',
+        :'primary_domain' => :'primary_domain',
         :'registration_id' => :'registration_id',
         :'status' => :'status',
         :'updated' => :'updated'
@@ -75,13 +87,17 @@ module Falcon
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'conditions' => :'Array<DtoWorkspaceCondition>',
+        :'connected_through_registration' => :'DtoConnectedThroughRegistration',
         :'created' => :'Time',
         :'customer_id' => :'String',
         :'deployment_method' => :'String',
         :'enabled' => :'Boolean',
         :'federated_identity' => :'DtoWorkspaceFederatedIdentity',
         :'infra_manager_properties' => :'DtoWorkspaceInfraManagerProperties',
+        :'last_scan_completed_at' => :'Time',
         :'organization_id' => :'String',
+        :'primary_domain' => :'String',
         :'registration_id' => :'String',
         :'status' => :'String',
         :'updated' => :'Time'
@@ -109,6 +125,16 @@ module Falcon
         h[k.to_sym] = v
       }
 
+      if attributes.key?(:'conditions')
+        if (value = attributes[:'conditions']).is_a?(Array)
+          self.conditions = value
+        end
+      end
+
+      if attributes.key?(:'connected_through_registration')
+        self.connected_through_registration = attributes[:'connected_through_registration']
+      end
+
       if attributes.key?(:'created')
         self.created = attributes[:'created']
       end
@@ -133,8 +159,16 @@ module Falcon
         self.infra_manager_properties = attributes[:'infra_manager_properties']
       end
 
+      if attributes.key?(:'last_scan_completed_at')
+        self.last_scan_completed_at = attributes[:'last_scan_completed_at']
+      end
+
       if attributes.key?(:'organization_id')
         self.organization_id = attributes[:'organization_id']
+      end
+
+      if attributes.key?(:'primary_domain')
+        self.primary_domain = attributes[:'primary_domain']
       end
 
       if attributes.key?(:'registration_id')
@@ -183,13 +217,17 @@ module Falcon
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          conditions == o.conditions &&
+          connected_through_registration == o.connected_through_registration &&
           created == o.created &&
           customer_id == o.customer_id &&
           deployment_method == o.deployment_method &&
           enabled == o.enabled &&
           federated_identity == o.federated_identity &&
           infra_manager_properties == o.infra_manager_properties &&
+          last_scan_completed_at == o.last_scan_completed_at &&
           organization_id == o.organization_id &&
+          primary_domain == o.primary_domain &&
           registration_id == o.registration_id &&
           status == o.status &&
           updated == o.updated
@@ -204,7 +242,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [created, customer_id, deployment_method, enabled, federated_identity, infra_manager_properties, organization_id, registration_id, status, updated].hash
+      [conditions, connected_through_registration, created, customer_id, deployment_method, enabled, federated_identity, infra_manager_properties, last_scan_completed_at, organization_id, primary_domain, registration_id, status, updated].hash
     end
 
     # Builds the object from hash

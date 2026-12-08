@@ -103,6 +103,17 @@ describe 'CloudAzureRegistration' do
     end
   end
 
+  # unit tests for cloud_registration_azure_download_certificate
+  # Download the public certificate for an Azure service principal.
+  # @param tenant_id Tenant ID(s)
+  # @param [Hash] opts the optional parameters
+  # @return [AzureDownloadCertificateResponseV1]
+  describe 'cloud_registration_azure_download_certificate test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   # unit tests for cloud_registration_azure_download_script
   # Retrieve script to create resources
   # @param body
@@ -207,6 +218,17 @@ describe 'CloudAzureRegistration' do
     end
   end
 
+  # unit tests for cloud_registration_azure_refresh_certificate
+  # Refresh a nonshared tenant certificate, or rotate a shared client key by client ID or permission set.
+  # @param body
+  # @param [Hash] opts the optional parameters
+  # @return [nil]
+  describe 'cloud_registration_azure_refresh_certificate test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   # unit tests for cloud_registration_azure_trigger_health_check
   # Trigger health check scan for Azure registrations
   # @param [Hash] opts the optional parameters
@@ -241,7 +263,7 @@ describe 'CloudAzureRegistration' do
   end
 
   # unit tests for cloud_registration_azure_validate_registration
-  # Validate an Azure registration by checking service principal, role assignments and deployment stack (if the deployment method is Bicep)
+  # Validate an Azure registration by checking service principal, role assignments and deployment stack (if the deployment method is Bicep). For the api-ingestion deployment method only the admin consent and authentication are checked.
   # @param tenant_id Azure tenant ID to be validated
   # @param [Hash] opts the optional parameters
   # @option opts [String] :stack_name Azure deployment stack name to be validated

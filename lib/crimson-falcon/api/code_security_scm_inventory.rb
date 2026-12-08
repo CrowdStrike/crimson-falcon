@@ -164,7 +164,7 @@ module Falcon
     # List discovered SCM repositories for a customer
     # @param [Hash] opts the optional parameters
     # @option opts [String] :filter FQL filter expression
-    # @option opts [String] :sort Sort field and direction in field.direction format (e.g. name.asc, created_date.desc)
+    # @option opts [String] :sort Sort field in field|direction format (e.g. created_date|desc)
     # @option opts [Integer] :limit Maximum records to return (default 100, max 500)
     # @option opts [Integer] :offset Starting offset for pagination
     # @return [ApiResponse]
@@ -176,7 +176,7 @@ module Falcon
     # List discovered SCM repositories for a customer
     # @param [Hash] opts the optional parameters
     # @option opts [String] :filter FQL filter expression
-    # @option opts [String] :sort Sort field and direction in field.direction format (e.g. name.asc, created_date.desc)
+    # @option opts [String] :sort Sort field in field|direction format (e.g. created_date|desc)
     # @option opts [Integer] :limit Maximum records to return (default 100, max 500)
     # @option opts [Integer] :offset Starting offset for pagination
     # @return [Array<(ApiResponse, Integer, Hash)>] ApiResponse data, response status code and response headers
@@ -185,7 +185,7 @@ module Falcon
         @api_client.config.logger.debug 'Calling API: CodeSecurityScmInventory.list_scm_repositories ...'
       end
       # resource path
-      local_var_path = '/scm-integration/entities/repositories/v1'
+      local_var_path = '/scm-integration/combined/repositories/v1'
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -224,6 +224,73 @@ module Falcon
       data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: CodeSecurityScmInventory#list_scm_repositories\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # List discovered SCM repositories for a customer
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :filter FQL filter expression
+    # @option opts [String] :sort Sort field in field|direction format (e.g. created_date|desc)
+    # @option opts [Integer] :limit Maximum records to return (default 100, max 500)
+    # @option opts [Integer] :offset Starting offset for pagination
+    # @return [ApiResponse]
+    def list_scm_repositories_legacy(opts = {})
+      data, _status_code, _headers = list_scm_repositories_legacy_with_http_info(opts)
+      data
+    end
+
+    # List discovered SCM repositories for a customer
+    # @param [Hash] opts the optional parameters
+    # @option opts [String] :filter FQL filter expression
+    # @option opts [String] :sort Sort field in field|direction format (e.g. created_date|desc)
+    # @option opts [Integer] :limit Maximum records to return (default 100, max 500)
+    # @option opts [Integer] :offset Starting offset for pagination
+    # @return [Array<(ApiResponse, Integer, Hash)>] ApiResponse data, response status code and response headers
+    def list_scm_repositories_legacy_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CodeSecurityScmInventory.list_scm_repositories_legacy ...'
+      end
+      # resource path
+      local_var_path = '/scm-integration/entities/repositories/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'filter'] = opts[:'filter'] if !opts[:'filter'].nil?
+      query_params[:'sort'] = opts[:'sort'] if !opts[:'sort'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'offset'] = opts[:'offset'] if !opts[:'offset'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ApiResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"CodeSecurityScmInventory.list_scm_repositories_legacy",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CodeSecurityScmInventory#list_scm_repositories_legacy\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

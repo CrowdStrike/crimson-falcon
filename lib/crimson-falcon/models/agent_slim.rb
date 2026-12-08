@@ -33,6 +33,9 @@ module Falcon
   class AgentSlim
     attr_accessor :first_seen
 
+    # Whether the agent has the tenant's latest policy.
+    attr_accessor :has_latest_policy
+
     attr_accessor :hostname
 
     attr_accessor :last_seen
@@ -43,6 +46,7 @@ module Falcon
     def self.attribute_map
       {
         :'first_seen' => :'first_seen',
+        :'has_latest_policy' => :'has_latest_policy',
         :'hostname' => :'hostname',
         :'last_seen' => :'last_seen',
         :'od_name' => :'od_name'
@@ -58,6 +62,7 @@ module Falcon
     def self.openapi_types
       {
         :'first_seen' => :'String',
+        :'has_latest_policy' => :'Boolean',
         :'hostname' => :'String',
         :'last_seen' => :'String',
         :'od_name' => :'String'
@@ -87,6 +92,10 @@ module Falcon
 
       if attributes.key?(:'first_seen')
         self.first_seen = attributes[:'first_seen']
+      end
+
+      if attributes.key?(:'has_latest_policy')
+        self.has_latest_policy = attributes[:'has_latest_policy']
       end
 
       if attributes.key?(:'hostname')
@@ -121,6 +130,7 @@ module Falcon
       return true if self.equal?(o)
       self.class == o.class &&
           first_seen == o.first_seen &&
+          has_latest_policy == o.has_latest_policy &&
           hostname == o.hostname &&
           last_seen == o.last_seen &&
           od_name == o.od_name
@@ -135,7 +145,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [first_seen, hostname, last_seen, od_name].hash
+      [first_seen, has_latest_policy, hostname, last_seen, od_name].hash
     end
 
     # Builds the object from hash

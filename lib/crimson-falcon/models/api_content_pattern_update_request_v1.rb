@@ -75,6 +75,12 @@ module Falcon
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'description',
+        :'example',
+        :'id',
+        :'min_match_threshold',
+        :'name',
+        :'regexes'
       ])
     end
 

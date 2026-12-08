@@ -71,7 +71,7 @@ describe Falcon::RestapiIPv4 do
     end
   end
 
-  describe 'test attribute "honeypot_intelligence"' do
+  describe 'test attribute "external_exposure"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end
@@ -90,6 +90,12 @@ describe Falcon::RestapiIPv4 do
   end
 
   describe 'test attribute "isp"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  describe 'test attribute "observed_activity"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end

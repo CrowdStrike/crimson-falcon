@@ -31,7 +31,7 @@ require 'time'
 
 module Falcon
   class AgentTaskAction
-    # Action type identifier.
+    # The action to queue on the agent.
     attr_accessor :action
 
     # Arguments for the action. Shape depends on the action type.

@@ -35,6 +35,138 @@ module Falcon
     def initialize(api_client = ApiClient.default)
       @api_client = api_client
     end
+    # Create a federated connection
+    # Creates a federated connection for a federated connector so its data can be searched from Falcon Next-Gen SIEM. `app_id` and `name` are required. The response contains the new connection.
+    # @param body [UiConnectionForm] Connection to create
+    # @param [Hash] opts the optional parameters
+    # @return [ClientFederatedConnectionsResponseV1]
+    def create_federated_connection(body, opts = {})
+      data, _status_code, _headers = create_federated_connection_with_http_info(body, opts)
+      data
+    end
+
+    # Create a federated connection
+    # Creates a federated connection for a federated connector so its data can be searched from Falcon Next-Gen SIEM. &#x60;app_id&#x60; and &#x60;name&#x60; are required. The response contains the new connection.
+    # @param body [UiConnectionForm] Connection to create
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ClientFederatedConnectionsResponseV1, Integer, Hash)>] ClientFederatedConnectionsResponseV1 data, response status code and response headers
+    def create_federated_connection_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FederatedConnections.create_federated_connection ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling FederatedConnections.create_federated_connection"
+      end
+      # resource path
+      local_var_path = '/ngsiem/entities/federated-connections-schemas/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+        header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ClientFederatedConnectionsResponseV1'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"FederatedConnections.create_federated_connection",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FederatedConnections#create_federated_connection\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Delete a federated connection
+    # Deletes a federated connection. Its data can no longer be searched from Falcon Next-Gen SIEM. The response contains the deleted connection.
+    # @param id [String] ID of the federated connection to delete
+    # @param [Hash] opts the optional parameters
+    # @return [ClientFederatedConnectionsResponseV1]
+    def delete_federated_connection_by_id(id, opts = {})
+      data, _status_code, _headers = delete_federated_connection_by_id_with_http_info(id, opts)
+      data
+    end
+
+    # Delete a federated connection
+    # Deletes a federated connection. Its data can no longer be searched from Falcon Next-Gen SIEM. The response contains the deleted connection.
+    # @param id [String] ID of the federated connection to delete
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ClientFederatedConnectionsResponseV1, Integer, Hash)>] ClientFederatedConnectionsResponseV1 data, response status code and response headers
+    def delete_federated_connection_by_id_with_http_info(id, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FederatedConnections.delete_federated_connection_by_id ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling FederatedConnections.delete_federated_connection_by_id"
+      end
+      # resource path
+      local_var_path = '/ngsiem/entities/federated-connections/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'id'] = id
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ClientFederatedConnectionsResponseV1'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"FederatedConnections.delete_federated_connection_by_id",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FederatedConnections#delete_federated_connection_by_id\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Delete configuration for a federated connection
     # @param connection_id [String] Connection ID to delete configuration for
     # @param [Hash] opts the optional parameters
@@ -93,6 +225,70 @@ module Falcon
       data, status_code, headers = @api_client.call_api(:DELETE, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: FederatedConnections#delete_federated_connections_config\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Get details of federated connections by ID
+    # Returns the details of up to 100 federated connections. If any ID doesn't match a connection, the response status is 404, the missing IDs are listed in `errors`, and the connections that were found are still returned in `resources`.
+    # @param ids [Array<String>] IDs of the federated connections to get. Up to 100 IDs.
+    # @param [Hash] opts the optional parameters
+    # @return [ClientFederatedConnectionsResponseV1]
+    def get_federated_connections_by_ids(ids, opts = {})
+      data, _status_code, _headers = get_federated_connections_by_ids_with_http_info(ids, opts)
+      data
+    end
+
+    # Get details of federated connections by ID
+    # Returns the details of up to 100 federated connections. If any ID doesn&#39;t match a connection, the response status is 404, the missing IDs are listed in &#x60;errors&#x60;, and the connections that were found are still returned in &#x60;resources&#x60;.
+    # @param ids [Array<String>] IDs of the federated connections to get. Up to 100 IDs.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ClientFederatedConnectionsResponseV1, Integer, Hash)>] ClientFederatedConnectionsResponseV1 data, response status code and response headers
+    def get_federated_connections_by_ids_with_http_info(ids, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FederatedConnections.get_federated_connections_by_ids ...'
+      end
+      # verify the required parameter 'ids' is set
+      if @api_client.config.client_side_validation && ids.nil?
+        fail ArgumentError, "Missing the required parameter 'ids' when calling FederatedConnections.get_federated_connections_by_ids"
+      end
+      # resource path
+      local_var_path = '/ngsiem/entities/federated-connections/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'ids'] = @api_client.build_collection_param(ids, :multi)
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ClientFederatedConnectionsResponseV1'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"FederatedConnections.get_federated_connections_by_ids",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FederatedConnections#get_federated_connections_by_ids\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end
@@ -232,6 +428,150 @@ module Falcon
       data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
       if @api_client.config.debugging
         @api_client.config.logger.debug "API called: FederatedConnections#post_federated_connections_config\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Search for federated connections and return their IDs
+    # Returns the IDs of federated connections that match the filter. Pass the IDs to GET /ngsiem/entities/federated-connections/v1 to get connection details.  Supported filter fields: `name`, `status` (`active`, `idle` or `error`) and `vendor_name`. A `name` filter matches connections whose name contains the value, ignoring case. Example: `status:'active'+name:'prod'`  `offset` can be up to 10000.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :offset Zero-based index of the first result to return. Use with limit to page through results.
+    # @option opts [Integer] :limit Maximum number of results to return. [1-500]
+    # @option opts [String] :sort Field to sort results by, optionally followed by a direction of asc or desc. Supported fields: name, vendor_name, status, status_last_updated_at, created_at, updated_at. Example: name|desc
+    # @option opts [String] :filter FQL expression to filter results by
+    # @return [MsaspecQueryResponse]
+    def query_federated_connection_ids(opts = {})
+      data, _status_code, _headers = query_federated_connection_ids_with_http_info(opts)
+      data
+    end
+
+    # Search for federated connections and return their IDs
+    # Returns the IDs of federated connections that match the filter. Pass the IDs to GET /ngsiem/entities/federated-connections/v1 to get connection details.  Supported filter fields: &#x60;name&#x60;, &#x60;status&#x60; (&#x60;active&#x60;, &#x60;idle&#x60; or &#x60;error&#x60;) and &#x60;vendor_name&#x60;. A &#x60;name&#x60; filter matches connections whose name contains the value, ignoring case. Example: &#x60;status:&#39;active&#39;+name:&#39;prod&#39;&#x60;  &#x60;offset&#x60; can be up to 10000.
+    # @param [Hash] opts the optional parameters
+    # @option opts [Integer] :offset Zero-based index of the first result to return. Use with limit to page through results.
+    # @option opts [Integer] :limit Maximum number of results to return. [1-500]
+    # @option opts [String] :sort Field to sort results by, optionally followed by a direction of asc or desc. Supported fields: name, vendor_name, status, status_last_updated_at, created_at, updated_at. Example: name|desc
+    # @option opts [String] :filter FQL expression to filter results by
+    # @return [Array<(MsaspecQueryResponse, Integer, Hash)>] MsaspecQueryResponse data, response status code and response headers
+    def query_federated_connection_ids_with_http_info(opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FederatedConnections.query_federated_connection_ids ...'
+      end
+      # resource path
+      local_var_path = '/ngsiem/queries/federated-connections/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'offset'] = opts[:'offset'] if !opts[:'offset'].nil?
+      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
+      query_params[:'sort'] = opts[:'sort'] if !opts[:'sort'].nil?
+      query_params[:'filter'] = opts[:'filter'] if !opts[:'filter'].nil?
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body]
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'MsaspecQueryResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"FederatedConnections.query_federated_connection_ids",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FederatedConnections#query_federated_connection_ids\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
+    # Update a federated connection
+    # Updates the `description` or `plugin_config_id` of a federated connection. Omitted or empty fields are left unchanged. A connection's name can't be changed, and `app_id` is ignored. The response contains the ID of the updated connection.
+    # @param id [String] ID of the federated connection to update
+    # @param body [UiConnectionForm] Fields to update. Omitted fields are left unchanged.
+    # @param [Hash] opts the optional parameters
+    # @return [ClientGenericAffectedEntitiesResponse]
+    def update_federated_connection(id, body, opts = {})
+      data, _status_code, _headers = update_federated_connection_with_http_info(id, body, opts)
+      data
+    end
+
+    # Update a federated connection
+    # Updates the &#x60;description&#x60; or &#x60;plugin_config_id&#x60; of a federated connection. Omitted or empty fields are left unchanged. A connection&#39;s name can&#39;t be changed, and &#x60;app_id&#x60; is ignored. The response contains the ID of the updated connection.
+    # @param id [String] ID of the federated connection to update
+    # @param body [UiConnectionForm] Fields to update. Omitted fields are left unchanged.
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(ClientGenericAffectedEntitiesResponse, Integer, Hash)>] ClientGenericAffectedEntitiesResponse data, response status code and response headers
+    def update_federated_connection_with_http_info(id, body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: FederatedConnections.update_federated_connection ...'
+      end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling FederatedConnections.update_federated_connection"
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling FederatedConnections.update_federated_connection"
+      end
+      # resource path
+      local_var_path = '/ngsiem/entities/federated-connections-schemas/v1'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+      query_params[:'id'] = id
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+        header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type] || 'ClientGenericAffectedEntitiesResponse'
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"FederatedConnections.update_federated_connection",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:PATCH, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: FederatedConnections#update_federated_connection\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
       end
       return data, status_code, headers
     end

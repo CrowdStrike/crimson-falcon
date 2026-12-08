@@ -81,11 +81,22 @@ describe 'CloudOciRegistration' do
     end
   end
 
+  # unit tests for cloud_security_registration_oci_download_script_v2
+  # Generate OCI deployment script zip with optional parameter overrides for the modify workflow. Returns a binary zip file (application/octet-stream) containing a terraform.tfvars with the merged values.
+  # @param body
+  # @param [Hash] opts the optional parameters
+  # @return [nil]
+  describe 'cloud_security_registration_oci_download_script_v2 test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   # unit tests for cloud_security_registration_oci_get_account
   # Retrieve a list of OCI tenancies with support for FQL filtering, sorting, and pagination
   # @param [Hash] opts the optional parameters
-  # @option opts [String] :filter FQL (Falcon Query Language) string for filtering results. Allowed filters are Set{updated_at, registration_name, tenancy_ocid, tenancy_name, home_region, key_age, overall_status, created_at}
-  # @option opts [String] :sort Field and direction for sorting results - allowed sort fields are Set{tenancy_ocid, tenancy_name, home_region, key_age, overall_status, created_at, updated_at, registration_name}
+  # @option opts [String] :filter FQL (Falcon Query Language) string for filtering results. Allowed filters are Set{tenancy_name, home_region, key_age, overall_status, created_at, updated_at, registration_name, tenancy_ocid}
+  # @option opts [String] :sort Field and direction for sorting results - allowed sort fields are Set{overall_status, created_at, updated_at, registration_name, tenancy_ocid, tenancy_name, home_region, key_age}
   # @option opts [String] :next_token Token for cursor-based pagination. Currently unsupported.
   # @option opts [Integer] :limit Maximum number of records to return (default: 100, max: 10000)
   # @option opts [Integer] :offset Starting index of result

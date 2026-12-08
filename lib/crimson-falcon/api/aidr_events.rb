@@ -171,7 +171,7 @@ module Falcon
     # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50)
     # @option opts [Integer] :offset Pagination offset (0-1000)
     # @option opts [String] :time_range Lookback period (e.g., 7d, 24h). Max 90d
-    # @option opts [String] :agent_id Filter by agent ID (see endpoint notes: some use the 64-hex AIAgent.Id, detections use the 32-hex SensorId)
+    # @option opts [String] :agent_id Filter by the detection&#39;s agent host: the 32-hex SensorId (aid) from GET /aidr/queries/agents/v1 — NOT the agent &#x60;Id&#x60;
     # @option opts [String] :product Filter by AI product name (e.g., CLAUDE_CODE, CURSOR)
     # @return [MsahandlerAggregateDetectionsResponse]
     def aggregate_detections_v1(opts = {})
@@ -184,7 +184,7 @@ module Falcon
     # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50)
     # @option opts [Integer] :offset Pagination offset (0-1000)
     # @option opts [String] :time_range Lookback period (e.g., 7d, 24h). Max 90d
-    # @option opts [String] :agent_id Filter by agent ID (see endpoint notes: some use the 64-hex AIAgent.Id, detections use the 32-hex SensorId)
+    # @option opts [String] :agent_id Filter by the detection&#39;s agent host: the 32-hex SensorId (aid) from GET /aidr/queries/agents/v1 — NOT the agent &#x60;Id&#x60;
     # @option opts [String] :product Filter by AI product name (e.g., CLAUDE_CODE, CURSOR)
     # @return [Array<(MsahandlerAggregateDetectionsResponse, Integer, Hash)>] MsahandlerAggregateDetectionsResponse data, response status code and response headers
     def aggregate_detections_v1_with_http_info(opts = {})
@@ -704,7 +704,7 @@ module Falcon
     end
 
     # Get AI agent details by IDs
-    # @param ids [Array<String>] One or more AIAgent IDs (repeatable: ids&#x3D;A&amp;ids&#x3D;B). This is the 64-hex content hash from the &#x60;Id&#x60; field of GET /aidr/queries/agents/v1 — NOT the 32-hex SensorId.
+    # @param ids [Array<String>] One or more agent IDs (repeatable: ids&#x3D;A&amp;ids&#x3D;B). Use the &#x60;Id&#x60; value from GET /aidr/queries/agents/v1, an opaque record token — NOT the 32-hex SensorId.
     # @param [Hash] opts the optional parameters
     # @return [MsahandlerEntitiesAgentsResponse]
     def entities_agents_v1(ids, opts = {})
@@ -713,7 +713,7 @@ module Falcon
     end
 
     # Get AI agent details by IDs
-    # @param ids [Array<String>] One or more AIAgent IDs (repeatable: ids&#x3D;A&amp;ids&#x3D;B). This is the 64-hex content hash from the &#x60;Id&#x60; field of GET /aidr/queries/agents/v1 — NOT the 32-hex SensorId.
+    # @param ids [Array<String>] One or more agent IDs (repeatable: ids&#x3D;A&amp;ids&#x3D;B). Use the &#x60;Id&#x60; value from GET /aidr/queries/agents/v1, an opaque record token — NOT the 32-hex SensorId.
     # @param [Hash] opts the optional parameters
     # @return [Array<(MsahandlerEntitiesAgentsResponse, Integer, Hash)>] MsahandlerEntitiesAgentsResponse data, response status code and response headers
     def entities_agents_v1_with_http_info(ids, opts = {})
@@ -828,7 +828,7 @@ module Falcon
     end
 
     # Get AI agent execution detail by session ID
-    # @param id [String] A session ID (&#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 or /aidr/queries/agent-sessions/v1). Returns the process invocation(s) for that session; add context_process_id to narrow to a single execution.
+    # @param id [String] A session ID: &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1, or &#x60;Cim.AIAgentSession.sessionId&#x60; from GET /aidr/queries/agent-sessions/v1 (the same value). Pass it exactly as returned, including any &#x60;sess-&#x60; prefix. Returns the process invocation(s) for that session; add context_process_id to narrow to a single execution.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :context_process_id Narrow an execution to a single process invocation (ContextProcessId from GET /aidr/queries/executions/v1)
     # @return [MsahandlerEntitiesExecutionsResponse]
@@ -838,7 +838,7 @@ module Falcon
     end
 
     # Get AI agent execution detail by session ID
-    # @param id [String] A session ID (&#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 or /aidr/queries/agent-sessions/v1). Returns the process invocation(s) for that session; add context_process_id to narrow to a single execution.
+    # @param id [String] A session ID: &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1, or &#x60;Cim.AIAgentSession.sessionId&#x60; from GET /aidr/queries/agent-sessions/v1 (the same value). Pass it exactly as returned, including any &#x60;sess-&#x60; prefix. Returns the process invocation(s) for that session; add context_process_id to narrow to a single execution.
     # @param [Hash] opts the optional parameters
     # @option opts [String] :context_process_id Narrow an execution to a single process invocation (ContextProcessId from GET /aidr/queries/executions/v1)
     # @return [Array<(MsahandlerEntitiesExecutionsResponse, Integer, Hash)>] MsahandlerEntitiesExecutionsResponse data, response status code and response headers
@@ -893,7 +893,7 @@ module Falcon
     end
 
     # Get file write activity from AI session processes
-    # @param id [String] A session ID. Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID.
+    # @param id [String] A session ID. Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID. An unknown session ID returns an empty result.
     # @param [Hash] opts the optional parameters
     # @return [MsahandlerFileEventsResponse]
     def entities_file_events_v1(id, opts = {})
@@ -902,7 +902,7 @@ module Falcon
     end
 
     # Get file write activity from AI session processes
-    # @param id [String] A session ID. Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID.
+    # @param id [String] A session ID. Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID. An unknown session ID returns an empty result.
     # @param [Hash] opts the optional parameters
     # @return [Array<(MsahandlerFileEventsResponse, Integer, Hash)>] MsahandlerFileEventsResponse data, response status code and response headers
     def entities_file_events_v1_with_http_info(id, opts = {})
@@ -1017,7 +1017,7 @@ module Falcon
     end
 
     # Get outbound network connections from AI session processes
-    # @param id [String] A session ID. Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID.
+    # @param id [String] A session ID. Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID. An unknown session ID returns an empty result.
     # @param [Hash] opts the optional parameters
     # @return [MsahandlerNetworkEventsResponse]
     def entities_network_events_v1(id, opts = {})
@@ -1026,7 +1026,7 @@ module Falcon
     end
 
     # Get outbound network connections from AI session processes
-    # @param id [String] A session ID. Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID.
+    # @param id [String] A session ID. Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID. An unknown session ID returns an empty result.
     # @param [Hash] opts the optional parameters
     # @return [Array<(MsahandlerNetworkEventsResponse, Integer, Hash)>] MsahandlerNetworkEventsResponse data, response status code and response headers
     def entities_network_events_v1_with_http_info(id, opts = {})
@@ -1079,7 +1079,7 @@ module Falcon
     end
 
     # Get spawned process tree for an AI session
-    # @param id [String] A session ID. Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID.
+    # @param id [String] A session ID. Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID. An unknown session ID returns an empty result.
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :depth Process tree depth (1&#x3D;direct spawns, 2&#x3D;grandchildren, 3&#x3D;max). Default 2
     # @return [MsahandlerProcessTreeResponse]
@@ -1089,7 +1089,7 @@ module Falcon
     end
 
     # Get spawned process tree for an AI session
-    # @param id [String] A session ID. Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID.
+    # @param id [String] A session ID. Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id}. This is session-scoped — pass a session ID, not a process ID. An unknown session ID returns an empty result.
     # @param [Hash] opts the optional parameters
     # @option opts [Integer] :depth Process tree depth (1&#x3D;direct spawns, 2&#x3D;grandchildren, 3&#x3D;max). Default 2
     # @return [Array<(MsahandlerProcessTreeResponse, Integer, Hash)>] MsahandlerProcessTreeResponse data, response status code and response headers
@@ -1144,7 +1144,7 @@ module Falcon
     end
 
     # Get ThreatGraph session activity (tools, models, processes)
-    # @param ids [Array<String>] One or more session IDs (repeatable). Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved to a graph vertex automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id} (aid &#x3D; the session&#39;s &#x60;aid&#x60;; the sess- prefix is stripped).
+    # @param ids [Array<String>] One or more session IDs: repeat the parameter (ids&#x3D;a&amp;ids&#x3D;b), values are not comma-split. Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved to a graph vertex automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id} (aid &#x3D; the session&#39;s &#x60;aid&#x60;; the sess- prefix is stripped). Unknown IDs are omitted from the result.
     # @param [Hash] opts the optional parameters
     # @return [MsahandlerSessionActivityResponse]
     def entities_session_activity_v1(ids, opts = {})
@@ -1153,7 +1153,7 @@ module Falcon
     end
 
     # Get ThreatGraph session activity (tools, models, processes)
-    # @param ids [Array<String>] One or more session IDs (repeatable). Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved to a graph vertex automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id} (aid &#x3D; the session&#39;s &#x60;aid&#x60;; the sess- prefix is stripped).
+    # @param ids [Array<String>] One or more session IDs: repeat the parameter (ids&#x3D;a&amp;ids&#x3D;b), values are not comma-split. Accepts either the &#x60;AgenticSessionId&#x60; from GET /aidr/queries/executions/v1 (resolved to a graph vertex automatically) or a ThreatGraph vertex key aisess:{aid}:{session_id} (aid &#x3D; the session&#39;s &#x60;aid&#x60;; the sess- prefix is stripped). Unknown IDs are omitted from the result.
     # @param [Hash] opts the optional parameters
     # @return [Array<(MsahandlerSessionActivityResponse, Integer, Hash)>] MsahandlerSessionActivityResponse data, response status code and response headers
     def entities_session_activity_v1_with_http_info(ids, opts = {})
@@ -1617,7 +1617,7 @@ module Falcon
     # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50)
     # @option opts [Integer] :offset Pagination offset (0-1000)
     # @option opts [String] :time_range Lookback period (e.g., 7d, 24h). Max 90d
-    # @option opts [String] :agent_id Filter by agent ID (see endpoint notes: some use the 64-hex AIAgent.Id, detections use the 32-hex SensorId)
+    # @option opts [String] :agent_id Filter by the detection&#39;s agent host: the 32-hex SensorId (aid) from GET /aidr/queries/agents/v1 — NOT the agent &#x60;Id&#x60;
     # @option opts [String] :product Filter by AI product name (e.g., CLAUDE_CODE, CURSOR)
     # @return [MsahandlerQueryDetectionsResponse]
     def query_detections_v1(opts = {})
@@ -1630,7 +1630,7 @@ module Falcon
     # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50)
     # @option opts [Integer] :offset Pagination offset (0-1000)
     # @option opts [String] :time_range Lookback period (e.g., 7d, 24h). Max 90d
-    # @option opts [String] :agent_id Filter by agent ID (see endpoint notes: some use the 64-hex AIAgent.Id, detections use the 32-hex SensorId)
+    # @option opts [String] :agent_id Filter by the detection&#39;s agent host: the 32-hex SensorId (aid) from GET /aidr/queries/agents/v1 — NOT the agent &#x60;Id&#x60;
     # @option opts [String] :product Filter by AI product name (e.g., CLAUDE_CODE, CURSOR)
     # @return [Array<(MsahandlerQueryDetectionsResponse, Integer, Hash)>] MsahandlerQueryDetectionsResponse data, response status code and response headers
     def query_detections_v1_with_http_info(opts = {})
@@ -1684,8 +1684,8 @@ module Falcon
 
     # List AI agent process executions
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50)
-    # @option opts [Integer] :offset Pagination offset (0-1000)
+    # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50). A limit above 200 is narrowed to 200
+    # @option opts [Integer] :offset Pagination offset (0-400). Narrow time_range to page further
     # @option opts [String] :time_range Lookback period (e.g., 2h, 24h). Max 7d; defaults to 2h if omitted (LogScale-backed)
     # @option opts [String] :session_id Filter by AgenticSessionId
     # @option opts [String] :aid Filter by sensor ID (aid) — identifies a host, not a single agent
@@ -1697,8 +1697,8 @@ module Falcon
 
     # List AI agent process executions
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50)
-    # @option opts [Integer] :offset Pagination offset (0-1000)
+    # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50). A limit above 200 is narrowed to 200
+    # @option opts [Integer] :offset Pagination offset (0-400). Narrow time_range to page further
     # @option opts [String] :time_range Lookback period (e.g., 2h, 24h). Max 7d; defaults to 2h if omitted (LogScale-backed)
     # @option opts [String] :session_id Filter by AgenticSessionId
     # @option opts [String] :aid Filter by sensor ID (aid) — identifies a host, not a single agent
@@ -1880,80 +1880,10 @@ module Falcon
       return data, status_code, headers
     end
 
-    # List AI prompt records
-    # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50)
-    # @option opts [Integer] :offset Pagination offset (0-1000)
-    # @option opts [String] :time_range Lookback period (e.g., 2h, 24h). Max 7d; defaults to 2h if omitted (LogScale-backed)
-    # @option opts [String] :session_id Filter by AgenticSessionId
-    # @option opts [String] :aid Filter by sensor ID (aid) — identifies a host, not a single agent
-    # @return [MsahandlerQueryPromptsResponse]
-    def query_prompts_v1(opts = {})
-      data, _status_code, _headers = query_prompts_v1_with_http_info(opts)
-      data
-    end
-
-    # List AI prompt records
-    # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50)
-    # @option opts [Integer] :offset Pagination offset (0-1000)
-    # @option opts [String] :time_range Lookback period (e.g., 2h, 24h). Max 7d; defaults to 2h if omitted (LogScale-backed)
-    # @option opts [String] :session_id Filter by AgenticSessionId
-    # @option opts [String] :aid Filter by sensor ID (aid) — identifies a host, not a single agent
-    # @return [Array<(MsahandlerQueryPromptsResponse, Integer, Hash)>] MsahandlerQueryPromptsResponse data, response status code and response headers
-    def query_prompts_v1_with_http_info(opts = {})
-      if @api_client.config.debugging
-        @api_client.config.logger.debug 'Calling API: AidrEvents.query_prompts_v1 ...'
-      end
-      # resource path
-      local_var_path = '/aidr/queries/prompts/v1'
-
-      # query parameters
-      query_params = opts[:query_params] || {}
-      query_params[:'limit'] = opts[:'limit'] if !opts[:'limit'].nil?
-      query_params[:'offset'] = opts[:'offset'] if !opts[:'offset'].nil?
-      query_params[:'time_range'] = opts[:'time_range'] if !opts[:'time_range'].nil?
-      query_params[:'session_id'] = opts[:'session_id'] if !opts[:'session_id'].nil?
-      query_params[:'aid'] = opts[:'aid'] if !opts[:'aid'].nil?
-
-      # header parameters
-      header_params = opts[:header_params] || {}
-      # HTTP header 'Accept' (if needed)
-      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
-
-      # form parameters
-      form_params = opts[:form_params] || {}
-
-      # http body (model)
-      post_body = opts[:debug_body]
-
-      # return_type
-      return_type = opts[:debug_return_type] || 'MsahandlerQueryPromptsResponse'
-
-      # auth_names
-      auth_names = opts[:debug_auth_names] || ['oauth2']
-
-      new_options = opts.merge(
-        :operation => :"AidrEvents.query_prompts_v1",
-        :header_params => header_params,
-        :query_params => query_params,
-        :form_params => form_params,
-        :body => post_body,
-        :auth_names => auth_names,
-        :return_type => return_type
-      )
-
-      data, status_code, headers = @api_client.call_api(:GET, local_var_path, new_options)
-      if @api_client.config.debugging
-        @api_client.config.logger.debug "API called: AidrEvents#query_prompts_v1\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
-      end
-      return data, status_code, headers
-    end
-
     # List AI skill invocations (LogScale, session-scoped)
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50)
-    # @option opts [Integer] :offset Pagination offset (0-1000)
+    # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50). A limit above 200 is narrowed to 200
+    # @option opts [Integer] :offset Pagination offset (0-400). Narrow time_range to page further
     # @option opts [String] :time_range Lookback period (e.g., 2h, 24h). Max 7d; defaults to 2h if omitted (LogScale-backed)
     # @option opts [String] :name Filter skill invocations by skill name (matches AgenticSkill exactly)
     # @option opts [String] :session_id Filter by AgenticSessionId
@@ -1966,8 +1896,8 @@ module Falcon
 
     # List AI skill invocations (LogScale, session-scoped)
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50)
-    # @option opts [Integer] :offset Pagination offset (0-1000)
+    # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50). A limit above 200 is narrowed to 200
+    # @option opts [Integer] :offset Pagination offset (0-400). Narrow time_range to page further
     # @option opts [String] :time_range Lookback period (e.g., 2h, 24h). Max 7d; defaults to 2h if omitted (LogScale-backed)
     # @option opts [String] :name Filter skill invocations by skill name (matches AgenticSkill exactly)
     # @option opts [String] :session_id Filter by AgenticSessionId
@@ -2092,8 +2022,8 @@ module Falcon
 
     # List AI tool invocations (LogScale, session-scoped)
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50)
-    # @option opts [Integer] :offset Pagination offset (0-1000)
+    # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50). A limit above 200 is narrowed to 200
+    # @option opts [Integer] :offset Pagination offset (0-400). Narrow time_range to page further
     # @option opts [String] :time_range Lookback period (e.g., 2h, 24h). Max 7d; defaults to 2h if omitted (LogScale-backed)
     # @option opts [String] :tool_name Filter tool invocations by tool name (e.g., Bash, Read, Write, Edit)
     # @option opts [String] :session_id Filter by AgenticSessionId
@@ -2106,8 +2036,8 @@ module Falcon
 
     # List AI tool invocations (LogScale, session-scoped)
     # @param [Hash] opts the optional parameters
-    # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50)
-    # @option opts [Integer] :offset Pagination offset (0-1000)
+    # @option opts [Integer] :limit Maximum number of results to return (1-500, default 50). A limit above 200 is narrowed to 200
+    # @option opts [Integer] :offset Pagination offset (0-400). Narrow time_range to page further
     # @option opts [String] :time_range Lookback period (e.g., 2h, 24h). Max 7d; defaults to 2h if omitted (LogScale-backed)
     # @option opts [String] :tool_name Filter tool invocations by tool name (e.g., Bash, Read, Write, Edit)
     # @option opts [String] :session_id Filter by AgenticSessionId

@@ -31,7 +31,7 @@ require 'time'
 
 module Falcon
   class AgentsFilter
-    # Filter agents by application name and version.
+    # Filter agents by application name and version together.
     attr_accessor :application
 
     # Filter agents by application name.
@@ -40,7 +40,7 @@ module Falcon
     # Filter agents by application version.
     attr_accessor :application_version
 
-    # Filter agents by browser.
+    # Filter agents by browser name.
     attr_accessor :browser_name
 
     # Filter agents by browser version.
@@ -77,7 +77,7 @@ module Falcon
     # Filter agents by protection type.
     attr_accessor :protection_type
 
-    # Filter agents by status.
+    # Filter agents by status. Case-insensitive; an unknown value is rejected with 400.
     attr_accessor :status
 
     # Filter agents by username.

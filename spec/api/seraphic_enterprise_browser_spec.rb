@@ -73,7 +73,7 @@ describe 'SeraphicEnterpriseBrowser' do
   # unit tests for apply_agent_tasks
   # Apply tasks to a Seraphic Enterprise Browser agent.
   # @param agent_id The agent ID to apply the tasks to.
-  # @param body The actions to queue on the agent, and an optional ttl in hours (default 72, 1-168). Each action is one of remove_browsing_data, close_all_windows, refresh_all_tabs or dispatch_notification; its args depend on the action type.
+  # @param body The actions to queue on the agent, and an optional ttlHours (default 72, range 1-168). Each action is one of remove_browsing_data, close_all_windows, refresh_all_tabs or dispatch_notification; its args depend on the action type.
   # @param [Hash] opts the optional parameters
   # @return [ApplyAgentTasks202Response]
   describe 'apply_agent_tasks test' do
@@ -95,10 +95,32 @@ describe 'SeraphicEnterpriseBrowser' do
 
   # unit tests for combined_query_agents
   # Query agents and return their details in a single call. limit accepts up to 2500.
-  # @param body Filter, sort and pagination for the agent search. limit accepts up to 2500. filter.protection_type has no effect on this operation.
+  # @param body Filter, sort and pagination for the agent search. limit accepts up to 2500.
   # @param [Hash] opts the optional parameters
   # @return [CombinedQueryAgents200Response]
   describe 'combined_query_agents test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for combined_query_audit_log_entries
+  # Query audit logs and return their details in a single call.
+  # @param body Filter, sort and pagination for the audit-log search. start and end are required; console rejects a body without them. Returns the matching entries themselves, as one page object in resources[0].
+  # @param [Hash] opts the optional parameters
+  # @return [CombinedQueryAuditLogEntries200Response]
+  describe 'combined_query_audit_log_entries test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for combined_query_browser_extensions
+  # Query browser extensions and return their details in a single call.
+  # @param body Filter, sort and pagination for the browser-extension inventory search. limit accepts up to 1000, and search is a case-insensitive substring match. Returns the matching extensions themselves, one record per element of resources.
+  # @param [Hash] opts the optional parameters
+  # @return [CombinedQueryBrowserExtensions200Response]
+  describe 'combined_query_browser_extensions test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end
@@ -117,7 +139,7 @@ describe 'SeraphicEnterpriseBrowser' do
 
   # unit tests for create_sensitive_data_profile
   # Create a sensitive data profile.
-  # @param body The sensitive data profile to create. name is required and must be at least 2 characters; the predefined-PII and custom-regex lists are both optional and combine into one profile.
+  # @param body The sensitive data profile to create. name is required and must be at least 2 characters. At least one predefined PII or custom regex is required, and each custom regex must be a valid regular expression.
   # @param [Hash] opts the optional parameters
   # @return [CreateSensitiveDataProfile201Response]
   describe 'create_sensitive_data_profile test' do
@@ -139,7 +161,7 @@ describe 'SeraphicEnterpriseBrowser' do
 
   # unit tests for delete_destination_group
   # Delete a destination group.
-  # @param id The resource ID.
+  # @param id The ID of the destination group to delete.
   # @param [Hash] opts the optional parameters
   # @return [DeleteDestinationGroup200Response]
   describe 'delete_destination_group test' do
@@ -150,7 +172,7 @@ describe 'SeraphicEnterpriseBrowser' do
 
   # unit tests for delete_sensitive_data_profile
   # Delete a sensitive data profile.
-  # @param id The resource ID.
+  # @param id The ID of the sensitive data profile to delete.
   # @param [Hash] opts the optional parameters
   # @return [DeleteSensitiveDataProfile200Response]
   describe 'delete_sensitive_data_profile test' do
@@ -159,9 +181,20 @@ describe 'SeraphicEnterpriseBrowser' do
     end
   end
 
+  # unit tests for delete_sensitive_data_profiles
+  # Delete sensitive data profiles by ID.
+  # @param ids The IDs of the sensitive data profiles to delete. Comma-separate several IDs. Each ID is deleted on its own: one that does not resolve, or that rules still use, is reported in the response&#39;s errors array rather than failing the call.
+  # @param [Hash] opts the optional parameters
+  # @return [DeleteSensitiveDataProfiles200Response]
+  describe 'delete_sensitive_data_profiles test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   # unit tests for delete_url_domain_list
   # Delete URLs and domains from an integration list.
-  # @param id The resource ID.
+  # @param id The ID of the URL/domain integration.
   # @param body The integration to remove from, and the URLs and domains to remove. Both fields are required and urls must be non-empty.
   # @param [Hash] opts the optional parameters
   # @return [AddUrlDomainList200Response]
@@ -173,7 +206,7 @@ describe 'SeraphicEnterpriseBrowser' do
 
   # unit tests for get_agents
   # Retrieve agents by ID.
-  # @param ids One or more resource IDs.
+  # @param ids The IDs of the agents to retrieve. Comma-separate several IDs.
   # @param [Hash] opts the optional parameters
   # @return [ActivateAgents200Response]
   describe 'get_agents test' do
@@ -182,12 +215,23 @@ describe 'SeraphicEnterpriseBrowser' do
     end
   end
 
-  # unit tests for get_audit_logs_mixin0
+  # unit tests for get_audit_log_entries
   # Retrieve audit log entries by ID.
-  # @param ids One or more resource IDs.
+  # @param ids The IDs of the audit log to retrieve. Comma-separate several IDs.
   # @param [Hash] opts the optional parameters
-  # @return [GetAuditLogsMixin0200Response]
-  describe 'get_audit_logs_mixin0 test' do
+  # @return [GetAuditLogEntries200Response]
+  describe 'get_audit_log_entries test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for get_browser_extensions
+  # Retrieve browser extensions by ID. An ID that does not resolve is reported in errors[] with code 404.
+  # @param ids The IDs of the browser extensions to retrieve. Comma-separate several IDs. At most 100 IDs per request; more is a 400.
+  # @param [Hash] opts the optional parameters
+  # @return [CombinedQueryBrowserExtensions200Response]
+  describe 'get_browser_extensions test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end
@@ -195,7 +239,7 @@ describe 'SeraphicEnterpriseBrowser' do
 
   # unit tests for get_destination_groups
   # Retrieve destination groups by ID.
-  # @param ids One or more resource IDs.
+  # @param ids The IDs of the destination groups to retrieve. Comma-separate several IDs.
   # @param [Hash] opts the optional parameters
   # @return [GetDestinationGroups200Response]
   describe 'get_destination_groups test' do
@@ -206,8 +250,8 @@ describe 'SeraphicEnterpriseBrowser' do
 
   # unit tests for get_extension_analysis
   # Retrieve browser-extension risk analysis by store and extension ID.
-  # @param store The extension store platform.
-  # @param id The extension ID.
+  # @param store The store the extension is published in.
+  # @param id The ID of the extension to analyze. This is the store&#39;s own extension ID.
   # @param [Hash] opts the optional parameters
   # @return [GetExtensionAnalysis200Response]
   describe 'get_extension_analysis test' do
@@ -218,7 +262,7 @@ describe 'SeraphicEnterpriseBrowser' do
 
   # unit tests for get_rules
   # Retrieve rules by ID.
-  # @param ids One or more resource IDs.
+  # @param ids The IDs of the rules to retrieve. Comma-separate several IDs.
   # @param [Hash] opts the optional parameters
   # @return [GetRules200Response]
   describe 'get_rules test' do
@@ -229,7 +273,7 @@ describe 'SeraphicEnterpriseBrowser' do
 
   # unit tests for get_sensitive_data_profiles
   # Retrieve sensitive data profiles by ID, with the rules that reference them.
-  # @param ids One or more resource IDs.
+  # @param ids The IDs of the sensitive data profiles to retrieve. Comma-separate several IDs.
   # @param [Hash] opts the optional parameters
   # @return [GetSensitiveDataProfiles200Response]
   describe 'get_sensitive_data_profiles test' do
@@ -250,10 +294,10 @@ describe 'SeraphicEnterpriseBrowser' do
 
   # unit tests for get_url_domain_lists
   # Retrieve URL/domain integration lists by ID.
-  # @param ids One or more resource IDs.
+  # @param ids The IDs of the URL/domain integrations to retrieve. Comma-separate several IDs.
   # @param [Hash] opts the optional parameters
-  # @option opts [Integer] :skip Number of items to skip. Default 0.
-  # @option opts [Integer] :limit Maximum items to return. Default 50.
+  # @option opts [Integer] :skip The number of list entries to skip before returning results. Default 0.
+  # @option opts [Integer] :limit The maximum number of list entries to return. Default 50.
   # @return [GetUrlDomainLists200Response]
   describe 'get_url_domain_lists test' do
     it 'should work' do
@@ -263,10 +307,32 @@ describe 'SeraphicEnterpriseBrowser' do
 
   # unit tests for query_agents
   # Query agent IDs by filter, sort and pagination. limit accepts up to 1000.
-  # @param body Filter, sort and pagination for the agent search. limit accepts up to 1000. filter.protection_type is honoured here.
+  # @param body Filter, sort and pagination for the agent search. limit accepts up to 1000.
   # @param [Hash] opts the optional parameters
   # @return [DeleteSensitiveDataProfile200Response]
   describe 'query_agents test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for query_audit_log_entries
+  # Query audit log IDs by filter, sort and pagination.
+  # @param body Filter, sort and pagination for the audit-log search. start and end are required; console rejects a body without them. Returns matching entry IDs, which the entities operation then resolves to records.
+  # @param [Hash] opts the optional parameters
+  # @return [DeleteSensitiveDataProfile200Response]
+  describe 'query_audit_log_entries test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for query_browser_extensions
+  # Query browser extension IDs by filter, sort and pagination.
+  # @param body Filter, sort and pagination for the browser-extension inventory search. limit accepts up to 1000, and search is a case-insensitive substring match. Returns matching extension IDs, which the entities operation then resolves to records, up to 100 IDs per request.
+  # @param [Hash] opts the optional parameters
+  # @return [DeleteSensitiveDataProfile200Response]
+  describe 'query_browser_extensions test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end
@@ -283,13 +349,13 @@ describe 'SeraphicEnterpriseBrowser' do
     end
   end
 
-  # unit tests for query_rules_mixin0
+  # unit tests for query_rules_by_category
   # Query rules within a category by filter, sort and pagination.
   # @param category The rule category to query.
   # @param body Filter, advanced filter, rule-ID selection, sort and pagination for the rule search. Applies within the category given in the query string.
   # @param [Hash] opts the optional parameters
-  # @return [QueryRulesMixin0200Response]
-  describe 'query_rules_mixin0 test' do
+  # @return [QueryRulesByCategory200Response]
+  describe 'query_rules_by_category test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end
@@ -306,9 +372,21 @@ describe 'SeraphicEnterpriseBrowser' do
     end
   end
 
+  # unit tests for update_browser_rule
+  # Partial-update a rule (extensions, targets, destination groups, status).
+  # @param id The ID of the rule.
+  # @param body The changes to apply. Each field is an independent partial update — extension IDs and names to add or remove, target and destination-group changes, and activation status. These are not applied transactionally; a combined body can half-apply.
+  # @param [Hash] opts the optional parameters
+  # @return [UpdateBrowserRule200Response]
+  describe 'update_browser_rule test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   # unit tests for update_destination_group
   # Partial-update a destination group.
-  # @param id The resource ID.
+  # @param id The ID of the destination group.
   # @param body The fields to change on the destination group. Every field is optional; only those present are updated.
   # @param [Hash] opts the optional parameters
   # @return [GetDestinationGroups200Response]
@@ -318,24 +396,12 @@ describe 'SeraphicEnterpriseBrowser' do
     end
   end
 
-  # unit tests for update_rule_mixin0
-  # Partial-update a rule (extensions, targets, destination groups, status).
-  # @param id The resource ID.
-  # @param body The changes to apply. Each field is an independent partial update — extension IDs and names to add or remove, target and destination-group changes, and activation status. These are not applied transactionally; a combined body can half-apply.
-  # @param [Hash] opts the optional parameters
-  # @return [UpdateRuleMixin0200Response]
-  describe 'update_rule_mixin0 test' do
-    it 'should work' do
-      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
-    end
-  end
-
   # unit tests for update_sensitive_data_profile
   # Partial-update a sensitive data profile.
-  # @param id The resource ID.
-  # @param body The fields to change on the sensitive data profile. Every field is optional, but at least one must be present or console rejects the request.
+  # @param id The ID of the sensitive data profile to update.
+  # @param body The fields to change on the sensitive data profile. Every field is optional, but at least one must be present or console rejects the request. custom_regex and predefined_piis each replace the profile&#39;s whole list, and an empty array is rejected with 400. Each custom regex must be a valid regular expression.
   # @param [Hash] opts the optional parameters
-  # @return [CreateSensitiveDataProfile201Response]
+  # @return [UpdateSensitiveDataProfile200Response]
   describe 'update_sensitive_data_profile test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/

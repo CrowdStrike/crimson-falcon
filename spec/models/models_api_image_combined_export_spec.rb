@@ -149,6 +149,12 @@ describe Falcon::ModelsAPIImageCombinedExport do
     end
   end
 
+  describe 'test attribute "has_cisa_kev"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   describe 'test attribute "image_build_date"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/

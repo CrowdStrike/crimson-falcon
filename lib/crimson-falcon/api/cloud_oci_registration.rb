@@ -225,10 +225,76 @@ module Falcon
       return data, status_code, headers
     end
 
+    # Generate OCI deployment script zip with optional parameter overrides for the modify workflow. Returns a binary zip file (application/octet-stream) containing a terraform.tfvars with the merged values.
+    # @param body [RestOCIDownloadScriptRequestV2]
+    # @param [Hash] opts the optional parameters
+    # @return [nil]
+    def cloud_security_registration_oci_download_script_v2(body, opts = {})
+      cloud_security_registration_oci_download_script_v2_with_http_info(body, opts)
+      nil
+    end
+
+    # Generate OCI deployment script zip with optional parameter overrides for the modify workflow. Returns a binary zip file (application/octet-stream) containing a terraform.tfvars with the merged values.
+    # @param body [RestOCIDownloadScriptRequestV2]
+    # @param [Hash] opts the optional parameters
+    # @return [Array<(nil, Integer, Hash)>] nil, response status code and response headers
+    def cloud_security_registration_oci_download_script_v2_with_http_info(body, opts = {})
+      if @api_client.config.debugging
+        @api_client.config.logger.debug 'Calling API: CloudOciRegistration.cloud_security_registration_oci_download_script_v2 ...'
+      end
+      # verify the required parameter 'body' is set
+      if @api_client.config.client_side_validation && body.nil?
+        fail ArgumentError, "Missing the required parameter 'body' when calling CloudOciRegistration.cloud_security_registration_oci_download_script_v2"
+      end
+      # resource path
+      local_var_path = '/cloud-security-registration-oci/entities/scripts/v2'
+
+      # query parameters
+      query_params = opts[:query_params] || {}
+
+      # header parameters
+      header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/octet-stream', 'application/json'])
+      # HTTP header 'Content-Type'
+      content_type = @api_client.select_header_content_type(['application/json'])
+      if !content_type.nil?
+        header_params['Content-Type'] = content_type
+      end
+
+      # form parameters
+      form_params = opts[:form_params] || {}
+
+      # http body (model)
+      post_body = opts[:debug_body] || @api_client.object_to_http_body(body)
+
+      # return_type
+      return_type = opts[:debug_return_type]
+
+      # auth_names
+      auth_names = opts[:debug_auth_names] || ['oauth2']
+
+      new_options = opts.merge(
+        :operation => :"CloudOciRegistration.cloud_security_registration_oci_download_script_v2",
+        :header_params => header_params,
+        :query_params => query_params,
+        :form_params => form_params,
+        :body => post_body,
+        :auth_names => auth_names,
+        :return_type => return_type
+      )
+
+      data, status_code, headers = @api_client.call_api(:POST, local_var_path, new_options)
+      if @api_client.config.debugging
+        @api_client.config.logger.debug "API called: CloudOciRegistration#cloud_security_registration_oci_download_script_v2\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
+      end
+      return data, status_code, headers
+    end
+
     # Retrieve a list of OCI tenancies with support for FQL filtering, sorting, and pagination
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :filter FQL (Falcon Query Language) string for filtering results. Allowed filters are Set{updated_at, registration_name, tenancy_ocid, tenancy_name, home_region, key_age, overall_status, created_at}
-    # @option opts [String] :sort Field and direction for sorting results - allowed sort fields are Set{tenancy_ocid, tenancy_name, home_region, key_age, overall_status, created_at, updated_at, registration_name}
+    # @option opts [String] :filter FQL (Falcon Query Language) string for filtering results. Allowed filters are Set{tenancy_name, home_region, key_age, overall_status, created_at, updated_at, registration_name, tenancy_ocid}
+    # @option opts [String] :sort Field and direction for sorting results - allowed sort fields are Set{overall_status, created_at, updated_at, registration_name, tenancy_ocid, tenancy_name, home_region, key_age}
     # @option opts [String] :next_token Token for cursor-based pagination. Currently unsupported.
     # @option opts [Integer] :limit Maximum number of records to return (default: 100, max: 10000) (default to 100)
     # @option opts [Integer] :offset Starting index of result (default to 0)
@@ -240,8 +306,8 @@ module Falcon
 
     # Retrieve a list of OCI tenancies with support for FQL filtering, sorting, and pagination
     # @param [Hash] opts the optional parameters
-    # @option opts [String] :filter FQL (Falcon Query Language) string for filtering results. Allowed filters are Set{updated_at, registration_name, tenancy_ocid, tenancy_name, home_region, key_age, overall_status, created_at}
-    # @option opts [String] :sort Field and direction for sorting results - allowed sort fields are Set{tenancy_ocid, tenancy_name, home_region, key_age, overall_status, created_at, updated_at, registration_name}
+    # @option opts [String] :filter FQL (Falcon Query Language) string for filtering results. Allowed filters are Set{tenancy_name, home_region, key_age, overall_status, created_at, updated_at, registration_name, tenancy_ocid}
+    # @option opts [String] :sort Field and direction for sorting results - allowed sort fields are Set{overall_status, created_at, updated_at, registration_name, tenancy_ocid, tenancy_name, home_region, key_age}
     # @option opts [String] :next_token Token for cursor-based pagination. Currently unsupported.
     # @option opts [Integer] :limit Maximum number of records to return (default: 100, max: 10000) (default to 100)
     # @option opts [Integer] :offset Starting index of result (default to 0)

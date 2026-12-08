@@ -37,6 +37,10 @@ module Falcon
 
     attr_accessor :is_fallback
 
+    attr_accessor :omitted_paths
+
+    attr_accessor :pivot_vertex_id
+
     attr_accessor :vertices
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -45,6 +49,8 @@ module Falcon
         :'edges' => :'edges',
         :'error_msg' => :'error_msg',
         :'is_fallback' => :'is_fallback',
+        :'omitted_paths' => :'omitted_paths',
+        :'pivot_vertex_id' => :'pivot_vertex_id',
         :'vertices' => :'vertices'
       }
     end
@@ -60,6 +66,8 @@ module Falcon
         :'edges' => :'Array<RisksEdge>',
         :'error_msg' => :'String',
         :'is_fallback' => :'Boolean',
+        :'omitted_paths' => :'Integer',
+        :'pivot_vertex_id' => :'String',
         :'vertices' => :'Array<RisksVertex>'
       }
     end
@@ -99,6 +107,14 @@ module Falcon
         self.is_fallback = attributes[:'is_fallback']
       end
 
+      if attributes.key?(:'omitted_paths')
+        self.omitted_paths = attributes[:'omitted_paths']
+      end
+
+      if attributes.key?(:'pivot_vertex_id')
+        self.pivot_vertex_id = attributes[:'pivot_vertex_id']
+      end
+
       if attributes.key?(:'vertices')
         if (value = attributes[:'vertices']).is_a?(Array)
           self.vertices = value
@@ -127,6 +143,8 @@ module Falcon
           edges == o.edges &&
           error_msg == o.error_msg &&
           is_fallback == o.is_fallback &&
+          omitted_paths == o.omitted_paths &&
+          pivot_vertex_id == o.pivot_vertex_id &&
           vertices == o.vertices
     end
 
@@ -139,7 +157,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [edges, error_msg, is_fallback, vertices].hash
+      [edges, error_msg, is_fallback, omitted_paths, pivot_vertex_id, vertices].hash
     end
 
     # Builds the object from hash

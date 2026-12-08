@@ -131,6 +131,12 @@ describe Falcon::DeviceapiMappedDevicePoliciesSwagger do
     end
   end
 
+  describe 'test attribute "file_indexing"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   describe 'test attribute "fim"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
@@ -228,6 +234,12 @@ describe Falcon::DeviceapiMappedDevicePoliciesSwagger do
   end
 
   describe 'test attribute "sensor_update"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  describe 'test attribute "seraphic_browser"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end

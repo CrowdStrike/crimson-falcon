@@ -43,6 +43,12 @@ module Falcon
 
     attr_accessor :device_type
 
+    # Error categories associated with this host deployment
+    attr_accessor :error_categories
+
+    # Deployment stages in which errors occurred
+    attr_accessor :error_stages
+
     attr_accessor :host_groups
 
     attr_accessor :hostname
@@ -69,6 +75,28 @@ module Falcon
 
     attr_accessor :total_patches
 
+    class EnumAttributeValidator
+      attr_reader :datatype
+      attr_reader :allowable_values
+
+      def initialize(datatype, allowable_values)
+        @allowable_values = allowable_values.map do |value|
+          case datatype.to_s
+          when /Integer/i
+            value.to_i
+          when /Float/i
+            value.to_f
+          else
+            value
+          end
+        end
+      end
+
+      def valid?(value)
+        !value || allowable_values.include?(value)
+      end
+    end
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
@@ -78,6 +106,8 @@ module Falcon
         :'deployment_execution_id' => :'deployment_execution_id',
         :'description' => :'description',
         :'device_type' => :'device_type',
+        :'error_categories' => :'error_categories',
+        :'error_stages' => :'error_stages',
         :'host_groups' => :'host_groups',
         :'hostname' => :'hostname',
         :'id' => :'id',
@@ -108,6 +138,8 @@ module Falcon
         :'deployment_execution_id' => :'String',
         :'description' => :'String',
         :'device_type' => :'String',
+        :'error_categories' => :'Array<String>',
+        :'error_stages' => :'Array<String>',
         :'host_groups' => :'Array<String>',
         :'hostname' => :'String',
         :'id' => :'String',
@@ -167,6 +199,18 @@ module Falcon
 
       if attributes.key?(:'device_type')
         self.device_type = attributes[:'device_type']
+      end
+
+      if attributes.key?(:'error_categories')
+        if (value = attributes[:'error_categories']).is_a?(Array)
+          self.error_categories = value
+        end
+      end
+
+      if attributes.key?(:'error_stages')
+        if (value = attributes[:'error_stages']).is_a?(Array)
+          self.error_stages = value
+        end
       end
 
       if attributes.key?(:'host_groups')
@@ -302,8 +346,20 @@ module Falcon
       return false if @stage.nil?
       return false if @stages.nil?
       return false if @status.nil?
+      status_validator = EnumAttributeValidator.new('String', ["Initiated", "Running", "Completed", "RebootPending", "Offline", "Active", "Succeeded", "Incomplete", "Failed", "Canceled"])
+      return false unless status_validator.valid?(@status)
       return false if @tags.nil?
       true
+    end
+
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] status Object to be assigned
+    def status=(status)
+      validator = EnumAttributeValidator.new('String', ["Initiated", "Running", "Completed", "RebootPending", "Offline", "Active", "Succeeded", "Incomplete", "Failed", "Canceled"])
+      unless validator.valid?(status)
+        fail ArgumentError, "invalid value for \"status\", must be one of #{validator.allowable_values}."
+      end
+      @status = status
     end
 
     # Checks equality by comparing each attribute.
@@ -317,6 +373,8 @@ module Falcon
           deployment_execution_id == o.deployment_execution_id &&
           description == o.description &&
           device_type == o.device_type &&
+          error_categories == o.error_categories &&
+          error_stages == o.error_stages &&
           host_groups == o.host_groups &&
           hostname == o.hostname &&
           id == o.id &&
@@ -341,7 +399,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [aid, completed_at, country, deployment_execution_id, description, device_type, host_groups, hostname, id, installation_duration_seconds, installed_patches, organizational_unit, os_version, stage, stages, started_at, status, tags, total_patches].hash
+      [aid, completed_at, country, deployment_execution_id, description, device_type, error_categories, error_stages, host_groups, hostname, id, installation_duration_seconds, installed_patches, organizational_unit, os_version, stage, stages, started_at, status, tags, total_patches].hash
     end
 
     # Builds the object from hash

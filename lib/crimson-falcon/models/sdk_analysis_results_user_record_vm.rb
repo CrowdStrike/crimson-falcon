@@ -31,9 +31,15 @@ require 'time'
 
 module Falcon
   class SdkAnalysisResultsUserRecordVM
+    attr_accessor :asset_id
+
+    attr_accessor :csrn
+
     attr_accessor :email_addresses
 
     attr_accessor :idp_user_id
+
+    attr_accessor :qualified_csrn
 
     attr_accessor :sid
 
@@ -50,8 +56,11 @@ module Falcon
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'asset_id' => :'asset_id',
+        :'csrn' => :'csrn',
         :'email_addresses' => :'email_addresses',
         :'idp_user_id' => :'idp_user_id',
+        :'qualified_csrn' => :'qualified_csrn',
         :'sid' => :'sid',
         :'user_full_name' => :'user_full_name',
         :'user_id' => :'user_id',
@@ -69,8 +78,11 @@ module Falcon
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'asset_id' => :'String',
+        :'csrn' => :'String',
         :'email_addresses' => :'Array<String>',
         :'idp_user_id' => :'String',
+        :'qualified_csrn' => :'String',
         :'sid' => :'String',
         :'user_full_name' => :'String',
         :'user_id' => :'String',
@@ -101,6 +113,14 @@ module Falcon
         h[k.to_sym] = v
       }
 
+      if attributes.key?(:'asset_id')
+        self.asset_id = attributes[:'asset_id']
+      end
+
+      if attributes.key?(:'csrn')
+        self.csrn = attributes[:'csrn']
+      end
+
       if attributes.key?(:'email_addresses')
         if (value = attributes[:'email_addresses']).is_a?(Array)
           self.email_addresses = value
@@ -109,6 +129,10 @@ module Falcon
 
       if attributes.key?(:'idp_user_id')
         self.idp_user_id = attributes[:'idp_user_id']
+      end
+
+      if attributes.key?(:'qualified_csrn')
+        self.qualified_csrn = attributes[:'qualified_csrn']
       end
 
       if attributes.key?(:'sid')
@@ -194,8 +218,11 @@ module Falcon
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          asset_id == o.asset_id &&
+          csrn == o.csrn &&
           email_addresses == o.email_addresses &&
           idp_user_id == o.idp_user_id &&
+          qualified_csrn == o.qualified_csrn &&
           sid == o.sid &&
           user_full_name == o.user_full_name &&
           user_id == o.user_id &&
@@ -213,7 +240,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [email_addresses, idp_user_id, sid, user_full_name, user_id, user_principal_id, user_token_key_id, username].hash
+      [asset_id, csrn, email_addresses, idp_user_id, qualified_csrn, sid, user_full_name, user_id, user_principal_id, user_token_key_id, username].hash
     end
 
     # Builds the object from hash

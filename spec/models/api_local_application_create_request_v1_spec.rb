@@ -41,6 +41,12 @@ describe Falcon::ApiLocalApplicationCreateRequestV1 do
       expect(instance).to be_instance_of(Falcon::ApiLocalApplicationCreateRequestV1)
     end
   end
+  describe 'test attribute "allow_child_cid_to_override"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   describe 'test attribute "apply_rules_for_children_processes"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/

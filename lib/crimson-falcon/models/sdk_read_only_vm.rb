@@ -33,10 +33,13 @@ module Falcon
   class SdkReadOnlyVM
     attr_accessor :is_read_only
 
+    attr_accessor :reason
+
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'is_read_only' => :'is_read_only'
+        :'is_read_only' => :'is_read_only',
+        :'reason' => :'reason'
       }
     end
 
@@ -48,7 +51,8 @@ module Falcon
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'is_read_only' => :'Boolean'
+        :'is_read_only' => :'Boolean',
+        :'reason' => :'String'
       }
     end
 
@@ -76,6 +80,10 @@ module Falcon
       if attributes.key?(:'is_read_only')
         self.is_read_only = attributes[:'is_read_only']
       end
+
+      if attributes.key?(:'reason')
+        self.reason = attributes[:'reason']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -101,7 +109,8 @@ module Falcon
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          is_read_only == o.is_read_only
+          is_read_only == o.is_read_only &&
+          reason == o.reason
     end
 
     # @see the `==` method
@@ -113,7 +122,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [is_read_only].hash
+      [is_read_only, reason].hash
     end
 
     # Builds the object from hash

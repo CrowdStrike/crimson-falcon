@@ -31,10 +31,10 @@ require 'time'
 
 module Falcon
   class DismissSecurityCheckV3Request
-    # Snooze the dismiss for this many days (1-365). Omit to dismiss indefinitely
+    # Snooze the dismiss for this many days, 1-365 (0 is rejected). Omit to dismiss indefinitely
     attr_accessor :duration_in_days
 
-    # Dismiss reason
+    # Dismiss reason, up to 200 characters. Recorded on the check's timeline
     attr_accessor :reason
 
     # Attribute mapping from ruby-style variable name to JSON key.
@@ -92,13 +92,52 @@ module Falcon
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
+      if !@duration_in_days.nil? && @duration_in_days > 365
+        invalid_properties.push('invalid value for "duration_in_days", must be smaller than or equal to 365.')
+      end
+
+      if !@duration_in_days.nil? && @duration_in_days < 1
+        invalid_properties.push('invalid value for "duration_in_days", must be greater than or equal to 1.')
+      end
+
+      if !@reason.nil? && @reason.to_s.length > 200
+        invalid_properties.push('invalid value for "reason", the character length must be smaller than or equal to 200.')
+      end
+
       invalid_properties
     end
 
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
+      return false if !@duration_in_days.nil? && @duration_in_days > 365
+      return false if !@duration_in_days.nil? && @duration_in_days < 1
+      return false if !@reason.nil? && @reason.to_s.length > 200
       true
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] duration_in_days Value to be assigned
+    def duration_in_days=(duration_in_days)
+      if !duration_in_days.nil? && duration_in_days > 365
+        fail ArgumentError, 'invalid value for "duration_in_days", must be smaller than or equal to 365.'
+      end
+
+      if !duration_in_days.nil? && duration_in_days < 1
+        fail ArgumentError, 'invalid value for "duration_in_days", must be greater than or equal to 1.'
+      end
+
+      @duration_in_days = duration_in_days
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] reason Value to be assigned
+    def reason=(reason)
+      if !reason.nil? && reason.to_s.length > 200
+        fail ArgumentError, 'invalid value for "reason", the character length must be smaller than or equal to 200.'
+      end
+
+      @reason = reason
     end
 
     # Checks equality by comparing each attribute.

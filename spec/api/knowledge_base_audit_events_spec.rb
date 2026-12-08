@@ -71,7 +71,6 @@ describe 'KnowledgeBaseAuditEvents' do
   # @param ids IDs of audit events to retrieve.
   # @param [Hash] opts the optional parameters
   # @option opts [Boolean] :include_deleted Include audit events for deleted knowledge bases. Defaults to false.
-  # @option opts [String] :project_id Scope the operation to a project.
   # @return [DomainReplyEntitiesKnowledgeBaseAuditEventsResponse]
   describe 'entities_knowledge_base_audit_events_v1 test' do
     it 'should work' do

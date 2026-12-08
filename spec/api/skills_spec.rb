@@ -116,7 +116,7 @@ describe 'Skills' do
   # @param [Hash] opts the optional parameters
   # @option opts [Integer] :offset Starting index of overall result set from which to return ids.
   # @option opts [Integer] :limit Number of IDs to return.
-  # @option opts [String] :sort Possible order by fields: name. Ex: &#39;name|asc&#39;.
+  # @option opts [String] :sort Possible order by fields: name, created_at, updated_at. Ex: &#39;updated_at|desc&#39; or &#39;name|asc&#39;.
   # @option opts [String] :filter FQL query specifying the filter parameters.
   # @option opts [Boolean] :include_deleted Include deleted skills in the result. Defaults to false.
   # @option opts [String] :project_id Scope the operation to a project.

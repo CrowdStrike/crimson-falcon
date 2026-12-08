@@ -48,6 +48,30 @@ describe 'Cases' do
     end
   end
 
+  # unit tests for combined_case_comments_get_v1
+  # Retrieves the comments for a case, newest first.
+  # @param case_id The ID of the case to retrieve comments for
+  # @param [Hash] opts the optional parameters
+  # @option opts [Integer] :limit The maximum number of comments to return
+  # @option opts [Integer] :offset The offset to start retrieving comments from
+  # @return [OperationsCaseCommentsV1Response]
+  describe 'combined_case_comments_get_v1 test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for combined_case_entities_get_v1
+  # Retrieves the entities on a case&#39;s graph; their IDs can be used as a comment&#39;s entity_id.
+  # @param case_id The ID of the case to retrieve entities for
+  # @param [Hash] opts the optional parameters
+  # @return [OperationsCaseEntitiesV1Response]
+  describe 'combined_case_entities_get_v1 test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   # unit tests for entities_alert_evidence_post_v1
   # Adds the given list of alert evidence to the specified case.
   # @param body
@@ -88,6 +112,51 @@ describe 'Cases' do
   # @param [Hash] opts the optional parameters
   # @return [OperationsUpdateCaseResponseVM]
   describe 'entities_case_access_tags_post_v1 test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for entities_case_comments_delete_v1
+  # Deletes the specified case comments. Comments may only be deleted by their author; deleting a top-level comment also deletes its replies.
+  # @param ids The IDs of the case comments to delete
+  # @param [Hash] opts the optional parameters
+  # @return [OperationsCaseCommentsV1Response]
+  describe 'entities_case_comments_delete_v1 test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for entities_case_comments_get_v1
+  # Retrieves case comments given their IDs.
+  # @param ids The IDs of the case comments to retrieve
+  # @param [Hash] opts the optional parameters
+  # @return [OperationsCaseCommentsV1Response]
+  describe 'entities_case_comments_get_v1 test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for entities_case_comments_patch_v1
+  # Updates fields on the specified case comment. Text and tagged_users may only be changed by the comment&#39;s author.
+  # @param body
+  # @param [Hash] opts the optional parameters
+  # @return [OperationsCaseCommentsV1Response]
+  describe 'entities_case_comments_patch_v1 test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for entities_case_comments_post_v1
+  # Creates a comment on the specified case. Returns 409 when the case has reached the maximum number of comments; deleted comments do not count toward the limit.
+  # @param body
+  # @param [Hash] opts the optional parameters
+  # @option opts [String] :idempotency_key Optional key making the create idempotent: retries with the same key return the already-created comment; reusing a key with a different payload returns 422
+  # @return [OperationsCaseCommentsV1Response]
+  describe 'entities_case_comments_post_v1 test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end
@@ -177,6 +246,19 @@ describe 'Cases' do
   # @param [Hash] opts the optional parameters
   # @return [OperationsAddUserToCaseResponseVM]
   describe 'entities_user_evidence_post_v1 test' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  # unit tests for queries_case_comments_get_v1
+  # Retrieves the IDs of case comments matching a given query. The filter must include a case_id term scoping the query to one or more cases.
+  # @param filter FQL filter; must include a case_id term — a single value (case_id:&#39;X&#39;) or a list of up to 150 values (case_id:[&#39;X&#39;,&#39;Y&#39;]). With multiple cases, results are sorted by created_timestamp descending across all listed cases, and inaccessible or unknown case ids are ignored. Additional filterable properties: entity_id, thread_id, hidden, pinned, markers, created_timestamp, last_updated_timestamp
+  # @param [Hash] opts the optional parameters
+  # @option opts [Integer] :limit The maximum number of comment IDs to return
+  # @option opts [Integer] :offset The offset to start retrieving comment IDs from
+  # @return [OperationsGetQueriesCaseCommentsV1Response]
+  describe 'queries_case_comments_get_v1 test' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
     end

@@ -31,8 +31,6 @@ require 'time'
 
 module Falcon
   class MsahandlerAgentResource
-    attr_accessor :agent_ids
-
     attr_accessor :agent_name
 
     attr_accessor :agent_product
@@ -62,7 +60,6 @@ module Falcon
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
-        :'agent_ids' => :'AgentIds',
         :'agent_name' => :'AgentName',
         :'agent_product' => :'AgentProduct',
         :'agent_product_name' => :'AgentProductName',
@@ -87,7 +84,6 @@ module Falcon
     # Attribute type mapping.
     def self.openapi_types
       {
-        :'agent_ids' => :'Array<String>',
         :'agent_name' => :'String',
         :'agent_product' => :'String',
         :'agent_product_name' => :'String',
@@ -124,12 +120,6 @@ module Falcon
         end
         h[k.to_sym] = v
       }
-
-      if attributes.key?(:'agent_ids')
-        if (value = attributes[:'agent_ids']).is_a?(Array)
-          self.agent_ids = value
-        end
-      end
 
       if attributes.key?(:'agent_name')
         self.agent_name = attributes[:'agent_name']
@@ -188,10 +178,6 @@ module Falcon
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
-      if @agent_ids.nil?
-        invalid_properties.push('invalid value for "agent_ids", agent_ids cannot be nil.')
-      end
-
       if @id.nil?
         invalid_properties.push('invalid value for "id", id cannot be nil.')
       end
@@ -202,7 +188,6 @@ module Falcon
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
-      return false if @agent_ids.nil?
       return false if @id.nil?
       true
     end
@@ -212,7 +197,6 @@ module Falcon
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
-          agent_ids == o.agent_ids &&
           agent_name == o.agent_name &&
           agent_product == o.agent_product &&
           agent_product_name == o.agent_product_name &&
@@ -237,7 +221,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [agent_ids, agent_name, agent_product, agent_product_name, created_time, first_seen, hostname, id, last_execution_time, last_inventory_time, last_seen, sensor_id, spiffe_id, updated_time].hash
+      [agent_name, agent_product, agent_product_name, created_time, first_seen, hostname, id, last_execution_time, last_inventory_time, last_seen, sensor_id, spiffe_id, updated_time].hash
     end
 
     # Builds the object from hash

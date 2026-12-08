@@ -33,25 +33,40 @@ module Falcon
   class DtoWorkspaceFederatedIdentity
     attr_accessor :identity_pool_id
 
+    attr_accessor :identity_pool_name
+
+    attr_accessor :identity_source
+
     attr_accessor :project_id
 
     attr_accessor :project_number
 
     attr_accessor :provider_id
 
+    attr_accessor :provider_name
+
     attr_accessor :sa_email
 
     attr_accessor :sa_unique_id
+
+    attr_accessor :service_account_id
+
+    attr_accessor :wif_principal
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
         :'identity_pool_id' => :'identity_pool_id',
+        :'identity_pool_name' => :'identity_pool_name',
+        :'identity_source' => :'identity_source',
         :'project_id' => :'project_id',
         :'project_number' => :'project_number',
         :'provider_id' => :'provider_id',
+        :'provider_name' => :'provider_name',
         :'sa_email' => :'sa_email',
-        :'sa_unique_id' => :'sa_unique_id'
+        :'sa_unique_id' => :'sa_unique_id',
+        :'service_account_id' => :'service_account_id',
+        :'wif_principal' => :'wif_principal'
       }
     end
 
@@ -64,11 +79,16 @@ module Falcon
     def self.openapi_types
       {
         :'identity_pool_id' => :'String',
+        :'identity_pool_name' => :'String',
+        :'identity_source' => :'String',
         :'project_id' => :'String',
         :'project_number' => :'String',
         :'provider_id' => :'String',
+        :'provider_name' => :'String',
         :'sa_email' => :'String',
-        :'sa_unique_id' => :'String'
+        :'sa_unique_id' => :'String',
+        :'service_account_id' => :'String',
+        :'wif_principal' => :'String'
       }
     end
 
@@ -97,6 +117,14 @@ module Falcon
         self.identity_pool_id = attributes[:'identity_pool_id']
       end
 
+      if attributes.key?(:'identity_pool_name')
+        self.identity_pool_name = attributes[:'identity_pool_name']
+      end
+
+      if attributes.key?(:'identity_source')
+        self.identity_source = attributes[:'identity_source']
+      end
+
       if attributes.key?(:'project_id')
         self.project_id = attributes[:'project_id']
       end
@@ -109,12 +137,24 @@ module Falcon
         self.provider_id = attributes[:'provider_id']
       end
 
+      if attributes.key?(:'provider_name')
+        self.provider_name = attributes[:'provider_name']
+      end
+
       if attributes.key?(:'sa_email')
         self.sa_email = attributes[:'sa_email']
       end
 
       if attributes.key?(:'sa_unique_id')
         self.sa_unique_id = attributes[:'sa_unique_id']
+      end
+
+      if attributes.key?(:'service_account_id')
+        self.service_account_id = attributes[:'service_account_id']
+      end
+
+      if attributes.key?(:'wif_principal')
+        self.wif_principal = attributes[:'wif_principal']
       end
     end
 
@@ -137,11 +177,16 @@ module Falcon
       return true if self.equal?(o)
       self.class == o.class &&
           identity_pool_id == o.identity_pool_id &&
+          identity_pool_name == o.identity_pool_name &&
+          identity_source == o.identity_source &&
           project_id == o.project_id &&
           project_number == o.project_number &&
           provider_id == o.provider_id &&
+          provider_name == o.provider_name &&
           sa_email == o.sa_email &&
-          sa_unique_id == o.sa_unique_id
+          sa_unique_id == o.sa_unique_id &&
+          service_account_id == o.service_account_id &&
+          wif_principal == o.wif_principal
     end
 
     # @see the `==` method
@@ -153,7 +198,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [identity_pool_id, project_id, project_number, provider_id, sa_email, sa_unique_id].hash
+      [identity_pool_id, identity_pool_name, identity_source, project_id, project_number, provider_id, provider_name, sa_email, sa_unique_id, service_account_id, wif_principal].hash
     end
 
     # Builds the object from hash

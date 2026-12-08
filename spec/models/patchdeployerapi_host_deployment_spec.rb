@@ -77,6 +77,18 @@ describe Falcon::PatchdeployerapiHostDeployment do
     end
   end
 
+  describe 'test attribute "error_categories"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
+  describe 'test attribute "error_stages"' do
+    it 'should work' do
+      # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+    end
+  end
+
   describe 'test attribute "host_groups"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
@@ -140,6 +152,10 @@ describe Falcon::PatchdeployerapiHostDeployment do
   describe 'test attribute "status"' do
     it 'should work' do
       # assertion here. ref: https://rspec.info/features/3-12/rspec-expectations/built-in-matchers/
+      # validator = Petstore::EnumTest::EnumAttributeValidator.new('String', ["Initiated", "Running", "Completed", "RebootPending", "Offline", "Active", "Succeeded", "Incomplete", "Failed", "Canceled"])
+      # validator.allowable_values.each do |value|
+      #   expect { instance.status = value }.not_to raise_error
+      # end
     end
   end
 

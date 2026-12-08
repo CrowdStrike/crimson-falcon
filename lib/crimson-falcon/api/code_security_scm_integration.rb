@@ -401,7 +401,7 @@ module Falcon
       return data, status_code, headers
     end
 
-    # Exchange a GitHub App manifest code or complete registration after installation
+    # Start GitHub App creation, exchange a manifest code, or complete registration after installation
     # @param body [ApiExchangeRequest]
     # @param [Hash] opts the optional parameters
     # @return [ApiResponse]
@@ -410,7 +410,7 @@ module Falcon
       data
     end
 
-    # Exchange a GitHub App manifest code or complete registration after installation
+    # Start GitHub App creation, exchange a manifest code, or complete registration after installation
     # @param body [ApiExchangeRequest]
     # @param [Hash] opts the optional parameters
     # @return [Array<(ApiResponse, Integer, Hash)>] ApiResponse data, response status code and response headers

@@ -31,7 +31,7 @@ require 'time'
 
 module Falcon
   class AgentIDsRequest
-    # A list of agent IDs.
+    # The IDs of the agents to activate or deactivate. Required, must be non-empty.
     attr_accessor :ids
 
     # Attribute mapping from ruby-style variable name to JSON key.

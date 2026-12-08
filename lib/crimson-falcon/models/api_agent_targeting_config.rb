@@ -33,8 +33,6 @@ module Falcon
   class ApiAgentTargetingConfig
     attr_accessor :agent_to_agent
 
-    attr_accessor :apigw
-
     attr_accessor :charlotte_ai
 
     attr_accessor :fusion_workflows
@@ -43,7 +41,6 @@ module Falcon
     def self.attribute_map
       {
         :'agent_to_agent' => :'agent_to_agent',
-        :'apigw' => :'apigw',
         :'charlotte_ai' => :'charlotte_ai',
         :'fusion_workflows' => :'fusion_workflows'
       }
@@ -58,7 +55,6 @@ module Falcon
     def self.openapi_types
       {
         :'agent_to_agent' => :'Boolean',
-        :'apigw' => :'Boolean',
         :'charlotte_ai' => :'Boolean',
         :'fusion_workflows' => :'Boolean'
       }
@@ -89,10 +85,6 @@ module Falcon
         self.agent_to_agent = attributes[:'agent_to_agent']
       end
 
-      if attributes.key?(:'apigw')
-        self.apigw = attributes[:'apigw']
-      end
-
       if attributes.key?(:'charlotte_ai')
         self.charlotte_ai = attributes[:'charlotte_ai']
       end
@@ -110,10 +102,6 @@ module Falcon
         invalid_properties.push('invalid value for "agent_to_agent", agent_to_agent cannot be nil.')
       end
 
-      if @apigw.nil?
-        invalid_properties.push('invalid value for "apigw", apigw cannot be nil.')
-      end
-
       if @charlotte_ai.nil?
         invalid_properties.push('invalid value for "charlotte_ai", charlotte_ai cannot be nil.')
       end
@@ -129,7 +117,6 @@ module Falcon
     # @return true if the model is valid
     def valid?
       return false if @agent_to_agent.nil?
-      return false if @apigw.nil?
       return false if @charlotte_ai.nil?
       return false if @fusion_workflows.nil?
       true
@@ -141,7 +128,6 @@ module Falcon
       return true if self.equal?(o)
       self.class == o.class &&
           agent_to_agent == o.agent_to_agent &&
-          apigw == o.apigw &&
           charlotte_ai == o.charlotte_ai &&
           fusion_workflows == o.fusion_workflows
     end
@@ -155,7 +141,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [agent_to_agent, apigw, charlotte_ai, fusion_workflows].hash
+      [agent_to_agent, charlotte_ai, fusion_workflows].hash
     end
 
     # Builds the object from hash

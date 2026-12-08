@@ -33,11 +33,9 @@ module Falcon
   class DtoGCPRegistration
     attr_accessor :additional_properties
 
+    attr_accessor :cid_has_google_workspace
+
     attr_accessor :cloud_registration_enabled
-
-    attr_accessor :connected_through_registration_id
-
-    attr_accessor :connected_through_registration_name
 
     attr_accessor :created
 
@@ -103,9 +101,8 @@ module Falcon
     def self.attribute_map
       {
         :'additional_properties' => :'additional_properties',
+        :'cid_has_google_workspace' => :'cid_has_google_workspace',
         :'cloud_registration_enabled' => :'cloud_registration_enabled',
-        :'connected_through_registration_id' => :'connected_through_registration_id',
-        :'connected_through_registration_name' => :'connected_through_registration_name',
         :'created' => :'created',
         :'cspm_enabled' => :'cspm_enabled',
         :'deployment_method' => :'deployment_method',
@@ -148,9 +145,8 @@ module Falcon
     def self.openapi_types
       {
         :'additional_properties' => :'Object',
+        :'cid_has_google_workspace' => :'Boolean',
         :'cloud_registration_enabled' => :'Boolean',
-        :'connected_through_registration_id' => :'String',
-        :'connected_through_registration_name' => :'String',
         :'created' => :'Time',
         :'cspm_enabled' => :'Boolean',
         :'deployment_method' => :'String',
@@ -209,16 +205,12 @@ module Falcon
         self.additional_properties = attributes[:'additional_properties']
       end
 
+      if attributes.key?(:'cid_has_google_workspace')
+        self.cid_has_google_workspace = attributes[:'cid_has_google_workspace']
+      end
+
       if attributes.key?(:'cloud_registration_enabled')
         self.cloud_registration_enabled = attributes[:'cloud_registration_enabled']
-      end
-
-      if attributes.key?(:'connected_through_registration_id')
-        self.connected_through_registration_id = attributes[:'connected_through_registration_id']
-      end
-
-      if attributes.key?(:'connected_through_registration_name')
-        self.connected_through_registration_name = attributes[:'connected_through_registration_name']
       end
 
       if attributes.key?(:'created')
@@ -383,9 +375,8 @@ module Falcon
       return true if self.equal?(o)
       self.class == o.class &&
           additional_properties == o.additional_properties &&
+          cid_has_google_workspace == o.cid_has_google_workspace &&
           cloud_registration_enabled == o.cloud_registration_enabled &&
-          connected_through_registration_id == o.connected_through_registration_id &&
-          connected_through_registration_name == o.connected_through_registration_name &&
           created == o.created &&
           cspm_enabled == o.cspm_enabled &&
           deployment_method == o.deployment_method &&
@@ -427,7 +418,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [additional_properties, cloud_registration_enabled, connected_through_registration_id, connected_through_registration_name, created, cspm_enabled, deployment_method, dspm_settings, excluded_project_patterns, falcon_client_key_id, falcon_client_key_type, folders, google_workspace, infra_manager_properties, infra_project_id, labels, last_healthcheck_completed_at, log_ingestion_properties, organization, products, projects, registration_description, registration_id, registration_name, registration_scope, resource_name_prefix, resource_name_suffix, service_account_properties, status, tags, updated, vulnerability_scanning_settings, wif_pool_registration_id, wif_properties].hash
+      [additional_properties, cid_has_google_workspace, cloud_registration_enabled, created, cspm_enabled, deployment_method, dspm_settings, excluded_project_patterns, falcon_client_key_id, falcon_client_key_type, folders, google_workspace, infra_manager_properties, infra_project_id, labels, last_healthcheck_completed_at, log_ingestion_properties, organization, products, projects, registration_description, registration_id, registration_name, registration_scope, resource_name_prefix, resource_name_suffix, service_account_properties, status, tags, updated, vulnerability_scanning_settings, wif_pool_registration_id, wif_properties].hash
     end
 
     # Builds the object from hash

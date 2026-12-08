@@ -31,10 +31,10 @@ require 'time'
 
 module Falcon
   class AgentSort
-    # Select field for sorting results.
+    # The agent field to sort by.
     attr_accessor :field
 
-    # Select sorting order.
+    # The sort direction: ASC for ascending, DESC for descending.
     attr_accessor :order
 
     class EnumAttributeValidator

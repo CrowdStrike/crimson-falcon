@@ -32,12 +32,16 @@ require 'time'
 module Falcon
   # Represents external IP specification
   class NvaapiTargetExternalIP
-    # External IP specifications associated with this scan
+    # Fully qualified domain names to scan. Resolved by the cloud scanner immediately before scanning. Optional if ip_specs is provided; at least one of the two is required.
+    attr_accessor :fqdns
+
+    # External IP specifications associated with this scan. Optional if fqdns is provided; at least one of the two is required.
     attr_accessor :ip_specs
 
     # Attribute mapping from ruby-style variable name to JSON key.
     def self.attribute_map
       {
+        :'fqdns' => :'fqdns',
         :'ip_specs' => :'ip_specs'
       }
     end
@@ -50,6 +54,7 @@ module Falcon
     # Attribute type mapping.
     def self.openapi_types
       {
+        :'fqdns' => :'Array<String>',
         :'ip_specs' => :'Array<String>'
       }
     end
@@ -75,6 +80,12 @@ module Falcon
         h[k.to_sym] = v
       }
 
+      if attributes.key?(:'fqdns')
+        if (value = attributes[:'fqdns']).is_a?(Array)
+          self.fqdns = value
+        end
+      end
+
       if attributes.key?(:'ip_specs')
         if (value = attributes[:'ip_specs']).is_a?(Array)
           self.ip_specs = value
@@ -86,17 +97,12 @@ module Falcon
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
-      if @ip_specs.nil?
-        invalid_properties.push('invalid value for "ip_specs", ip_specs cannot be nil.')
-      end
-
       invalid_properties
     end
 
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
-      return false if @ip_specs.nil?
       true
     end
 
@@ -105,6 +111,7 @@ module Falcon
     def ==(o)
       return true if self.equal?(o)
       self.class == o.class &&
+          fqdns == o.fqdns &&
           ip_specs == o.ip_specs
     end
 
@@ -117,7 +124,7 @@ module Falcon
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [ip_specs].hash
+      [fqdns, ip_specs].hash
     end
 
     # Builds the object from hash
