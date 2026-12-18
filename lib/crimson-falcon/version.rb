@@ -28,5 +28,5 @@ CrowdStrike Swagger API Version: 2026-12-07T00:00:08Z
 =end
 
 module Falcon
-  VERSION = '1.6.0'.freeze
+  VERSION = '2.0.0'.freeze
 end

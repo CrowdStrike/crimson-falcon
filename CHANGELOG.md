@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.0.0](https://github.com/CrowdStrike/crimson-falcon/compare/v1.6.0...v2.0.0) (2026-12-18)
+
+
+### ⚠ BREAKING CHANGES
+
+* crimson-falcon now requires Ruby >= 3.3. Users on Ruby 3.2 or earlier stay on the 1.x releases.
+
+### Features
+
+* regenerate SDK from latest swagger spec ([93df24e](https://github.com/CrowdStrike/crimson-falcon/commit/93df24e5a3169331a46276b2827a9237e726bf5f))
+* require Ruby 3.3 or later ([631ddbb](https://github.com/CrowdStrike/crimson-falcon/commit/631ddbbba5fc4bbc174ab2087f8675366ac563d4))
+
+
+### Miscellaneous
+
+* harden GitHub Actions workflows ([#69](https://github.com/CrowdStrike/crimson-falcon/issues/69)) ([486ae24](https://github.com/CrowdStrike/crimson-falcon/commit/486ae24567e2e79dcec8e89fe5ed5303666b55b3))
+
 ## [1.6.0](https://github.com/CrowdStrike/crimson-falcon/compare/v1.5.0...v1.6.0) (2026-10-26)
 
 
