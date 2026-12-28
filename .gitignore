@@ -44,3 +44,6 @@ Gemfile.lock
 
 # Ignore cline
 .clinerules/
+
+# Editor settings (may contain local credentials)
+.vscode/
