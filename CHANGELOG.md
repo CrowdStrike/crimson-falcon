@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.0.1](https://github.com/CrowdStrike/crimson-falcon/compare/v2.0.0...v2.0.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* allow jwt 3.x and require patched jwt &gt;= 2.10.4 ([#75](https://github.com/CrowdStrike/crimson-falcon/issues/75)) ([02b6fec](https://github.com/CrowdStrike/crimson-falcon/commit/02b6fec10468cc68791a95378011803c01f29a82)), closes [#68](https://github.com/CrowdStrike/crimson-falcon/issues/68)
+
+
+### Miscellaneous
+
+* stop tracking .vscode editor settings ([#73](https://github.com/CrowdStrike/crimson-falcon/issues/73)) ([2e4dd35](https://github.com/CrowdStrike/crimson-falcon/commit/2e4dd35984e4be5b8ce2ba7592ede33ea40740a9))
+
 ## [2.0.0](https://github.com/CrowdStrike/crimson-falcon/compare/v1.6.0...v2.0.0) (2026-12-18)
 
 
